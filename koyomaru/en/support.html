@@ -59,7 +59,7 @@
   <p class="eyebrow">TempuraApps</p>
   <h1>Koyomaru Support</h1>
   <p class="lang"><a href="index.html">About the app</a> · <a href="privacy.html">Privacy Policy</a> · <a href="../support.html" lang="ja" hreflang="ja">日本語</a></p>
-  <p class="lead">Koyomaru lays out the events in your iPhone calendars in an easy-to-read month view. Below are answers to the questions we hear most, such as how to add calendars and how to move from another app. The basic gestures are also listed in the app under Settings &gt; About &gt; &ldquo;How to Use&rdquo; (&ldquo;Help&rdquo; just below it opens this page). If something isn&rsquo;t answered here, please get in touch.</p>
+  <p class="lead">Koyomaru lays out the events in your iPhone calendars in an easy-to-read month view. Below are answers to the questions we hear most, such as how to add calendars and how to move from another app. The basic gestures are also listed in the app under Settings &gt; &ldquo;How to Use&rdquo; (&ldquo;Help&rdquo; in Settings opens this page). If something isn&rsquo;t answered here, please get in touch.</p>
 
   <h2>Contact</h2>
   <div class="contact">
@@ -127,7 +127,7 @@
   <p>When saving or deleting, you choose whether it applies to this event only or to all future events. If you change the repeat rule itself, the change applies to all future events. The repeat options are Daily, Weekly, Every 2 weeks, Monthly, Yearly, and &ldquo;Custom&hellip;,&rdquo; where you can set the interval, the days of the week, a day of the month or a rule like &ldquo;the second Tuesday,&rdquo; and an end (a date or a number of times). A repeat rule made in another app that Koyomaru can&rsquo;t express is kept as it is (&ldquo;Keep Current Setting&rdquo;).</p>
 
   <h4>Will I get alerts?</h4>
-  <p>If you set an alert on an event (At time of event, 5, 10, or 30 minutes before, 1 hour before, or 1 day before), it arrives as an iPhone Calendar notification. Koyomaru never sends notifications itself and never asks for notification permission.</p>
+  <p>If you set an alert on an event (At time of event, 5, 10, or 30 minutes before, 1 hour before, or 1 day before), it arrives as an iPhone Calendar notification. Koyomaru never sends event notifications itself. It asks for notification permission only when you turn on <a href="#date-badge">&ldquo;Show Date on App Icon&rdquo;</a> in Settings, and uses it only for the number on its icon.</p>
 
   <h4>If I delete an event, does it disappear from other apps too?</h4>
   <p>Yes. Koyomaru works directly with the events in your iPhone calendars.</p>
@@ -158,6 +158,10 @@
   <h4>Can I use 24-hour time?</h4>
   <p>Koyomaru follows your iPhone. You can switch it with &ldquo;24-Hour Time&rdquo; in Settings &gt; General &gt; Date &amp; Time on your iPhone.</p>
 
+  <h4 id="date-badge">I want today&rsquo;s date on the app icon</h4>
+  <p>Turn on Settings &gt; Display &gt; &ldquo;Show Date on App Icon&rdquo; to show today&rsquo;s day of the month as a number on Koyomaru&rsquo;s Home Screen icon (it&rsquo;s off by default). If you haven&rsquo;t allowed notifications yet, your iPhone asks when you turn it on. Koyomaru uses only the number on its icon and never shows banners or plays sounds. If it won&rsquo;t turn on, allow notifications for Koyomaru in your iPhone&rsquo;s Settings and turn on Badges. If you later turn off notifications or Badges for Koyomaru in your iPhone&rsquo;s Settings, this setting turns itself off the next time you open Koyomaru.</p>
+  <p>The date changes at midnight, and opening Koyomaru corrects it right away. If you don&rsquo;t open Koyomaru for about two months, the number is removed so that an old date isn&rsquo;t left on the icon (it comes back when you open Koyomaru). Right after you cross time zones, the icon may show the previous region&rsquo;s date until you open Koyomaru. The number doesn&rsquo;t appear while a Focus hides notification badges. After moving to a new iPhone, this setting may be off again; if so, turn it back on.</p>
+
   <h3>App lock</h3>
 
   <h4>I want to lock the app</h4>
@@ -169,7 +173,7 @@
   <h3>Widget</h3>
 
   <h4 id="widget-add">I want to add the widget</h4>
-  <p>There is a small Today widget (free). Touch and hold the Koyomaru icon on the Home Screen and tap Edit Home Screen, then tap the Edit button in the top-left corner and choose Add Widget. Choose Koyomaru from the list (use the search field if you can&rsquo;t find it), swipe to the small Today size, tap Add Widget, and then tap Done in the top-right corner. The app&rsquo;s Settings &gt; Add a Widget has the same steps with pictures.</p>
+  <p>There is a small Today widget (no purchase needed). Touch and hold the Koyomaru icon on the Home Screen and tap Edit Home Screen, then tap the Edit button in the top-left corner and choose Add Widget. Choose Koyomaru from the list (use the search field if you can&rsquo;t find it), swipe to the small Today size, tap Add Widget, and then tap Done in the top-right corner. The app&rsquo;s Settings &gt; Add a Widget has the same steps with pictures.</p>
 
   <h4>What does the widget show?</h4>
   <p>Today&rsquo;s date and the rest of today&rsquo;s events (including one in progress). A timed event disappears once it ends. It shows &ldquo;No Events&rdquo; when there are none and &ldquo;Nothing more today&rdquo; when they&rsquo;re all over, and events that don&rsquo;t fit are summed up as &ldquo;N more.&rdquo; Birthdays, and rokuyo (when the app is in Japanese), follow the app&rsquo;s settings. Tap the widget to open Koyomaru on that day&rsquo;s list. If calendar access hasn&rsquo;t been allowed, it says &ldquo;Open Koyomaru to check calendar access&rdquo; (the widget never asks for permission itself).</p>
@@ -178,13 +182,39 @@
   <p>After you add or change an event, it can take a little while to show up on the widget. iPhone decides when widgets update, so a change may not appear right away.</p>
 
   <h4 id="widget-large">Does the large widget show events?</h4>
-  <p>You can also add the large Whole Month widget, but showing events on it is a Koyomaru Pro feature. Pro can&rsquo;t be purchased in the current version, so it shows a calendar of dates only.</p>
+  <p>You can also add the large Whole Month widget. Showing events on it is a Koyomaru Pro feature, and events are shown only while you have an active Pro entitlement. Until you buy or restore Pro, and after a subscription expires or a purchase is refunded (if you have no other active Pro entitlement), it shows a calendar of dates only. Buying or restoring Pro shows the events (it can take a little while to update). See <a href="#pro-what">Koyomaru Pro</a> for details.</p>
 
   <h4 id="widget-lock">What happens to the widget when I turn on the app lock?</h4>
   <p>When you turn on the lock in Settings &gt; Lock &amp; Data, the widget stops showing event names and times and shows only each event&rsquo;s color and a count. Until the widget updates, though, what it showed before (event names and times) may remain. To hide everything right away, remove the widget from the Home Screen before you turn the lock on. If you have the widget on your Home Screen, the app shows you the same notice once before the lock turns on. Colors and counts stay visible even while the lock is on.</p>
 
   <h4>Can the widget be seen while my iPhone is locked?</h4>
   <p>There is no Lock Screen widget. Whether a Home Screen widget appears in places such as Today View on a locked iPhone follows your iPhone&rsquo;s settings (Face ID &amp; Passcode &gt; Allow Access When Locked). When it does appear, it looks the same as on the Home Screen. If you don&rsquo;t want events visible while locked, review that iPhone setting or remove the widget. Koyomaru&rsquo;s lock is the check made when you open the app; it is separate from your iPhone&rsquo;s screen lock.</p>
+
+  <h3>Koyomaru Pro</h3>
+
+  <h4 id="pro-what">What does Koyomaru Pro include?</h4>
+  <p>Events on the large Whole Month widget, Monthly Colors (the theme color changes among 12 colors to match the month you&rsquo;re viewing), choosing a theme color, and event templates. Every plan unlocks the same features. The month view, adding and editing events, search, the app lock, .ics import, and the small Today widget work without a purchase.</p>
+
+  <h4 id="pro-plans">What are the plans, and what do they cost?</h4>
+  <p>You can choose a lifetime purchase (one payment) or a monthly subscription (renews every month). Prices vary by region, so they&rsquo;re shown on the purchase screen in the app, under Settings &gt; Plan. There is no free trial.</p>
+
+  <h4 id="pro-cancel">How do I check or cancel a subscription?</h4>
+  <p>Payment is charged to your Apple Account when you confirm the purchase. A subscription renews automatically unless you cancel it at least 24 hours before the end of the current period (the renewal is charged within 24 hours before the period ends). On your iPhone, open Settings &gt; your name (Apple Account) &gt; Subscriptions to check or cancel it.</p>
+
+  <h4>Does buying the lifetime purchase cancel my subscription?</h4>
+  <p>No. Your subscription keeps going after you buy the lifetime purchase, so cancel it with the steps above if you no longer need it.</p>
+
+  <h4 id="pro-restore">I want to restore my purchases</h4>
+  <p>After changing iPhones or reinstalling the app, sign in with the same Apple Account you bought with, then tap Restore Purchases at the bottom of the purchase screen in the app (Settings &gt; Plan).</p>
+
+  <h4 id="pro-missing">I bought Pro, but it isn&rsquo;t unlocked</h4>
+  <p>First, tap Restore Purchases on the purchase screen. Also check that your iPhone is signed in with the Apple Account you bought with and that it&rsquo;s online. Widgets can take a while to update, because iPhone decides when they refresh. If it still doesn&rsquo;t work, contact us with your iOS version and what you see.</p>
+
+  <h4 id="pro-refund">I want a refund</h4>
+  <p>Apple handles refunds for purchases. Request one at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> (&ldquo;Report a Problem&rdquo;).</p>
+
+  <h4>Are there terms of use?</h4>
+  <p>Buying Koyomaru Pro is covered by Apple&rsquo;s standard license agreement (<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a>). For how your information is handled, see the <a href="privacy.html">Privacy Policy</a>.</p>
 
   <h3>Switching apps and your data</h3>
 
@@ -213,7 +243,7 @@
   <p>Events sync through your iPhone&rsquo;s calendar accounts. Koyomaru has no sync of its own.</p>
 
   <h4>Does it cost anything?</h4>
-  <p>The current version has no in-app purchases.</p>
+  <p>You can download and use the app without buying anything. The paid feature set is Koyomaru Pro, an optional in-app purchase. The month view, adding and editing events, search, the app lock, .ics import, and the small Today widget work without a purchase. Pro&rsquo;s plans and prices are shown in the app under Settings &gt; Plan. See <a href="#pro-what">Koyomaru Pro</a> for details.</p>
 
   <h2>Requirements</h2>
   <p>iPhone running iOS 18.0 or later. iPad is not supported. The app is available in Japanese and English.</p>

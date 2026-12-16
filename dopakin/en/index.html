@@ -217,9 +217,10 @@
      作り方は dopakin-work/fb1207/lp-shots.py。
        スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
        900px〜 … 7枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
-     枠に対して画像を 700% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。
-     ⚠️ 枚数を変えたら、下の 9240/2868（= 1320 x 枚数 / 2868）も直す。 */
-  .shots{ padding-block:0 clamp(8px,2vw,16px); }
+     枠に対して画像を 700% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。 */
+  /* ヒントの下が次の区画の境目に付かないよう、下に余白を取る。後から読まれる共有 CSS の
+     `.app-detail .shots{ padding-block:22px 0; }` に勝つよう、body.app-detail で詳細度を上げる。 */
+  body.app-detail .shots{ padding-bottom:24px; }
   .shot{ margin:0; }
   .sr-only{
     position:absolute; width:1px; height:1px; margin:-1px; padding:0;
@@ -270,7 +271,8 @@
 
   /* ===== 拡大表示 =====
      .shot-slide と同じ切り抜きで、1画面を画面の高さいっぱいに出す。
-     900px 以上は送る必要がないので、7枚まとめて画面に収める。 */
+     PC も同じ表示にして、点・矢印キー・スワイプで1枚ずつ送る。7枚まとめて画面に収めると、
+     1枚の幅が通常表示とほとんど変わらず（1280px 幅で約1.08倍）拡大にならないため。 */
   .lightbox{
     position:fixed; inset:0; width:100%; height:100dvh; max-width:100%; max-height:100dvh;
     margin:0; padding:0; border:0; overflow:hidden; background:#000;
@@ -314,18 +316,6 @@
     background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.35);
     color:#fff; font-size:24px; line-height:1; cursor:pointer;
   }
-  @media (min-width:900px){
-    .lightbox[open]{ display:flex; align-items:center; justify-content:center; padding:24px; }
-    /* 幅は「入る高さから逆算した幅」と「実際の幅」の小さい方。max-width で詰めると
-       高さが比率どおりに縮まず、切り出し位置がずれる。 */
-    .lightbox-track{
-      width:min(100%, calc((100dvh - 48px) * 9240 / 2868)); height:auto; aspect-ratio:9240/2868;
-      overflow:visible; scroll-snap-type:none;
-    }
-    .lightbox-slide{ flex:1 1 0; height:auto; }
-    .lightbox-pane{ width:100%; height:auto; }
-    .lightbox-dots{ display:none; }
-  }
 </style>
   <link rel="stylesheet" href="../../assets/app-detail.css">
 </head>
@@ -357,7 +347,7 @@
 
   <!-- 7分割の合成画像を、7枚のスクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
        中身は ASC に上げている英語の訴求画像そのもの（01〜03, 05〜08。04 は未作成）。作り方は dopakin-work/fb1207/lp-shots.py。
-       ⚠️ 画面を足したり撮り直したりしたら、sr-only の説明・各ボタンの n of 7・data-zoom の @2x・CSS の 9240/2868 も揃えること。 -->
+       ⚠️ 画面を足したり撮り直したりしたら、sr-only の説明・各ボタンの n of 7・data-zoom の @2x も揃えること。 -->
   <section class="shots" aria-label="App screens">
     <div class="wrap">
       <figure class="shot">

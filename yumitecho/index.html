@@ -43,7 +43,7 @@
   .try{ text-align:center; max-width:400px; width:100%; margin-inline:auto; } .count{ font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif; font-size:26px; font-weight:600; margin:0 0 14px; }
   .slots{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:10px; } .slots i{ height:52px; border:1px solid var(--ring); border-radius:12px; display:grid; place-items:center; background:var(--surface); } .slots i.hit{ background:var(--hit); } .slots i.empty{ background:none; opacity:.6; } .slots svg{ width:22px; height:22px; stroke:var(--ink); fill:none; stroke-width:2.4; stroke-linecap:round; }
   .mato{ display:block; width:100%; touch-action:manipulation; cursor:crosshair; } .note{ font-size:13px; color:var(--ink-2); margin:0; } .again{ font:inherit; font-size:14px; font-weight:600; color:var(--link); background:none; border:0; min-height:44px; padding:0 12px; cursor:pointer; }
-  section{ padding:56px 0; border-top:1px solid var(--line); } h2{ font-size:clamp(22px,3.6vw,28px); line-height:1.5; margin:0 0 16px; } h3{ font-size:20px; line-height:1.5; margin:0 0 8px; } section p,section li{ color:var(--ink-2); } section p{ margin:0; max-width:42em; } p,li{ text-wrap:pretty; }
+  section{ padding:56px 0; border-top:1px solid var(--line); } h2{ font-size:clamp(22px,3.6vw,28px); line-height:1.5; margin:0 0 16px; } h2.step{ font-size:20px; margin:0 0 8px; } section p,section li{ color:var(--ink-2); } section p{ margin:0; max-width:42em; } p,li{ text-wrap:pretty; }
   .three,.two{ display:grid; gap:40px; } ul{ margin:0; padding-left:1.3em; }
   footer{ border-top:1px solid var(--line); padding:28px 0 48px; font-size:14px; color:var(--ink-2); } footer nav{ display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:12px; }
   @media (min-width:860px){ .hero{ grid-template-columns:1.1fr .9fr; padding:56px 0 96px; } .three{ grid-template-columns:repeat(3,1fr); } .two{ grid-template-columns:1fr 1fr; } }
@@ -64,14 +64,14 @@
     <div class="try" data-word="{s}射 {h}中">
       <p class="count" aria-live="polite"></p>
       <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <svg class="mato" viewBox="-180 -140 360 280" role="img" aria-label="霞的の見本。押した位置に矢所の点が入ります"><circle r="100" fill="var(--black)"/><circle r="81.667" fill="var(--white)"/><circle r="65" fill="var(--black)"/><circle r="56.667" fill="var(--white)"/><circle r="40" fill="var(--black)"/><circle r="20" fill="var(--white)"/><circle r="99.5" fill="none" stroke="var(--ring)"/><g class="dots"></g></svg>
+      <svg class="mato" viewBox="-180 -140 360 280" role="button" tabindex="0" aria-label="霞的の見本。押した位置に矢所の点が入ります。キーボードでは中心に入ります"><circle r="100" fill="var(--black)"/><circle r="81.667" fill="var(--white)"/><circle r="65" fill="var(--black)"/><circle r="56.667" fill="var(--white)"/><circle r="40" fill="var(--black)"/><circle r="20" fill="var(--white)"/><circle r="99.5" fill="none" stroke="var(--ring)"/><g class="dots"></g></svg>
       <p class="note">的を押すと、矢所と○×が入ります（見本）</p>
       <button type="button" class="again">消してもう一度</button>
     </div>
   </div>
-  <section><div class="three"><div><h3>四つ矢を、4タップで</h3><p>「中り」「外れ」を押すだけで、立ごとの的中を記録できます。二つ矢や、本数を変えた立も入れられます。</p></div><div><h3>的をタップして、矢所を残す</h3><p>霞的の図をタップすると、矢が届いた位置を記録できます。指の上に拡大鏡が出るので、指で隠れません。的の外も残せます。</p></div><div><h3>気づきを書いて、次の稽古へ</h3><p>指導されたことや気づいたことを、的中と同じ記録に書けます。次に意識したいことは、チェックリストにしてホームで確認できます。</p></div></div></section>
+  <section><div class="three"><div><h2 class="step">四つ矢を、4タップで</h2><p>「中り」「外れ」を押すだけで、立ごとの的中を記録できます。二つ矢や、本数を変えた立も入れられます。</p></div><div><h2 class="step">的をタップして、矢所を残す</h2><p>霞的の図をタップすると、矢が届いた位置を記録できます。指の上に拡大鏡が出るので、指で隠れません。的の外も残せます。</p></div><div><h2 class="step">気づきを書いて、次の稽古へ</h2><p>指導されたことや気づいたことを、的中と同じ記録に書けます。次に意識したいことは、チェックリストにしてホームで確認できます。</p></div></div></section>
   <section class="two"><div><h2>こんな人に</h2><ul><li>的中と稽古のメモを別々に書いている</li><li>先生に言われたことを、次の稽古の前に見返したい</li><li>的中率だけでなく、矢がどこに集まるかも残したい</li></ul></div><div><h2>記録の保存について</h2><p>記録は、お使いの iPhone の中に保存します。アカウントの登録は要りません。ほかの端末との同期はありません。アプリを削除すると記録も消えるので、設定の「記録を書き出す」で控えを残せます（書き出したファイルをアプリに読み込む機能はありません）。</p></div></section>
-  <section><h2>弓手帳 Pro</h2><p>的中率の推移、射順ごとの的中率、矢所の傾向を見られる買い切りの特典です。記録・統計・検索・書き出しは、Pro がなくてもすべて使えます。</p><p style="margin-top:12px">iOS 26 以降の iPhone に対応します。</p></section>
+  <section><h2>弓手帳 Pro</h2><p>的中率の推移、射順（立の何本目か）ごとの的中率、矢所の傾向を見られる買い切りの特典です。記録・統計・検索・書き出しは、Pro がなくてもすべて使えます。</p><p style="margin-top:12px">iOS 26 以降の iPhone に対応します。</p></section>
 </main>
 <footer><div class="wrap"><nav><a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a><a href="../">TempuraApps のアプリ一覧</a></nav>&copy; 2026 TempuraApps</div></footer>
 <script>
@@ -93,6 +93,13 @@
       const r = svg.getBoundingClientRect();
       if (shots.length === 4) shots = [];
       shots.push([(event.clientX - r.left) / r.width * 360 - 180, (event.clientY - r.top) / r.height * 280 - 140]);
+      draw();
+    });
+    svg.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (shots.length === 4) shots = [];
+      shots.push([0, 0]);
       draw();
     });
     box.querySelector('.again').addEventListener('click', () => { shots = []; draw(); });

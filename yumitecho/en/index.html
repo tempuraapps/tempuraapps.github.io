@@ -43,7 +43,7 @@
   .try{ text-align:center; max-width:400px; width:100%; margin-inline:auto; } .count{ font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif; font-size:26px; font-weight:600; margin:0 0 14px; }
   .slots{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:10px; } .slots i{ height:52px; border:1px solid var(--ring); border-radius:12px; display:grid; place-items:center; background:var(--surface); } .slots i.hit{ background:var(--hit); } .slots i.empty{ background:none; opacity:.6; } .slots svg{ width:22px; height:22px; stroke:var(--ink); fill:none; stroke-width:2.4; stroke-linecap:round; }
   .mato{ display:block; width:100%; touch-action:manipulation; cursor:crosshair; } .note{ font-size:13px; color:var(--ink-2); margin:0; } .again{ font:inherit; font-size:14px; font-weight:600; color:var(--link); background:none; border:0; min-height:44px; padding:0 12px; cursor:pointer; }
-  section{ padding:56px 0; border-top:1px solid var(--line); } h2{ font-size:clamp(22px,3.6vw,28px); line-height:1.5; margin:0 0 16px; } h3{ font-size:20px; line-height:1.5; margin:0 0 8px; } section p,section li{ color:var(--ink-2); } section p{ margin:0; max-width:42em; } p,li{ text-wrap:pretty; }
+  section{ padding:56px 0; border-top:1px solid var(--line); } h2{ font-size:clamp(22px,3.6vw,28px); line-height:1.5; margin:0 0 16px; } h2.step{ font-size:20px; margin:0 0 8px; } section p,section li{ color:var(--ink-2); } section p{ margin:0; max-width:42em; } p,li{ text-wrap:pretty; }
   .three,.two{ display:grid; gap:40px; } ul{ margin:0; padding-left:1.3em; }
   footer{ border-top:1px solid var(--line); padding:28px 0 48px; font-size:14px; color:var(--ink-2); } footer nav{ display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:12px; }
   @media (min-width:860px){ .hero{ grid-template-columns:1.1fr .9fr; padding:56px 0 96px; } .three{ grid-template-columns:repeat(3,1fr); } .two{ grid-template-columns:1fr 1fr; } }
@@ -58,18 +58,18 @@
       <p class="id"><img src="../icon-180.png" width="72" height="72" alt=""><span class="name">Yumitecho</span></p>
       <h1><span>Every arrow and every insight,</span> <span>in one notebook.</span></h1>
       <p class="lead">A practice notebook for kyudo that keeps every arrow, where it landed and what you noticed together.</p>
-      <!-- 配信開始時: 下の札を App Store バッジ（../assets/app-store-badge-*.svg）に置き換える。 -->
+      <!-- 配信開始時: 下の札を App Store バッジ（../../assets/app-store-badge-*.svg）に置き換える。 -->
       <p class="coming">Coming soon</p>
     </div>
     <div class="try" data-word="{h} of {s} hit">
       <p class="count" aria-live="polite"></p>
       <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <svg class="mato" viewBox="-180 -140 360 280" role="img" aria-label="Sample kasumi target. Press to place an arrow"><circle r="100" fill="var(--black)"/><circle r="81.667" fill="var(--white)"/><circle r="65" fill="var(--black)"/><circle r="56.667" fill="var(--white)"/><circle r="40" fill="var(--black)"/><circle r="20" fill="var(--white)"/><circle r="99.5" fill="none" stroke="var(--ring)"/><g class="dots"></g></svg>
-      <p class="note">Press the target to place an arrow (sample)</p>
+      <svg class="mato" viewBox="-180 -140 360 280" role="button" tabindex="0" aria-label="Sample kasumi target. Press to place an arrow. With a keyboard, it goes to the center"><circle r="100" fill="var(--black)"/><circle r="81.667" fill="var(--white)"/><circle r="65" fill="var(--black)"/><circle r="56.667" fill="var(--white)"/><circle r="40" fill="var(--black)"/><circle r="20" fill="var(--white)"/><circle r="99.5" fill="none" stroke="var(--ring)"/><g class="dots"></g></svg>
+      <p class="note">Press the target to add a placement and a hit or miss (sample)</p>
       <button type="button" class="again">Clear and try again</button>
     </div>
   </div>
-  <section><div class="three"><div><h3>Four arrows in four taps</h3><p>Tap Hit or Miss for each arrow of a round. Rounds of two arrows or any other number work too.</p></div><div><h3>Tap the target to mark placement</h3><p>Tap the target drawing to record where the arrow landed, inside or outside the target. A magnifier appears above your finger.</p></div><div><h3>Write it down for next time</h3><p>Keep what you were taught and what you noticed in the same record. Things to focus on next become a checklist on Home.</p></div></div></section>
+  <section><div class="three"><div><h2 class="step">Four arrows in four taps</h2><p>Tap Hit or Miss for each arrow of a round. Rounds of two arrows or any other number work too.</p></div><div><h2 class="step">Tap the target to mark placement</h2><p>Tap the target drawing to record where the arrow landed, inside or outside the target. A magnifier appears above your finger, so your finger never hides the spot.</p></div><div><h2 class="step">Write it down for next time</h2><p>Keep what you were taught and what you noticed in the same record. Things to focus on next become a checklist on Home.</p></div></div></section>
   <section class="two"><div><h2>Made for you if</h2><ul><li>You keep hits and notes in separate places</li><li>You want to reread your teacher’s advice before practice</li><li>You want to record where arrows group, not only the hit rate</li></ul></div><div><h2>About your records</h2><p>Records are stored on your iPhone. No account is needed. There is no sync with other devices. Deleting the app deletes your records, so you can keep a copy with “Export Records” in Settings (exported files cannot be imported back into the app).</p></div></section>
   <section><h2>Yumitecho Pro</h2><p>A one-time purchase that adds hit-rate trend, hit rate by arrow order and placement tendency. Recording, stats, search and export all work without Pro.</p><p style="margin-top:12px">For iPhone with iOS 26 or later.</p></section>
 </main>
@@ -93,6 +93,13 @@
       const r = svg.getBoundingClientRect();
       if (shots.length === 4) shots = [];
       shots.push([(event.clientX - r.left) / r.width * 360 - 180, (event.clientY - r.top) / r.height * 280 - 140]);
+      draw();
+    });
+    svg.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      if (shots.length === 4) shots = [];
+      shots.push([0, 0]);
       draw();
     });
     box.querySelector('.again').addEventListener('click', () => { shots = []; draw(); });

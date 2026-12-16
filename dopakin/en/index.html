@@ -233,6 +233,9 @@
   }
   .shot-track::-webkit-scrollbar{ display:none; }
   .shot-slide{
+    /* 枠線を外側に出す。border-box のままだと絵の幅が 258px なのに縦横比は枠ごとで決まり、
+       1枚ぶんの幅（約259px）と送り幅（258px）がずれて、後ろの画面ほど前の画面の端が覗く。 */
+    box-sizing:content-box;
     flex:0 0 auto; width:260px; aspect-ratio:1320/2868; scroll-snap-align:center;
     position:relative; overflow:hidden; margin:0; padding:0; background:none;
     border:1px solid var(--border); border-radius:12px; box-shadow:var(--shot-shadow);

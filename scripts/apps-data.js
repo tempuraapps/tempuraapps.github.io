@@ -76,8 +76,8 @@ const apps = [
   },
   {
     slug: 'mezawake', category: 'life', comingSoon: true,
-    ja: ['メザワケ', '出社・在宅・休日の目覚まし', '明日の予定に、ぴったりの目覚まし。'],
-    en: ['Mezawake', 'Alarms for office, remote and days off', 'The right alarm for tomorrow.']
+    ja: ['メザワケ', '出社・在宅・学校の目覚まし時計', '明日の予定に、ぴったりの目覚まし。'],
+    en: ['Mezawake', 'Alarms for work and school days', 'The right alarm for tomorrow.']
   }
 ];
 

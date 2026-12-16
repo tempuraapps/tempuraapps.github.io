@@ -31,19 +31,16 @@
     /* ===== THEME TOKENS（アプリの Theme.swift・CalendarInfo.swift と同じ値。推測で足さない）=====
        --accent はコーラルの「文字用」(deep)。塗りの #E06A50 を文字に使うとコントラストが足りない。
        実測（WCAG）: light  accent/bg 5.19・accent/淡色地(7%) 4.81・ink-2/bg 5.62・ink-2/淡色地 5.21
-                     dark   accent/bg 9.21・accent/淡色地(7%) 6.57・ink-2/bg 7.57・ink-2/淡色地 5.40
-       --sun / --sat は Theme.sunday / Theme.saturday（曜日の見出しと日付だけに使う）。地の 4% 混ぜの上で light 4.70 以上（7% だと日曜が 4.50 で境目）。 */
+                     dark   accent/bg 9.21・accent/淡色地(7%) 6.57・ink-2/bg 7.57・ink-2/淡色地 5.40 */
     --bg:#FFFCF9; --surface:#FFFFFF; --ink:#292B30; --ink-2:#656668;
-    --accent:#B5492F; --border:#E2DCD6; --grad-a:#E06A50; --grad-b:#FCE8DF;
-    --sun:#C4443A; --sat:#2F62B8;
+    --accent:#B5492F; --border:#E2DCD6; --grad-a:#E06A50;
     --icon-shadow:0 16px 40px rgba(0,0,0,.12), 0 0 0 1px rgba(41,43,48,.06);
     --shot-shadow:0 14px 36px rgba(0,0,0,.12);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --bg:#151517; --surface:#26272B; --ink:#F1F2F4; --ink-2:#A6A7A9;
-      --accent:#F5A491; --border:#37383D; --grad-a:#E57A62; --grad-b:#3A2A25;
-      --sun:#F08A80; --sat:#8AB1F2;
+      --accent:#F5A491; --border:#37383D; --grad-a:#E57A62;
       --icon-shadow:0 16px 40px rgba(0,0,0,.5);
       --shot-shadow:0 16px 44px rgba(0,0,0,.6);
     }
@@ -91,7 +88,7 @@
   }
 
   /* ===== 画面の紹介（LP共通）=====
-     素材は「4画面ぶんを横に並べた1枚の合成画像」（比率16:9）。これを CSS で4分割して
+     素材は「6画面ぶんを横に並べた1枚の合成画像」（7920x2868）。これを CSS で6分割して
      1画面ずつ見せる。画像ファイルは1枚のままで、追加の書き出しは要らない。
        スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
        900px〜 … 6枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
@@ -300,7 +297,7 @@
   </section>
 
   <!-- 6分割の合成画像を、6枚のスクリーンショットとして見せる仕掛け。
-       中身は ASC に上げている掲載画像 v3 の 01〜06（release ノートの `store-shots/v3/out/{ja,en}/`）。
+       中身は ASC に上げている掲載画像 v3 の 01〜06（このリポジトリの外、~/git/release/112_notes/Koyomaru_2026-12-04/store-shots/v3/out/{ja,en}/）。
        ⚠️ 画面を撮り直したら、sr-only の説明と data-zoom の @2x も必ず揃えること。 -->
   <section class="shots" aria-label="App screens">
     <div class="wrap">

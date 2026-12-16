@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempuraApps | 弓手帳 - 弓道の的中・矢所の記録</title>
+<meta name="description" content="一射ごとの○×と矢所、稽古で気づいたことを、まとめて残せる弓道の記録アプリ。四つ矢は4タップ。的をタップして矢所も残せます。">
+<meta name="theme-color" content="#FBF4EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1917" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tempuraapps.github.io/yumitecho/">
+<link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/yumitecho/">
+<link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/yumitecho/en/">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/yumitecho/">
+<link rel="icon" type="image/png" sizes="64x64" href="./icon-64.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempuraApps">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="TempuraApps | 弓手帳 - 弓道の的中・矢所の記録">
+<meta property="og:description" content="一射ごとの○×と矢所、稽古で気づいたことを、まとめて残せる弓道の記録アプリ。四つ矢は4タップ。的をタップして矢所も残せます。">
+<meta property="og:url" content="https://tempuraapps.github.io/yumitecho/">
+<meta property="og:image" content="https://tempuraapps.github.io/yumitecho/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="弓手帳（アプリアイコン）">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{ color-scheme:light dark; --paper:#FBF4EB; --sunken:#F2E8DE; --surface:#FFFDF8; --ink:#3D302A; --ink-2:#70645D; --link:#476B7B; --coral:#D48D70; --line:#E2D8CD; --ring:#8F8279; --hit:#F7E1D6; --mark:#C4583A; --hill:#9FB4BF; --white:#FBF7F0; --black:#2B2420; }
+  @media (prefers-color-scheme:dark){ :root{ --paper:#1E1917; --sunken:#352C28; --surface:#2A2320; --ink:#F1E9DF; --ink-2:#B8ABA0; --link:#9CC0D0; --line:#3F3530; --ring:#95887E; --hit:#4A2F25; --hill:#5E7785; } }
+  *{ box-sizing:border-box; } html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Helvetica Neue",Arial,sans-serif; line-height:1.9; font-size:16px; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2,h3,.name{ font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif; font-weight:600; }
+  a{ color:var(--link); text-underline-offset:3px; } a:focus-visible,button:focus-visible,[tabindex]:focus-visible{ outline:3px solid var(--link); outline-offset:3px; border-radius:6px; }
+  .wrap{ max-width:1000px; margin-inline:auto; padding-inline:24px; }
+  header{ padding:20px 0; } .bar{ display:flex; justify-content:space-between; font-size:14px; } .bar a{ text-decoration:none; font-weight:600; }
+  .hero{ position:relative; display:grid; gap:48px; align-items:center; padding:32px 0 72px; }
+  .hill{ position:absolute; z-index:-1; right:-120px; top:-70px; width:min(560px,80vw); opacity:.55; }
+  .id{ display:flex; align-items:center; gap:16px; margin:0 0 28px; } .id img{ border-radius:22.37%; display:block; } .name{ font-size:24px; letter-spacing:.08em; line-height:1.3; } .name::after{ content:""; display:block; width:24px; height:2px; border-radius:2px; background:var(--coral); margin-top:6px; }
+  .coming{ display:inline-block; margin:26px 0 0; font-size:14px; font-weight:700; border:1px solid var(--ring); border-radius:99px; padding:4px 18px; }
+  h1{ font-weight:400; font-size:clamp(32px,6vw,50px); line-height:1.5; margin:0 0 18px; letter-spacing:.02em; text-wrap:balance; } h1 span{ display:inline-block; }
+  .lead{ color:var(--ink-2); margin:0; max-width:32em; font-size:17px; }
+  .try{ text-align:center; max-width:400px; width:100%; margin-inline:auto; } .count{ font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,serif; font-size:26px; font-weight:600; margin:0 0 14px; }
+  .slots{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:10px; } .slots i{ height:52px; border:1px solid var(--ring); border-radius:12px; display:grid; place-items:center; background:var(--surface); } .slots i.hit{ background:var(--hit); } .slots i.empty{ background:none; opacity:.6; } .slots svg{ width:22px; height:22px; stroke:var(--ink); fill:none; stroke-width:2.4; stroke-linecap:round; }
+  .mato{ display:block; width:100%; touch-action:manipulation; cursor:crosshair; } .note{ font-size:13px; color:var(--ink-2); margin:0; } .again{ font:inherit; font-size:14px; font-weight:600; color:var(--link); background:none; border:0; min-height:44px; padding:0 12px; cursor:pointer; }
+  section{ padding:56px 0; border-top:1px solid var(--line); } h2{ font-size:clamp(22px,3.6vw,28px); line-height:1.5; margin:0 0 16px; } h3{ font-size:20px; line-height:1.5; margin:0 0 8px; } section p,section li{ color:var(--ink-2); } section p{ margin:0; max-width:42em; } p,li{ text-wrap:pretty; }
+  .three,.two{ display:grid; gap:40px; } ul{ margin:0; padding-left:1.3em; }
+  footer{ border-top:1px solid var(--line); padding:28px 0 48px; font-size:14px; color:var(--ink-2); } footer nav{ display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:12px; }
+  @media (min-width:860px){ .hero{ grid-template-columns:1.1fr .9fr; padding:56px 0 96px; } .three{ grid-template-columns:repeat(3,1fr); } .two{ grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a href="../">TempuraApps</a><a href="en/" lang="en" hreflang="en">English</a></div></header>
+<main class="wrap">
+  <div class="hero">
+    <svg class="hill" viewBox="0 0 560 420" aria-hidden="true"><defs><linearGradient id="g" x1=".3" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="var(--hill)" stop-opacity=".75"/><stop offset="1" stop-color="var(--hill)" stop-opacity="0"/></linearGradient><filter id="w"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></defs><path filter="url(#w)" fill="url(#g)" d="M40 420C130 330 190 190 290 120S470 40 600 30V420z"/></svg>
+    <div>
+      <p class="id"><img src="./icon-180.png" width="72" height="72" alt=""><span class="name">弓手帳</span></p>
+      <h1><span>一射と気づきを、</span><span>ひとつの手帳に。</span></h1>
+      <p class="lead">一射ごとの○×と矢所、稽古で気づいたことを、まとめて残せる弓道の記録アプリです。</p>
+      <!-- 配信開始時: 下の札を App Store バッジ（../assets/app-store-badge-*.svg）に置き換える。 -->
+      <p class="coming">近日公開</p>
+    </div>
+    <div class="try" data-word="{s}射 {h}中">
+      <p class="count" aria-live="polite"></p>
+      <div class="slots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <svg class="mato" viewBox="-180 -140 360 280" role="img" aria-label="霞的の見本。押した位置に矢所の点が入ります"><circle r="100" fill="var(--black)"/><circle r="81.667" fill="var(--white)"/><circle r="65" fill="var(--black)"/><circle r="56.667" fill="var(--white)"/><circle r="40" fill="var(--black)"/><circle r="20" fill="var(--white)"/><circle r="99.5" fill="none" stroke="var(--ring)"/><g class="dots"></g></svg>
+      <p class="note">的を押すと、矢所と○×が入ります（見本）</p>
+      <button type="button" class="again">消してもう一度</button>
+    </div>
+  </div>
+  <section><div class="three"><div><h3>四つ矢を、4タップで</h3><p>「中り」「外れ」を押すだけで、立ごとの的中を記録できます。二つ矢や、本数を変えた立も入れられます。</p></div><div><h3>的をタップして、矢所を残す</h3><p>霞的の図をタップすると、矢が届いた位置を記録できます。指の上に拡大鏡が出るので、指で隠れません。的の外も残せます。</p></div><div><h3>気づきを書いて、次の稽古へ</h3><p>指導されたことや気づいたことを、的中と同じ記録に書けます。次に意識したいことは、チェックリストにしてホームで確認できます。</p></div></div></section>
+  <section class="two"><div><h2>こんな人に</h2><ul><li>的中と稽古のメモを別々に書いている</li><li>先生に言われたことを、次の稽古の前に見返したい</li><li>的中率だけでなく、矢がどこに集まるかも残したい</li></ul></div><div><h2>記録の保存について</h2><p>記録は、お使いの iPhone の中に保存します。アカウントの登録は要りません。ほかの端末との同期はありません。アプリを削除すると記録も消えるので、設定の「記録を書き出す」で控えを残せます（書き出したファイルをアプリに読み込む機能はありません）。</p></div></section>
+  <section><h2>弓手帳 Pro</h2><p>的中率の推移、射順ごとの的中率、矢所の傾向を見られる買い切りの特典です。記録・統計・検索・書き出しは、Pro がなくてもすべて使えます。</p><p style="margin-top:12px">iOS 26 以降の iPhone に対応します。</p></section>
+</main>
+<footer><div class="wrap"><nav><a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a><a href="../">TempuraApps のアプリ一覧</a></nav>&copy; 2026 TempuraApps</div></footer>
+<script>
+  // 的を押すと点が入り、○×が決まる見本（アプリと同じ: 的の半径の内側なら中り）。
+  (() => {
+    const box = document.querySelector('.try'), svg = box.querySelector('.mato'), dots = box.querySelector('.dots');
+    const start = [[-16, -28], [105, -78], [20, 32]];
+    let shots = start.slice();
+    const draw = () => {
+      const hits = shots.map(([x, y]) => Math.hypot(x, y) <= 100);
+      dots.innerHTML = shots.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="7" fill="${hits[i] ? 'var(--mark)' : 'var(--white)'}" stroke="${hits[i] ? 'var(--white)' : 'var(--mark)'}" stroke-width="${hits[i] ? 1.2 : 3}"/>`).join('');
+      box.querySelectorAll('.slots i').forEach((slot, i) => {
+        slot.className = i in hits ? (hits[i] ? 'hit' : '') : 'empty';
+        slot.innerHTML = i in hits ? (hits[i] ? '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>') : '<svg viewBox="0 0 24 24"><path d="M8 12h8"/></svg>';
+      });
+      box.querySelector('.count').textContent = box.dataset.word.replace('{s}', shots.length).replace('{h}', hits.filter(Boolean).length);
+    };
+    svg.addEventListener('click', (event) => {
+      const r = svg.getBoundingClientRect();
+      if (shots.length === 4) shots = [];
+      shots.push([(event.clientX - r.left) / r.width * 360 - 180, (event.clientY - r.top) / r.height * 280 - 140]);
+      draw();
+    });
+    box.querySelector('.again').addEventListener('click', () => { shots = []; draw(); });
+    draw();
+  })();
+</script>
+</body>
+</html>

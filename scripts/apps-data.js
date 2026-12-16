@@ -78,6 +78,11 @@ const apps = [
     slug: 'mezawake', category: 'life', comingSoon: true,
     ja: ['メザワケ', '出社・在宅・学校の目覚まし時計', '明日の予定に、ぴったりの目覚まし。'],
     en: ['Mezawake', 'Alarms for work and school days', 'The right alarm for tomorrow.']
+  },
+  {
+    slug: 'yumitecho', category: 'records', comingSoon: true,
+    ja: ['弓手帳', '弓道の的中・矢所の記録', '一射と気づきを、ひとつの手帳に。'],
+    en: ['Yumitecho', 'Kyudo notebook', 'Every arrow and every insight, in one notebook.']
   }
 ];
 

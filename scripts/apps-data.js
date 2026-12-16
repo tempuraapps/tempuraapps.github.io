@@ -73,6 +73,11 @@ const apps = [
     slug: 'dopakin', category: 'records', comingSoon: true,
     ja: ['ドパキン', 'SNS・動画のアプリロック', '決めた時間は、もう開けない。'],
     en: ['Dopakin', 'App lock for social and video apps', 'Locked until the time you set.']
+  },
+  {
+    slug: 'mezawake', category: 'life', comingSoon: true,
+    ja: ['メザワケ', '出社・在宅・休日の目覚まし', '明日の予定に、ぴったりの目覚まし。'],
+    en: ['Mezawake', 'Alarms for office, remote and days off', 'The right alarm for tomorrow.']
   }
 ];
 

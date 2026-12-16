@@ -212,6 +212,9 @@
   }
   /* スマホ幅でも見出しを語の途中で折らない（共有 CSS は 680px 以下で .nowrap を解除するため、ページ内で戻す） */
   @media (max-width:680px){ .hero-inner h1 .nowrap{ display:inline-block; } }
+  /* プライバシー欄の見出しは .nowrap が1つでも枠の内側（320px 幅で約250px）より長いと横にはみ出す。
+     360px 未満では語の途中でも折り返す。 */
+  @media (max-width:359px){ .privacy-box h2 .nowrap{ white-space:normal; } }
   /* ===== 画面の紹介（おそうじ合図の LP と同じ仕組み）=====
      素材は ASC の訴求画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
      作り方は dopakin-work/fb1207/lp-shots.py。
@@ -496,7 +499,7 @@
   <section class="privacy" aria-labelledby="privacy-h">
     <div class="wrap">
       <div class="privacy-box">
-        <h2 id="privacy-h"><span class="nowrap">何をロックしたかは、</span><span class="nowrap">あなたの iPhone だけが知っている</span></h2>
+        <h2 id="privacy-h"><span class="nowrap">何をロックしたかは、</span><span class="nowrap">あなたの iPhone だけが</span><span class="nowrap">知っている</span></h2>
         <p>ロックするアプリの選択とロックの記録の一覧は、端末の中にだけ保存され、当方のサーバーには送られません。アカウントの登録は要りません。改善のために利用状況（ロックを開始・完了したこと、設定した長さなど）をインストールごとのランダムな ID で計測しますが、どのアプリを選んだかは送りません。計測はアプリの「設定」でオフにできます。くわしくは<a href="./privacy.html">プライバシーポリシー</a>に書いています。</p>
       </div>
     </div>

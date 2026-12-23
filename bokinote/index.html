@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempuraApps | 簿記ノート - 仕訳を解くためのノート</title>
+<meta name="description" content="手元の問題集や動画の問題を、iPhone だけで解くための仕訳専用ノート。起動するとすぐ書けて、数字キーがそのまま電卓になります。">
+<meta name="theme-color" content="#F6F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19221D" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tempuraapps.github.io/bokinote/">
+<link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/bokinote/">
+<link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/bokinote/en/">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/bokinote/">
+<link rel="icon" type="image/png" sizes="64x64" href="./icon-64.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempuraApps">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="TempuraApps | 簿記ノート - 仕訳を解くためのノート">
+<meta property="og:description" content="手元の問題集や動画の問題を、iPhone だけで解くための仕訳専用ノート。起動するとすぐ書けて、数字キーがそのまま電卓になります。">
+<meta property="og:url" content="https://tempuraapps.github.io/bokinote/">
+<meta property="og:image" content="https://tempuraapps.github.io/bokinote/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="簿記ノート（アプリアイコン）">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{ color-scheme:light dark; --canvas:#F6F7F3; --surface:#FFFFFF; --ink:#263D32; --ink-2:#59685F; --primary:#476C55; --soft:#E6EDE5; --rule:#DCE3DA; --rule-strong:#87958B; }
+  @media (prefers-color-scheme:dark){ :root{ --canvas:#19221D; --surface:#26332B; --ink:#EDF2EC; --ink-2:#B5C6B9; --primary:#9AC6A6; --soft:#314538; --rule:#3E5045; --rule-strong:#7E9486; } }
+  *{ box-sizing:border-box; } html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--canvas); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.85; }
+  a{ color:var(--primary); text-underline-offset:3px; } a:focus-visible{ outline:3px solid var(--primary); outline-offset:3px; border-radius:4px; }
+  .page{ max-width:840px; margin-inline:auto; padding-inline:20px; }
+  .top{ display:flex; justify-content:space-between; padding-block:20px; font-size:14px; } .top a{ font-weight:600; text-decoration:none; }
+  .app{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:28px 0 24px; font-size:18px; font-weight:600; } .app img{ display:block; border-radius:22.37%; }
+  .soon{ background:var(--soft); color:var(--primary); border-radius:6px; padding:2px 10px; font-size:13px; font-weight:600; }
+  h1{ margin:0 0 14px; font-size:clamp(28px,6vw,44px); font-weight:600; line-height:1.4; text-wrap:balance; } h1 span{ display:inline-block; }
+  .lead{ margin:0; max-width:36em; color:var(--ink-2); }
+  .spread{ margin:36px 0 64px; }
+  .spread table{ width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; overflow:hidden; background:var(--surface); border:1px solid var(--rule); border-radius:12px; font-size:clamp(14px,2.2vw,18px); line-height:1.4; }
+  .spread th,.spread td{ height:48px; padding:6px 10px; font-weight:400; text-align:left; overflow-wrap:break-word; }
+  .spread .name{ width:29%; } .spread td:not(.n){ padding-right:0; }
+  .spread thead th{ height:36px; background:var(--soft); font-size:14px; font-weight:600; text-align:center; }
+  .spread tbody td{ border-bottom:1px dotted var(--rule-strong); } .spread tbody tr:last-child td{ border-bottom:0; }
+  .spread .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-left:0; }
+  .spread .gutter{ border-right:1px solid var(--rule-strong); }
+  .spread tfoot td{ background:var(--soft); border-top:4px double var(--rule-strong); } .spread tfoot td:not(.n){ color:var(--ink-2); font-size:14px; } .spread tfoot .n{ font-weight:600; }
+  .spread figcaption{ margin-top:10px; text-align:center; font-size:14px; color:var(--ink-2); }
+  section{ border-top:1px solid var(--rule); padding-block:32px; } h2{ margin:0 0 8px; font-size:20px; font-weight:600; line-height:1.5; }
+  section p,section ul{ margin:0; color:var(--ink-2); } section p+p,section ul+p{ margin-top:10px; } section ul{ padding-left:1.3em; } p,li{ text-wrap:pretty; }
+  footer{ border-top:1px solid var(--rule); padding-block:24px 48px; font-size:14px; color:var(--ink-2); } footer p{ margin:0; } footer p+p{ margin-top:8px; } footer a{ margin-right:20px; display:inline-block; }
+  @media (min-width:720px){ .spread th,.spread td{ padding-inline:20px; } section{ display:grid; grid-template-columns:310px 1fr; gap:32px; } h2{ margin:0; } }
+</style>
+</head>
+<body>
+<header class="page top"><a href="../">TempuraApps</a><a href="en/" lang="en" hreflang="en">English</a></header>
+<main class="page">
+  <!-- 配信開始時: 「近日公開」の札を外し、App Store バッジ（../assets/app-store-badge-*.svg）を .lead の下に置く。 -->
+  <p class="app"><img src="./icon-180.png" width="56" height="56" alt="">簿記ノート<span class="soon">近日公開</span></p>
+  <h1><span>紙の問題集、</span><span>スマホで仕訳。</span></h1>
+  <p class="lead">手元の問題集や動画の問題を、iPhone だけで解くための仕訳専用ノートです。登録はなく、起動するとすぐ書けます。</p>
+  <figure class="spread">
+    <table>
+      <colgroup><col class="name"><col><col class="name"><col></colgroup>
+      <thead><tr><th class="gutter" scope="colgroup" colspan="2">借方</th><th scope="colgroup" colspan="2">貸方</th></tr></thead>
+      <tbody>
+        <tr><td>現金</td><td class="n gutter">10,000</td><td>売上</td><td class="n">30,000</td></tr>
+        <tr><td>売掛金</td><td class="n gutter">20,000</td><td></td><td></td></tr>
+        <tr><td></td><td class="gutter"></td><td></td><td></td></tr>
+      </tbody>
+      <tfoot><tr><td>合計</td><td class="n gutter">30,000</td><td>合計</td><td class="n">30,000</td></tr></tfoot>
+    </table>
+    <figcaption>＝ 貸借一致</figcaption>
+  </figure>
+  <section><h2>科目は1回で選ぶ</h2><div><p>よく使う科目は、1回押すと入ります。ほかの科目は漢字・ひらがな・ローマ字で探せて、一覧にない名前もそのまま使えます。行は借方と貸方で別々に増やせるので、複合仕訳も書けます。</p></div></section>
+  <section><h2>数字キーで計算もする</h2><div><p>金額の数字キーは電卓を兼ねています。計算の結果は、「金額に反映」を押したときだけ欄に入ります。</p></div></section>
+  <section><h2>続けて解く</h2><div><p>保存すると、次の仕訳へ進みます。前の仕訳は ‹ › で見直せます。途中で閉じても、書きかけは残ります。</p></div></section>
+  <!-- screenshots -->
+  <section><h2>解いた仕訳は履歴に</h2><div><p>日付ごとに並びます。検索・編集・削除ができます。</p></div></section>
+  <section><h2>問題と模範解答は入っていません</h2><div><p>採点もしません。「貸借一致」は、借方と貸方の合計が同じかどうかの確認です。答え合わせは、お使いの問題集でしてください。</p></div></section>
+  <section><h2>簿記ノート Pro</h2><div><p>解いたあとの整理と復習に使う、買い切りの追加機能です。</p><ul><li>問題集ごとのノート</li><li>要復習の印と絞り込み</li><li>解き直し</li><li>CSV・PDF の書き出し</li></ul><p>仕訳の入力と記録は、Pro がなくても件数の上限なく使えます。広告はありません。</p></div></section>
+  <section><h2>記録は iPhone の中だけに</h2><div><p>アカウントも、記録を預かるサーバーもありません。iCloud での同期はなく、アプリを削除すると記録も消えます。</p></div></section>
+  <section><h2>対応環境</h2><div><p>iOS 18.0 以降の iPhone。日本語と英語で使えます。</p></div></section>
+</main>
+<footer class="page"><p><a href="support.html">使い方で困ったとき</a><a href="privacy.html">プライバシーポリシー</a><a href="../">ほかのアプリを見る</a></p><p>&copy; 2026 TempuraApps</p></footer>
+</body>
+</html>

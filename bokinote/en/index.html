@@ -49,6 +49,9 @@
   .spread figcaption{ margin-top:10px; text-align:center; font-size:14px; color:var(--ink-2); }
   section{ border-top:1px solid var(--rule); padding-block:32px; } h2{ margin:0 0 8px; font-size:20px; font-weight:600; line-height:1.5; }
   section p,section ul{ margin:0; color:var(--ink-2); } section p+p,section ul+p{ margin-top:10px; } section ul{ padding-left:1.3em; } p,li{ text-wrap:pretty; }
+  .screens{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0; padding-block:8px 40px; }
+  .screens img{ display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:12px; }
+  @media (max-width:600px){ .screens{ grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:62%; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-20px; padding-inline:20px; scroll-padding-inline:20px; } .screens img{ scroll-snap-align:start; } }
   footer{ border-top:1px solid var(--rule); padding-block:24px 48px; font-size:14px; color:var(--ink-2); } footer p{ margin:0; } footer p+p{ margin-top:8px; } footer a{ margin-right:20px; display:inline-block; }
   @media (min-width:720px){ .spread th,.spread td{ padding-inline:20px; } section{ display:grid; grid-template-columns:310px 1fr; gap:32px; } h2{ margin:0; } }
 </style>
@@ -76,7 +79,11 @@
   <section><h2>One tap for an account</h2><div><p>The accounts you use most are a tap away. Search for the rest, or type a name of your own. Add debit and credit lines separately to write compound entries.</p></div></section>
   <section><h2>Number keys that calculate</h2><div><p>The amount keypad is also a calculator. A result goes into the entry only when you tap “Use result”.</p></div></section>
   <section><h2>Save and keep going</h2><div><p>Saving takes you to the next entry. Use ‹ › to look back at earlier ones. If you leave halfway, your draft is still there.</p></div></section>
-  <!-- screenshots -->
+  <div class="screens" role="group" aria-label="Screens of the app" tabindex="0">
+    <img src="./screen-start.webp" width="640" height="1305" alt="The screen right after launch, with frequently used accounts">
+    <img src="./screen-expression.webp" width="640" height="1305" alt="Calculating 120,000 × 0.1 with the number keys">
+    <img src="./screen-history.webp" width="640" height="1305" alt="Entries listed by date in History">
+  </div>
   <section><h2>A history by date</h2><div><p>Search, edit or delete anything you’ve saved.</p></div></section>
   <section><h2>Bring your own problems</h2><div><p>Bokinote has no problems or answers inside, and it doesn’t grade you. “Balanced” only means that debits equal credits. Check your work against your workbook.</p></div></section>
   <section><h2>Bokinote Pro</h2><div><p>A one-time purchase for organizing and reviewing what you’ve solved.</p><ul><li>A notebook for each workbook</li><li>Review marks and a filter for them</li><li>Solve again</li><li>CSV and PDF export</li></ul><p>You can write and save as many entries as you like without Pro. There are no ads.</p></div></section>

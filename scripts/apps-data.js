@@ -83,6 +83,11 @@ const apps = [
     slug: 'yumitecho', category: 'records', comingSoon: true,
     ja: ['弓手帳', '弓道の的中・矢所の記録', '一射と気づきを、ひとつの手帳に。'],
     en: ['Yumitecho', 'Kyudo notebook', 'Every arrow and every insight, in one notebook.']
+  },
+  {
+    slug: 'bokinote', category: 'tools', comingSoon: true,
+    ja: ['簿記ノート', '仕訳を解くためのノート', '紙の問題集、スマホで仕訳。'],
+    en: ['Bokinote', 'A notepad for journal entries', 'Paper workbook, entries on your phone.']
   }
 ];
 

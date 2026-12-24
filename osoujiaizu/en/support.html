@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://tempuraapps.github.io/osoujiaizu/en/support.html">
 <link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/osoujiaizu/support.html">
 <link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/osoujiaizu/en/support.html">
-<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/osoujiaizu/support.html">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/osoujiaizu/en/support.html">
 <link rel="icon" type="image/png" sizes="64x64" href="../icon-64.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta property="og:type" content="website">
@@ -45,7 +45,7 @@
   /* キーボード操作中の現在位置。ブラウザ既定だと地色によっては見えない。 */
   a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
   .contact { margin-top:10px; padding:14px 16px; background:var(--soft); border:1px solid var(--border); border-radius:10px; }
-  .contact a { font-weight:600; }
+  .contact a { font-weight:600; overflow-wrap:anywhere; }
   footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--ink-2); font-size:13px; }
 </style>
 </head>
@@ -71,7 +71,10 @@
   <p>No. Re-planning moves this occurrence and the next one that follows it, and you can preview both dates before you confirm. The repeat schedule itself (weekly, monthly, and so on) stays exactly as it was. It changes only when you edit the task's schedule yourself.</p>
 
   <h3>How many notifications do I get?</h3>
-  <p>One notification per scheduled task. If you couldn't get to it on the day, you get one more notification the following evening, nudging you to re-plan it. While sharing, your devices generally don't notify you about tasks assigned to someone else (unassigned tasks notify everyone).</p>
+  <p>One notification per scheduled task. If you couldn't get to it on the day, you get one more notification the following evening, nudging you to re-plan it. While sharing, your devices generally don't notify you about tasks assigned to someone else (tasks with no assignee notify everyone).</p>
+
+  <h3>I'm not getting notifications</h3>
+  <p>Check these in order. (1) In the app's Settings, under "Notifications", "Notify on scheduled days" should be on. If "Allow notifications" or "Open notification settings" appears just below it, notifications aren't allowed on the iPhone side, so tap that row and allow them. (2) On the task's detail screen, open "Edit" under "Next up" and check that "Notify on the day" is on and "Notification time" is right. (3) While sharing, tasks assigned to someone else generally don't notify your device. (4) Check that a Focus (such as Do Not Disturb) isn't silencing them.</p>
 
   <h3>Can I undo a task I marked as done?</h3>
   <p>Yes, on the same day. Open the task's detail screen and tap "Undo". A task can only be completed once a day, so tapping repeatedly won't create duplicate records for the same day.</p>
@@ -80,7 +83,7 @@
   <p>From the button at the bottom right of the Schedule screen, you can add it as a one-off task. All you need is a name, a room, and a rough duration, and you choose today, tomorrow, or a specific date. It doesn't repeat once it's done.</p>
 
   <h3>Can I search by the tools I use?</h3>
-  <p>Yes. Register your tools and attach them to tasks, then type a tool's name into the search field on the task list to see every task that uses it. You can also search by cycle (such as "every Sunday") or by room name. Renaming a tool updates every task that uses it.</p>
+  <p>Yes. Register your tools and attach them to tasks, then type a tool's name into the search field on the Tasks screen to see every task that uses it. The search field appears once you have eight or more tasks. You can also search by task name, room name, or cycle (such as "every 3 days"). Renaming a tool updates every task that uses it.</p>
 
   <h3>Where are my photos stored?</h3>
   <p>On your device. They are never sent to our servers, and they are not included in your exported backup file (JSON format). If you use Sharing (a Pro feature), photos are shared too and stored in iCloud.</p>
@@ -103,8 +106,11 @@
   <h3>The invite link doesn't open the app</h3>
   <p>Depending on your iOS version, opening the link may not launch the app. Copy the link, then paste it into Settings &gt; "Sharing" &gt; "Join with an invite link" in the app. This is the official way to join.</p>
 
-  <h3>What happens to my data if we stop sharing?</h3>
-  <p>Nothing is deleted. Whether sharing is stopped, you leave the share, or you are removed from it, each device keeps a copy of the data as of that moment, and changes independently afterwards. Stopping the share invalidates the invite link. One exception: if the person who started the share runs "Delete all data" in Settings while sharing, the data is also removed from iCloud and from every device in the share, including other members' devices.</p>
+  <h3>I can't join a share</h3>
+  <p>The device that is joining also needs Pro and must be signed in to iCloud. If you are already in another share, choose "Leave the share" under "Sharing" in Settings first; if you started a share yourself, choose "Stop sharing" first. A device on the same Apple ID as the person inviting doesn't join: choose "Start sharing" on it and it uses the same data. If the app says the invite link can't be used anymore, the link is old or sharing has stopped. Ask the sender to make sure sharing is on, then send you a new link.</p>
+
+  <h3>How do I stop sharing, and what happens to my data?</h3>
+  <p>Open "Sharing" in Settings: the person who started the share chooses "Stop sharing", and a member chooses "Leave the share". Nothing is deleted. Whether sharing is stopped, you leave the share, or you are removed from it, each device keeps a copy of the data as of that moment, and changes independently afterwards. Stopping the share invalidates the invite link. One exception: if the person who started the share runs "Delete all data" in Settings while sharing, the data is also removed from iCloud and from every device in the share, including other members' devices.</p>
 
   <h3>Does the person joining need Pro too?</h3>
   <p>Yes. iCloud sharing is a Pro feature. Both the person inviting and the person joining need Pro and an iPhone signed in to iCloud.</p>
@@ -114,6 +120,9 @@
 
   <h3>Can I move my data to another device?</h3>
   <p>Use Sharing (a Pro feature) and your data stays in sync between devices signed in to the same Apple ID. When you change phones, just choose "Start sharing" on the new one. JSON export and import (a Pro feature) remains available as a way to keep a backup copy. Importing replaces your current data with the file's contents and removes the photos attached to your tasks. Note that JSON import isn't available while sharing.</p>
+
+  <h3>I want to delete my data</h3>
+  <p>"Delete all data" under "Data" in Settings removes every room, task, schedule and record. What it covers depends on your sharing status and is shown before anything is deleted. If the person who started a share runs it while sharing, the data is also removed from iCloud and from every device in the share. While syncing is paused, for example because Pro has expired, only the data on that device is removed, and it comes back when syncing resumes. It isn't available while you are in someone else's share, so choose "Leave the share" first. Deleting the app alone does not remove the data in iCloud. To remove it from iCloud right away, see section 11 of the <a href="privacy.html">Privacy Policy</a>.</p>
 
   <h2>About OsoujiAizu Pro</h2>
 
@@ -130,10 +139,10 @@
   <p>US$1.99 per month or US$19.99 per year (prices vary by country or region; the App Store shows your local price). There is no free trial. Payment is charged to your Apple ID at confirmation of purchase, and renews automatically unless you cancel at least 24 hours before the period ends. The renewal charge is taken within 24 hours of the end of the period. Apple's standard <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a> apply.</p>
 
   <h3>I purchased Pro but it is not active</h3>
-  <p>Try "Restore purchases" in the app. You need to be signed in to the App Store with the same Apple ID you used to purchase. If it still does not activate, please contact us at the address above.</p>
+  <p>Open "OsoujiAizu Pro" under "Plan" in Settings and tap "Restore purchases" near the bottom of the screen. You need to be signed in to the App Store with the same Apple ID you used to purchase. The same steps bring Pro back after you change phones or reinstall the app. If it still does not activate, please contact us at the address above.</p>
 
   <h3>I want to cancel my subscription</h3>
-  <p>Cancellation is handled by the App Store. Open <strong>Settings &gt; your name &gt; Subscriptions</strong>, select OsoujiAizu, and choose "Cancel Subscription". "Manage subscription" in the app opens the same screen.</p>
+  <p>Cancellation is handled by the App Store. Open <strong>Settings &gt; your name &gt; Subscriptions</strong>, select OsoujiAizu, and choose "Cancel Subscription". "Manage subscription" on the screen that opens from "Plan" in the app's Settings also takes you to your subscriptions.</p>
   <p>After cancelling, Pro features remain available until the period you have already paid for ends. Cancelling by itself does not produce a pro-rated refund (if you want a refund, see "I would like a refund" below).</p>
 
   <h3>I want to switch between monthly and yearly</h3>
@@ -149,7 +158,7 @@
   <p>Payment is handled by Apple, and refund decisions are Apple's to make. Please apply at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. We are not able to process refunds ourselves.</p>
 
   <h2>Requirements</h2>
-  <p>iPhone running iOS 18.0 or later. iPad is not supported. The app is available in Japanese and English, following your device language.</p>
+  <p>iPhone running iOS 18.0 or later. iPad is not supported. The app is available in Japanese and English, following your device language. On devices set to any other language, it appears in English.</p>
 
   <h2>Trademarks</h2>
   <p>Apple, iPhone, iPad, iCloud, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>

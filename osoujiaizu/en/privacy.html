@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://tempuraapps.github.io/osoujiaizu/en/privacy.html">
 <link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/osoujiaizu/privacy.html">
 <link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/osoujiaizu/en/privacy.html">
-<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/osoujiaizu/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/osoujiaizu/en/privacy.html">
 <link rel="icon" type="image/png" sizes="64x64" href="../icon-64.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta property="og:type" content="website">
@@ -45,7 +45,7 @@
   /* キーボード操作中の現在位置。ブラウザ既定だと地色によっては見えない。 */
   a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
   .contact { margin-top:10px; padding:14px 16px; background:var(--soft); border:1px solid var(--border); border-radius:10px; }
-  .contact a { font-weight:600; }
+  .contact a { font-weight:600; overflow-wrap:anywhere; }
   footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--ink-2); font-size:13px; }
 </style>
 </head>
@@ -53,7 +53,7 @@
 <main class="wrap">
   <p class="eyebrow">TempuraApps</p>
   <h1>OsoujiAizu Privacy Policy</h1>
-  <p class="updated">Last updated: December 10, 2026</p>
+  <p class="updated">Last updated: December 24, 2026</p>
   <p class="lang"><a href="index.html">About the app</a> · <a href="support.html">Support</a> · <a href="../privacy.html">日本語</a></p>
   <p class="lead">OsoujiAizu ("the App") is provided by TempuraApps ("we"). This policy explains how the App handles user information.</p>
 
@@ -73,14 +73,25 @@
   <p>The notifications the App shows you are local notifications that stay on your device. They use the mechanism your device's OS manages, to let you know when a cleaning task is due or to nudge you to re-plan a task you missed. Notification content never passes through our servers or a third party's. If you use iCloud sharing (section 8), the App narrows which devices are notified based on each task's assignee (when the members of the share can be confirmed, a task assigned to another member is not notified on your device; when they can't, or the assignee has left the share, notifications are not narrowed). Separately, to receive changes from other devices, the App may receive invisible notifications from Apple's iCloud (sync notifications). These contain nothing you record or enter, and do not pass through our servers. You can change notification permission at any time in your device's Settings.</p>
 
   <h2>6. Usage analytics (PostHog)</h2>
-  <p>To improve quality and features, the App measures anonymous usage with the analytics service PostHog. What is sent is limited to purchase-related actions — opening the paid plan screen, purchasing a plan (monthly or annual, and whether it went through), restoring a purchase — together with statistical information such as the type and count of feature actions, like creating or completing a schedule, re-planning a task, changing the color theme, or starting, joining, or ending a share, and basic app events such as installing, opening, or updating the App. Task names, room names, tool names, steps, cautions, and photos you record or enter can never be sent by design, and we never send personal information such as your name or email address. The analytics features that could pick up the content of your records are all switched off — the one that detects repeated taps and sends the text on screen (rage click), and the survey feature that can be published from the analytics dashboard (free-text answers are sent as written).</p>
-  <p>Records may also carry technical information that PostHog adds automatically, such as the app version, the kind and version of the operating system, the device type, and the app's display language. The time zone is removed before sending, because it would suggest your approximate region. For the same reason, the request the analytics service makes at launch to fetch feature flags is disabled as well — the request itself carries the time zone. IP addresses are set to be discarded on the analytics side, and region and location estimation are turned off. Detailed location such as your city or coordinates is never collected under any circumstances.</p>
+  <p>To improve quality and features, the App measures anonymous usage with the analytics service PostHog. About what you do in the App, we send only the fact that one of the following happened, plus the category shown in parentheses (one of a fixed set of options, or on/off).</p>
+  <ul>
+    <li>Opening the Pro screen (which screen it was opened from)</li>
+    <li>Starting a purchase, and whether it went through (monthly or yearly, whether purchasing is enabled, and the category of reason if it did not go through); restoring a purchase</li>
+    <li>Finishing the first-run introduction</li>
+    <li>Creating a schedule (the kind of cycle), completing one (how the next date is counted), skipping one, or moving its date (this time only or from now on, and the category of reason)</li>
+    <li>Creating a one-off task</li>
+    <li>Changing the color theme (which theme)</li>
+    <li>iCloud syncing turning on or off; starting, joining, or ending a share (the category of reason it ended)</li>
+    <li>Installing, opening, or updating the App, and moving it to the background or back</li>
+  </ul>
+  <p>Each record carries a date and time. Task names, room names, tool names, steps, cautions, and photos you record or enter can never be sent by design, and we never send personal information such as your name or email address. The analytics features that could pick up the content of your records are all switched off — the one that detects repeated taps and sends the text on screen (rage click), and the survey feature that can be published from the analytics dashboard (free-text answers are sent as written).</p>
+  <p>Records may also carry technical information that PostHog adds automatically, such as the app version and build number, the kind and version of the operating system, the device model and type, the screen size, whether the connection is Wi-Fi or cellular, and the language setting. The time zone is removed before sending, because it would suggest your approximate region. For the same reason, the request the analytics service makes at launch to fetch feature flags is disabled as well — the request itself carries the time zone. IP addresses are set to be discarded on the analytics side, and region and location estimation are turned off. Detailed location such as your city or coordinates is never collected under any circumstances.</p>
   <p>Each record sent carries an anonymous identifier created for that installation of the App. It exists so that actions from the same installation can be read as one thread. It is not tied to your name, email address, account, or any hardware identifier provided by the device, and we do not use it to identify you. Deleting and reinstalling the App produces a new one.</p>
-  <p>We have no way to connect that identifier to you as a person. For that reason we cannot act on requests to retrieve or delete one user's data individually. If you wish to stop the measurement entirely, please delete the App; nothing is sent after it is removed. The data is stored in the EU region.</p>
+  <p>We have no way to connect that identifier to you as a person. For that reason we cannot act on requests to retrieve or delete one user's data individually. If you wish to stop the measurement entirely, please delete the App; nothing is sent after it is removed. PostHog is a service provided by a company based in the United States, and the data is stored in its EU region.</p>
   <p>The App does not serve advertising or perform advertising tracking (ATT, IDFA, and similar) of any kind. Nor do we use the information collected for advertising purposes. Apart from the external services described in this policy (sections 6 and 7), we do not provide it to third parties, and we do not sell it.</p>
 
   <h2>7. Purchases (RevenueCat)</h2>
-  <p>Purchases and restores of the App's paid features (OsoujiAizu Pro) are handled through Apple's App Store, and we use the subscription infrastructure service RevenueCat to manage purchases and entitlement status. Information such as your purchase status is therefore processed by RevenueCat. Payment details such as credit card numbers are handled by Apple and are never received by us. Purchases are managed under an anonymous identifier and are not linked to personal information such as your name or email address. Please note that RevenueCat is a service provided by a company based in the United States.</p>
+  <p>Purchases and restores of the App's paid features (OsoujiAizu Pro) are handled through Apple's App Store, and we use the subscription infrastructure service RevenueCat to manage purchases and entitlement status. An anonymous identifier created for each installation of the App and your purchase history (the product purchased, when, and its renewal status) are therefore processed by RevenueCat. Payment details such as credit card numbers are handled by Apple and are never received by us. Purchases are managed under an anonymous identifier and are not linked to personal information such as your name or email address. Please note that RevenueCat is a service provided by a company based in the United States.</p>
 
   <h2>8. iCloud sharing</h2>
   <p>The App has a Sharing feature that uses iCloud to keep your data in sync with your other devices signed in to the same Apple ID and with people you invite. It is a Pro feature and is off by default. Until you start it, your data stays on your device as described in section 1. Once started, your tasks (including their steps, tools, cautions, cycles, photos, and assignees), rooms, schedules (including per-occurrence assignees), and cleaning records are stored in the iCloud area of the user who started sharing, on servers operated by Apple. We cannot access this area, and nothing is sent to our servers. Apple's privacy policy applies to data stored in iCloud. Notification, appearance, and color theme settings are not shared; they remain per-device.</p>
@@ -97,7 +108,7 @@
 
   <h2>11. Data retention and deletion</h2>
   <p>We do not operate any server that stores what you record or enter. We set no retention period for the data on your device or, if sharing was started, the data in iCloud: it stays until a user deletes it (in a share, that includes the person who started it). When you join someone else's share, the data on your device is replaced by the shared data, as described in section 8. Here is how to delete your data.</p>
-  <p>Data stored on your device can be erased using the App's delete features, or by deleting the App itself. What "Delete all data" in Settings covers is listed on the confirmation screen inside the App; settings such as the color theme are kept. To be certain everything stored on the device is erased, delete the App itself. If you used iCloud sharing (section 8), however, deleting the App alone leaves the copy in iCloud.</p>
+  <p>Data stored on your device can be erased using the App's delete features, or by deleting the App itself. What "Delete all data" in Settings covers is listed on the confirmation screen inside the App; settings such as the color theme are kept. To be certain everything stored on the device is erased, delete the App itself. If you used iCloud sharing (section 8), however, deleting the App alone leaves the copy in iCloud. If you back up your iPhone (to iCloud or to a computer), the data on your device is included in that backup as well. Backups follow your iPhone's settings, and we are not involved in them.</p>
   <p>To delete the copy in iCloud, run "Delete all data" in the App on a device signed in to the Apple ID that started sharing, while sharing is still active. This also deletes the data in iCloud and on every device in the share (including other members' devices). While you are a participant in someone else's share, "Delete all data" is not available — leave the share first. After you stop sharing, or after Pro has lapsed, you can remove the data the App stored in iCloud on a device signed in to the Apple ID that started sharing: open iPhone Settings &gt; your name &gt; iCloud, find OsoujiAizu in the storage list, and delete its data. The names and order of the items beyond that may vary by iOS version.</p>
   <p>The analytics records in section 6 are tied only to an anonymous identifier. Because we have no way to connect them to you as a person, we cannot delete them individually. The purchase status records in section 7 are also kept under an anonymous identifier, so we cannot tell on our own which record belongs to which user. If you would like yours deleted, write to the address in section 14; we will delete it if we can identify the record. How long records remain on the external services' side is described in section 10. If you email us, we keep your address and message only for as long as we need them to reply and to follow up on the same matter. If you would like them deleted, write to the address in section 14 and we will delete them.</p>
 
@@ -109,7 +120,7 @@
 
   <h2>14. Contact</h2>
   <div class="contact">
-    For questions about this policy or about the App, please contact us at:<br>
+    For questions about this policy or about the App, and for requests to access, correct, delete, or stop the use of the information in emails you send us, please contact us at:<br>
     <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a>
   </div>
 

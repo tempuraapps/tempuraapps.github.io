@@ -4,11 +4,16 @@
   };
   var controls = document.querySelectorAll('button[data-category]');
   var cards = document.querySelectorAll('.card');
+  var groups = document.querySelectorAll('[data-group]');
   // 照合する文字列は変わらないので、打鍵のたびに正規化し直さない。
   var haystacks = [];
   var input = document.querySelector('[data-search]');
   var count = document.querySelector('[data-result-count]');
   var empty = document.querySelector('[data-empty]');
+  var catalogue = document.querySelector('.catalogue');
+  var scroller = document.querySelector('.filter-scroller');
+  var row = scroller.querySelector('.filter-row');
+  var next = scroller.querySelector('[data-filter-next]');
   var selected = 'all';
 
   function update() {
@@ -44,6 +49,19 @@
       text += count.dataset.allSoonTemplate || '';
     }
     count.textContent = text;
+    // 表示中が0件になったグループは、見出しごと隠す。
+    groups.forEach(function (group) {
+      group.classList.toggle('is-hidden', !group.querySelector('.card:not(.is-hidden)'));
+    });
+    // グループ見出しの本数は、そのグループの表示中の本数に合わせる。
+    groups.forEach(function (group) {
+      var groupCount = group.querySelector('[data-group-count]');
+      if (groupCount) {
+        groupCount.textContent = groupCount.dataset.template.replace('{count}', group.querySelectorAll('.card:not(.is-hidden)').length);
+      }
+    });
+    // 検索語かカテゴリで絞っている間だけ、注目行も通常行の寸法で出し、件数を見せる。
+    catalogue.classList.toggle('is-filtering', terms.length > 0 || selected !== 'all');
     empty.classList.toggle('is-hidden', visible !== 0);
   }
 
@@ -66,9 +84,31 @@
     controls.forEach(function (item) {
       item.setAttribute('aria-pressed', String(item.dataset.category === 'all'));
     });
+    row.scrollLeft = 0;
+    updateMore();
     input.focus();
     update();
   });
+
+  // カテゴリ行が実際にあふれたときだけ「次のカテゴリ」ボタンを出す。
+  // 末尾まで送ったら、行の幅が変わらないようボタンは残して無効にする。
+  function updateMore() {
+    var max = row.scrollWidth - row.clientWidth;
+    next.hidden = max <= 1;
+    scroller.classList.toggle('has-more', !next.hidden);
+    next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+  }
+  next.addEventListener('click', function () {
+    var edge = row.getBoundingClientRect().right;
+    var target = Array.prototype.find.call(controls, function (control) {
+      return control.getBoundingClientRect().right > edge + 1;
+    });
+    row.scrollBy(target ? { left: target.getBoundingClientRect().right - edge + 6 } : { left: row.scrollWidth });
+  });
+  row.addEventListener('scroll', updateMore, { passive: true });
+  window.addEventListener('resize', updateMore);
+  window.addEventListener('load', updateMore);
+  updateMore();
 
   update();
 })();

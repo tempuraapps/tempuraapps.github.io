@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempuraApps | ほしおくり — 欲しいものを、ひとつの場所に。</title>
+<meta name="description" content="欲しいものを写真つきで並べて、画像にして送れる iPhone のウィッシュリストアプリです。必須の入力は名前だけで、アカウント登録はありません。">
+<meta name="theme-color" content="#FAF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1614" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tempuraapps.github.io/hoshiokuri/">
+<link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/hoshiokuri/">
+<link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/hoshiokuri/en/">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/hoshiokuri/">
+<link rel="icon" type="image/png" sizes="64x64" href="./icon-64.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempuraApps">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="TempuraApps | ほしおくり — 欲しいものを、ひとつの場所に。">
+<meta property="og:description" content="欲しいものを写真つきで並べて、画像にして送れる iPhone のウィッシュリスト。">
+<meta property="og:url" content="https://tempuraapps.github.io/hoshiokuri/">
+<meta property="og:image" content="https://tempuraapps.github.io/hoshiokuri/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="ほしおくり（アプリアイコン）">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    color-scheme: light dark;
+    /* アプリの Shared/Palette.swift と同じ値。--shape と --sage は図形だけに使う（文字にはコントラストが足りない）。 */
+    --bg:#FAF8F5; --surface:#FFFFFF; --ink:#352923; --ink-2:#75675F;
+    --accent:#9E5443; --border:#E9E2DC; --shape:#C77968; --soft:#F4DAD2; --sage:#85937F; --sage-soft:#E6EAE3;
+    --icon-shadow:0 16px 40px rgba(53,41,35,.14), 0 0 0 1px rgba(53,41,35,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1A1614; --surface:#26201D; --ink:#F2ECE6; --ink-2:#A89B92;
+      --accent:#E0998A; --border:#3A322E; --shape:#D98876; --soft:#4A2F28; --sage:#A3B19C; --sage-soft:#2F352D;
+      --icon-shadow:0 16px 40px rgba(0,0,0,.5);
+    }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif; line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased; }
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:960px; margin-inline:auto; padding-inline:20px; }
+  .site-head .head-inner{ display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:12px; flex-wrap:wrap; }
+  .wordmark{ font-size:13px; letter-spacing:.06em; color:var(--ink-2); font-weight:600; }
+  .head-links, .foot-links{ display:flex; align-items:center; flex-wrap:wrap; gap:18px; row-gap:2px; }
+  .head-links a, .foot-links a{ white-space:nowrap; }
+  .head-link{ font-size:14px; color:var(--ink-2); padding:8px 0; }
+  .hero{ text-align:center; padding-block:clamp(40px,10vw,96px) clamp(48px,9vw,88px); }
+  .hero-inner{ max-width:640px; margin-inline:auto; padding-inline:20px; }
+  .app-icon{ width:128px; height:128px; border-radius:22.37%; margin:0 auto 24px; box-shadow:var(--icon-shadow); }
+  .eyebrow{ font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:600; margin:0 0 10px; }
+  h1{ font-size:clamp(30px,7.5vw,46px); line-height:1.3; letter-spacing:-0.02em; font-weight:700; margin:0 0 16px; }
+  .subcopy{ font-size:17px; color:var(--ink-2); max-width:34em; margin:0 auto 26px; }
+  .platform{ font-size:14px; color:var(--ink-2); margin:0; }
+  h2{ font-size:clamp(24px,5vw,32px); line-height:1.3; letter-spacing:-0.02em; font-weight:700; margin:0 0 36px; }
+  .cards{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+  .card{ background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .chip{ width:44px; height:44px; border-radius:10px; margin-bottom:14px; display:flex; align-items:center; justify-content:center; color:var(--shape); background:var(--soft); }
+  .chip svg{ width:24px; height:24px; }
+  .card h3{ font-size:17px; font-weight:600; line-height:1.6; margin:0 0 6px; }
+  .card p{ font-size:15px; margin:0; }
+  /* 「送る」の節は地と紙を入れ替えて、上の節と区切る。図形はセージ。 */
+  body.app-detail .send{ background:var(--bg); }
+  body.app-detail .send .card{ background:var(--surface); }
+  .send .chip{ color:var(--sage); background:var(--sage-soft); }
+  .facts{ list-style:none; margin:0 0 24px; padding:0; display:grid; gap:18px; }
+  .facts h3{ font-size:16px; line-height:1.6; margin:0 0 2px; }
+  .facts p, .privacy-more{ font-size:15px; margin:0; }
+  .cta-head{ font-size:clamp(24px,5vw,34px); line-height:1.35; margin:0 0 12px; }
+  .cta p{ font-size:15px; margin:0; }
+  .legal{ padding-block:clamp(24px,5vw,40px) clamp(40px,8vw,72px); }
+  .legal p{ font-size:13px; max-width:52em; margin-inline:auto; text-align:center; }
+  .site-foot{ border-top:1px solid var(--border); }
+  .site-foot .foot-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-block:22px; font-size:13px; }
+  .site-foot a{ color:var(--ink-2); }
+  .foot-links a{ padding:6px 0; }
+  .privacy-box p a, .cta p a{ text-decoration:underline; text-underline-offset:2px; }
+  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+  .nowrap{ white-space:nowrap; }
+  .sr-only{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width:680px){ .hero-inner h1 .nowrap{ display:inline-block; } }
+</style>
+  <link rel="stylesheet" href="../assets/app-detail.css">
+</head>
+<body class="app-detail" data-app="hoshiokuri">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="wordmark" href="../">TempuraApps</a>
+    <nav class="head-links" aria-label="サイト内リンク">
+      <a class="head-link" href="./support.html">サポート</a>
+      <a class="head-link" href="./privacy.html">プライバシーポリシー</a>
+      <a class="head-link" href="./en/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="app-icon" src="./icon-384.jpg" width="128" height="128" fetchpriority="high" alt="ほしおくり（アプリアイコン）">
+      <p class="eyebrow">ほしおくり</p>
+      <h1><span class="nowrap">欲しいものを、</span><span class="nowrap">ひとつの場所に。</span></h1>
+      <p class="subcopy">欲しいものを写真つきで並べて、画像にして送れるウィッシュリストです。</p>
+      <!-- 配信後: この段落を App Store バッジの段落に差し替え、締めの cta-coming も cta-store のリンクに替える -->
+      <p class="coming">近日公開</p>
+      <p class="platform">iPhone（iOS 18.0 以降）・日本語と英語</p>
+    </div>
+  </section>
+
+  <!-- スクリーンショット: 撮影後、ここに section.shots を入れる（dopakin と同じ仕組み） -->
+
+  <section class="features" aria-labelledby="add-h">
+    <div class="wrap">
+      <h2 id="add-h">追加する</h2>
+      <ul class="cards" role="list">
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.500l8 8-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></div>
+          <h3>必須なのは名前だけ</h3>
+          <p>写真・価格・リンク・メモ・星は、付けたいときに足せます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9.5 14.500l5-5"/><path d="M11 6.500l1.500-1.500a4.600 4.600 0 0 1 6.500 6.500L17.500 13"/><path d="M13 17.500L11.500 19A4.600 4.600 0 0 1 5 12.500L6.500 11"/></svg></div>
+          <h3>リンクから読み込む</h3>
+          <p>リンクを入れると、ページの題名と画像の候補が読み込まれます（取れないページもあります）。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 15V3.500"/><path d="M8 7l4-4 4 4"/><path d="M7 10.500H5.500v10h13v-10H17"/></svg></div>
+          <h3>共有メニューから追加する</h3>
+          <p>Safari や買い物アプリで見つけた商品を、共有メニューから追加できます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0"/><path d="M16 5.500a3.500 3.500 0 0 1 0 6.500M17.500 14.500a6.500 6.500 0 0 1 4 5.500"/></svg></div>
+          <h3>自分と家族でリストを分ける</h3>
+          <p>家族のリストを作るときに、年齢・本名・顔写真の入力は要りません。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="features send" aria-labelledby="send-h">
+    <div class="wrap">
+      <h2 id="send-h">送る</h2>
+      <ul class="cards" role="list">
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="M5 18l5-5 3.500 3.500 2.500-2.500 4 4"/></svg></div>
+          <h3>画像にして送る</h3>
+          <p>正方形か縦長の画像にでき、受け取る人にアプリは要りません。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <h3>文字でも送る</h3>
+          <p>商品名・価格・リンクを文字で送れます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M8 12.500l3 3 5-6"/></svg></div>
+          <h3>入れる内容は自分で選ぶ</h3>
+          <p>メモとリスト名は、選ばない限り画像に入りません。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500"/></svg></div>
+          <h3>家族と一緒に編集する</h3>
+          <p>選んだリストだけを、招待した人と iCloud で編集できます（相手にもこのアプリと iCloud のサインインが必要です）。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="privacy-box">
+        <h2 id="privacy-h">データの扱い</h2>
+        <ul class="facts" role="list">
+          <li><h3>アカウント登録はありません</h3><p>データは iPhone の中に保存されます。</p></li>
+          <li><h3>共有を始めたリスト</h3><p>持ち主の iCloud に置かれて招待した人に見えますが、開発者は見られません。</p></li>
+          <li><h3>外部との通信</h3><p>iCloud（共有を使う場合）、入れたリンク先のサイト、RevenueCat（購入状態）、PostHog（EU・匿名の操作回数）と通信し、広告とトラッキングはありません。</p></li>
+          <li><h3>写真への追加の許可</h3><p>求めるのは、共有画像を写真に保存するときだけです。</p></li>
+        </ul>
+        <p class="privacy-more">くわしくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="wrap">
+      <h2 id="cta-h" class="cta-head">公開の準備をしています</h2>
+      <p class="cta-coming">配信を始めたら、このページから App Store へ進めるようにします。</p>
+      <p class="cta-note">使い方は<a href="./support.html">サポート</a>、お問い合わせは <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a> へお送りください。</p>
+    </div>
+  </section>
+
+  <section class="legal" aria-labelledby="legal-h">
+    <div class="wrap">
+      <h2 id="legal-h" class="sr-only">商標について</h2>
+      <p>Apple、iPhone、iCloud、Safari、App Store は、米国その他の国で登録された Apple Inc. の商標です。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>ウィッシュリストアプリ「ほしおくり」 © 2026 TempuraApps</span>
+    <nav class="foot-links" aria-label="補助リンク">
+      <a href="./support.html">サポート</a>
+      <a href="./privacy.html">プライバシーポリシー</a>
+      <a href="./en/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

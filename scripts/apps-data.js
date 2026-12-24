@@ -91,6 +91,11 @@ const apps = [
     slug: 'bokinote', category: 'tools', comingSoon: true,
     ja: ['簿記ノート', '仕訳を解くノート', '紙の問題集、スマホで仕訳。'],
     en: ['Bokinote', 'Notepad for bookkeeping practice', 'Paper workbook, entries on your phone.']
+  },
+  {
+    slug: 'hoshiokuri', category: 'life', comingSoon: true,
+    ja: ['ほしおくり', '写真つきの|ウィッシュリスト', '欲しいものを、ひとつの場所に。'],
+    en: ['Hoshiokuri', 'Wishlist with photos', 'The things you want, in one place.']
   }
 ];
 

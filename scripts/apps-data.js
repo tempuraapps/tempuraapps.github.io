@@ -94,7 +94,7 @@ const apps = [
   },
   {
     slug: 'hoshiokuri', category: 'life', comingSoon: true,
-    ja: ['ほしおくり', '写真つきの|ウィッシュリスト', '欲しいものを、ひとつの場所に。'],
+    ja: ['ほしおくり', '写真つきの|ウィッシュリスト', 'ほしいものを、ひとつの場所に。'],
     en: ['Hoshiokuri', 'Wishlist with photos', 'The things you want, in one place.']
   }
 ];

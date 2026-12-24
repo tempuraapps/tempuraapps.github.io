@@ -94,6 +94,9 @@
   <h3>It shows &ldquo;Reset time unknown&rdquo;</h3>
   <p>For some windows, the reset time simply isn&rsquo;t in the local records (Claude Code&rsquo;s weekly window, for example). When it&rsquo;s unknown, AINOKORI never shows a plausible-looking time in its place.</p>
 
+  <h3>I already use my own status line</h3>
+  <p>In the Mac app, open Settings &gt; Tools &gt; Claude Code &gt; &ldquo;How to Set Up&hellip;&rdquo;, choose the third option, &ldquo;Keep my current status line&rdquo;, paste the &ldquo;statusLine&rdquo; part of ~/.claude/settings.json into the field, then copy. Your current display stays as it is, and AINOKORI receives the usage too. The first two options replace any status line you already have.</p>
+
   <h3>Claude Code usage isn&rsquo;t arriving</h3>
   <p>The Mac app has a checklist under Settings &gt; Tools &gt; Claude Code &gt; &ldquo;How to Set Up&hellip;&rdquo; (or &ldquo;View Status&hellip;&rdquo; once readings have arrived). Common causes: Claude Code wasn&rsquo;t reopened after pasting; a project&rsquo;s .claude/settings.json sets its own status line; the setting was synced to another Mac via dotfiles (the line contains that Mac&rsquo;s storage path, so copy it again on each Mac); macOS asked to let your terminal access data from other apps and it was declined.</p>
 
@@ -139,7 +142,7 @@
   <p>We have no servers. The handoff from your Mac to your iPhone runs only through your own private iCloud database. The iPhone app does send data to PostHog (anonymous usage analytics) and RevenueCat (purchase management); usage numbers are never sent.</p>
 
   <h2>Requirements</h2>
-  <p>iPhone: iOS 18.0 or later. Apple Watch: watchOS 10.0 or later. Mac: macOS 14.0 or later (Apple silicon or Intel). iPad is not supported. The app is available in Japanese and English. Gemini CLI is read from the local records it keeps when used with a Code Assist license or an API key.</p>
+  <p>iPhone: iOS 18.0 or later. Apple Watch: watchOS 10.0 or later. Mac: macOS 14.0 or later (Apple silicon or Intel). iPad is not supported. The app is available in Japanese and English. Gemini CLI is read from the local records it keeps when used with a Code Assist license or an API key. Personal Google accounts (free, AI Pro and Ultra) stopped being eligible for Gemini CLI on June 18, 2026.</p>
 
   <h2>Related pages</h2>
   <p><a href="index.html">About the app</a> · <a href="privacy.html">Privacy Policy</a></p>

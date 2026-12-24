@@ -27,7 +27,7 @@ const pages = {
     skip: 'アプリ一覧へ移動',
     policies: 'プライバシーポリシー', policyLabel: 'アプリごとのプライバシーポリシー',
     privacy: 'privacy.html',
-    social: [['https://x.com/TempuraApps', 'X'], ['https://www.instagram.com/tempuraapps/', 'Instagram'], ['https://www.facebook.com/profile.php?id=61592551509905', 'Facebook']]
+    social: [['https://www.instagram.com/tempuraapps/', 'Instagram'], ['https://www.facebook.com/profile.php?id=61592551509905', 'Facebook'], ['https://x.com/TempuraApps', 'X']]
   },
   en: {
     output: 'en/index.html', prefix: '../', lang: 'en', alternate: '../',
@@ -44,7 +44,7 @@ const pages = {
     skip: 'Skip to apps',
     policies: 'Privacy policies', policyLabel: 'Privacy policy for each app',
     privacy: 'en/privacy.html',
-    social: [['https://x.com/TempuraApps', 'X'], ['https://www.instagram.com/tempuraapps/', 'Instagram'], ['https://www.facebook.com/profile.php?id=61592551509905', 'Facebook']]
+    social: [['https://www.instagram.com/tempuraapps/', 'Instagram'], ['https://www.facebook.com/profile.php?id=61592551509905', 'Facebook'], ['https://x.com/TempuraApps', 'X']]
   }
 };
 

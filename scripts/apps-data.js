@@ -90,7 +90,7 @@ const apps = [
   {
     slug: 'bokinote', category: 'tools', comingSoon: true,
     ja: ['簿記ノート', '仕訳の練習帳', '紙の問題集、スマホで仕訳。'],
-    en: ['Bokinote', 'Notepad for bookkeeping entries', 'Paper workbook, entries on your phone.']
+    en: ['Bokinote', 'Bookkeeping practice notepad', 'Paper workbook, entries on your phone.']
   }
 ];
 

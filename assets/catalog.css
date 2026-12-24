@@ -79,6 +79,8 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 /* 上下 6px はフォーカス枠（3px＋3px）が切れないための余白。 */
 .filter-row { display: flex; align-items: center; gap: 4px; padding: 6px var(--pad); overflow-x: auto; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; }
 .filter { position: relative; display: inline-flex; flex: 0 0 auto; align-items: stretch; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+/* 先頭の「すべて」は、文字の左端を見出しと揃える。 */
+.filter:first-child { padding-left: 0; }
 .filter-label { position: relative; display: flex; align-items: center; }
 .filter[aria-pressed="true"] { color: var(--ink); }
 /* 選択中の下線は文字の幅に合わせ、ボタン下端から 4px に置く。 */
@@ -116,6 +118,7 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .foot-links a, .foot-links summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .foot-mail, .foot-social a, .policy-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .foot-mail { overflow-wrap: anywhere; }
+.foot-social a { justify-content: flex-start; }
 .foot-social { display: flex; flex-wrap: wrap; gap: 0 12px; }
 .foot-links summary { display: list-item; min-height: 44px; padding-block: 12px; font-weight: 600; cursor: pointer; }
 .policy-links { display: flex; flex-wrap: wrap; gap: 0 12px; }

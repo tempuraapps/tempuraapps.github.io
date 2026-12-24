@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TempuraApps | メザワケ - 出社・在宅・学校でアラームが替わる目覚まし時計</title>
-<meta name="description" content="出社や在宅、授業に合わせて起きる時刻を使い分ける、iPhone の目覚まし時計。明日の予定を選ぶと、次のアラームが切り替わります。">
+<meta name="description" content="出社・在宅、早番・遅番、学校・バイト。日によって起きる時刻が違う人のための iPhone の目覚まし時計です。明日の予定を選ぶと、次のアラームが切り替わります。">
 <meta name="theme-color" content="#F4FAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1A1C" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tempuraapps.github.io/mezawake/">
@@ -18,7 +18,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="TempuraApps | メザワケ - 出社・在宅・学校でアラームが替わる目覚まし時計">
-<meta property="og:description" content="出社や在宅、授業に合わせて起きる時刻を使い分ける、iPhone の目覚まし時計。明日の予定を選ぶと、次のアラームが切り替わります。">
+<meta property="og:description" content="出社・在宅、早番・遅番、学校・バイト。日によって起きる時刻が違う人のための iPhone の目覚まし時計です。明日の予定を選ぶと、次のアラームが切り替わります。">
 <meta property="og:url" content="https://tempuraapps.github.io/mezawake/">
 <meta property="og:image" content="https://tempuraapps.github.io/mezawake/icon-512.png">
 <meta property="og:image:width" content="512">
@@ -84,13 +84,16 @@
   <section>
     <h2>前の晩に、1回タップするだけ</h2>
     <ul class="week"><li class="o">月<small>06:00</small></li><li class="r">火<small>07:00</small></li><li class="o">水<small>06:00</small></li><li class="o">木<small>06:00</small></li><li class="o">金<small>06:00</small></li><li class="h">土<small>08:30</small></li><li class="h">日<small>08:30</small></li></ul>
-    <div class="steps"><div><h3>明日の予定を、1回タップ</h3><p>「出社」「在宅」「休日」を選ぶと、次のアラームが切り替わります。パターンの名前は「早番・遅番・休み」「学校・バイト・休み」「早め・遅め・休み」にも替えられます。Pro では、パターンを3つまで足せます。</p></div><div><h3>曜日ごとの基本</h3><p>曜日ごとに出社・在宅・休日を決めておけます。毎週くり返します。</p></div><div><h3>この日だけの変更</h3><p>急な出社や休講、休みは、日付を選んで変更。翌週には影響しません。</p></div></div>
+    <div class="steps"><div><h3>明日の予定を、1回タップ</h3><p>「出社」「在宅」「休日」を選ぶと、次のアラームが切り替わります。パターンの名前は「早番・遅番・休み」「日勤・夜勤・休み」「学校・バイト・休み」「早め・遅め・休み」にも替えられ、自分で付けることもできます。</p></div><div><h3>曜日ルール</h3><p>月曜から金曜は出社、土日は休日、のように曜日ごとに決めておけます。毎週くり返すので、変わる日だけ選べば済みます。</p></div><div><h3>この日だけの変更</h3><p>急な出社や休講、休みは、予定の画面で日付を選んで変更できます。翌週の同じ曜日には影響しません。</p></div></div>
   </section>
   <section class="two">
-    <div><h2>こんな人に</h2><ul class="plain"><li>出社と在宅を併用している</li><li>曜日によって、1限の日と午後からの日がある</li><li>アラームをいくつも入れ直すのが面倒</li></ul></div>
-    <div><h2>アラームについて</h2><p>アラームは iOS のアラーム機能に登録するので、アプリを閉じていても鳴ります。消音モードや集中モードでも鳴ります。iPhone の電源が切れているときや、アラームの許可がオフのときは鳴りません。音とスヌーズ（なし・5分・9分・15分）は、3つのそれぞれに選べます。</p></div>
+    <div><h2>こんな人に</h2><ul class="plain"><li>出社と在宅を併用している</li><li>早番・遅番、日勤・夜勤のシフトで働いている</li><li>曜日によって、1限の日と午後からの日がある</li><li>アラームをいくつもオン・オフし直すのが面倒</li></ul></div>
+    <div><h2>アラームについて</h2><p>アラームは iOS のアラーム機能に登録するので、アプリを閉じていても鳴ります。消音モードや集中モードでも鳴ります。iPhone の電源が切れているとき、アラームの許可がオフのとき、メザワケを「非表示」や「Face ID（または Touch ID）を必要にする」にしているときは鳴りません。音とスヌーズ（なし・5分・9分・15分）は、パターンごとに選べます。パターンごとに「鳴らす」をオフにもできます。</p></div>
   </section>
-  <section><h2>メザワケ Pro</h2><p>朝の空（画面の色合い）、数字のかたち、追加のアラーム音を選べる買い切りの特典です。目覚ましの機能は、Pro がなくてもすべて使えます。</p><p style="margin-top:12px">iOS 26 以降の iPhone に対応します。</p></section>
+  <section class="two">
+    <div><h2>メザワケ Pro</h2><p>朝の空（画面の色合い3種）、数字のかたち（時刻の書体3種）、追加のアラーム音6種を選べ、パターンを3つまで足せる、買い切りのアプリ内課金です。3つのパターンでの目覚ましの機能は、Pro がなくてもすべて使えます。</p><p style="margin-top:12px">iOS 26 以降の iPhone に対応します。</p></div>
+    <div><h2>プライバシー</h2><p>起きる時刻や曜日ルールは、この iPhone の中にだけ保存します。アカウント登録は不要で、広告は表示しません。アプリの改善のための利用状況の送信は、設定の「プライバシー」でオフにできます。くわしくは<a href="privacy.html">プライバシーポリシー</a>に書いています。</p></div>
+  </section>
 </main>
 <footer><div class="wrap"><nav><a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a><a href="../">TempuraApps のアプリ一覧</a></nav>&copy; 2026 TempuraApps</div></footer>
 <script>

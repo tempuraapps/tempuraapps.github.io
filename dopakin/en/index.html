@@ -212,6 +212,8 @@
   }
   /* スマホ幅でも見出しを語の途中で折らない（共有 CSS は 680px 以下で .nowrap を解除するため、ページ内で戻す） */
   @media (max-width:680px){ .hero-inner h1 .nowrap{ display:inline-block; } }
+  /* 送る点は共有 CSS で1つ 44px。7枚に戻すと 308px になり、320px 幅の内側（280px）に入らないので、360px 未満では幅を詰める。 */
+  @media (max-width:359px){ body.app-detail .shot-dot, body.app-detail .lightbox-dot{ width:36px; } }
   /* ===== 画面の紹介（おそうじ合図の LP と同じ仕組み）=====
      素材は ASC の訴求画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
      作り方は dopakin-work/fb1207/lp-shots.py。
@@ -338,39 +340,38 @@
       <p class="eyebrow">Dopakin</p>
       <h1>Locked until the time you set.</h1>
       <p class="subcopy">Lock social and short-video apps for as long as you decide. A lock can’t be ended from inside the app, so “just a quick look” is harder to start. When time is up, everything opens again on its own.</p>
-      <!-- 配信後: 「近日公開」の段落を App Store バッジの段落に差し替える -->
+      <!-- 配信後: 「近日公開」の段落を App Store バッジの段落に差し替える（リンク先は https://apps.apple.com/app/id6836379936 。締めの cta-coming も cta-store のリンクに替える） -->
       <p class="coming">Coming soon</p>
       <p class="platform">iPhone only (iOS 18.0 or later)</p>
       <p class="subcopy-more">In an emergency, turn off Screen Time for Dopakin in iOS Settings and the lock is removed right away. Dopakin is a self-control tool for your own iPhone.</p>
     </div>
   </section>
 
-  <!-- 7分割の合成画像を、7枚のスクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
-       中身は ASC に上げている英語の訴求画像そのもの（01〜03, 05〜08。04 は未作成）。作り方は dopakin-work/fb1207/lp-shots.py。
-       ⚠️ 画面を足したり撮り直したりしたら、sr-only の説明・各ボタンの n of 7・data-zoom の @2x も揃えること。 -->
+  <!-- 7分割の合成画像のうち6枚を、スクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
+       画像は 12/10 の英語の訴求画像（01〜03, 05〜08。04 は未作成）。作り方は dopakin-work/fb1207/lp-shots.py。
+       4枚目（style が i:3 の Set the time）は、ビルド7でなくした終了時刻の指定が写っているので出していない。
+       ⚠️ 撮り直した画像に差し替えたら、i:3 のボタン・点・拡大表示の枠を戻し、sr-only の説明と各ボタンの n of 6 を n of 7 に直して、data-zoom の @2x も揃えること。 -->
   <section class="shots" aria-label="App screens">
     <div class="wrap">
       <figure class="shot">
-        <p class="sr-only">Seven app screens. 1. Lock in progress "Locked until the time you set." 2. Start a lock "Set the time. Choose apps. Start. Pick apps, categories, or websites." 3. Confirm the lock "No button to quit early. In an emergency, turn off Screen Time for Dopakin in iOS Settings." 4. Set the time "From 5 minutes. Set it with one wheel." 5. Extend "A lock can only be extended" 6. History and sharing "Your last 7 days, ready to share" 7. Monthly summary and theme colors "Monthly Summary and Theme Colors with Pro. Shown in the Sky theme color."</p>
+        <p class="sr-only">Six app screens. 1. Lock in progress "Locked until the time you set." 2. Start a lock "Set the time. Choose apps. Start. Pick apps, categories, or websites." 3. Confirm the lock "No button to quit early. In an emergency, turn off Screen Time for Dopakin in iOS Settings." 4. Extend "A lock can only be extended" 5. History and sharing "Your last 7 days, ready to share" 6. Monthly summary and theme colors "Monthly Summary and Theme Colors with Pro. Shown in the Sky theme color."</p>
         <div class="shot-frame">
           <div class="shot-track">
-            <button type="button" class="shot-slide" style="--i:0" aria-label="Enlarge the Lock in progress screen (1 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:1" aria-label="Enlarge the Start a lock screen (2 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:2" aria-label="Enlarge the Confirm the lock screen (3 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:3" aria-label="Enlarge the Set the time screen (4 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:4" aria-label="Enlarge the Extend screen (5 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:5" aria-label="Enlarge the History and sharing screen (6 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:6" aria-label="Enlarge the Monthly summary and theme colors screen (7 of 7)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:0" aria-label="Enlarge the Lock in progress screen (1 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:1" aria-label="Enlarge the Start a lock screen (2 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:2" aria-label="Enlarge the Confirm the lock screen (3 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:4" aria-label="Enlarge the Extend screen (4 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:5" aria-label="Enlarge the History and sharing screen (5 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:6" aria-label="Enlarge the Monthly summary and theme colors screen (6 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
           </div>
         </div>
         <div class="shot-dots">
-          <button type="button" class="shot-dot" aria-label="Show the Lock in progress screen (1 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Start a lock screen (2 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Confirm the lock screen (3 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Set the time screen (4 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Extend screen (5 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the History and sharing screen (6 of 7)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Monthly summary and theme colors screen (7 of 7)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the Lock in progress screen (1 of 6)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the Start a lock screen (2 of 6)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the Confirm the lock screen (3 of 6)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the Extend screen (4 of 6)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the History and sharing screen (5 of 6)"></button>
+          <button type="button" class="shot-dot" aria-label="Show the Monthly summary and theme colors screen (6 of 6)"></button>
         </div>
         <p class="shot-hint">Tap a screen to enlarge it.</p>
       </figure>
@@ -426,7 +427,7 @@
           <li class="step">
             <span class="step-no" aria-hidden="true">2</span>
             <h3>Choose apps</h3>
-            <p>Pick the apps or categories you want locked. Your selection is kept for next time, and you can remove or reorder items in the list on the Lock tab.</p>
+            <p>Pick the apps, categories, or websites you want locked. Your selection is kept for next time, and you can remove or reorder items in the list on the Lock tab.</p>
           </li>
           <li class="step">
             <span class="step-no" aria-hidden="true">3</span>
@@ -534,19 +535,17 @@
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:3"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:4"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:5"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:6"><img alt="" decoding="async"></div></div>
   </div>
   <div class="lightbox-dots">
-    <button type="button" class="lightbox-dot" aria-label="Show the Lock in progress screen (1 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Start a lock screen (2 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Confirm the lock screen (3 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Set the time screen (4 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Extend screen (5 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the History and sharing screen (6 of 7)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Monthly summary and theme colors screen (7 of 7)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the Lock in progress screen (1 of 6)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the Start a lock screen (2 of 6)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the Confirm the lock screen (3 of 6)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the Extend screen (4 of 6)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the History and sharing screen (5 of 6)"></button>
+    <button type="button" class="lightbox-dot" aria-label="Show the Monthly summary and theme colors screen (6 of 6)"></button>
   </div>
   <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
 </dialog>

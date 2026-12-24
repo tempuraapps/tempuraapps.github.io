@@ -39,7 +39,7 @@ button, input { font: inherit; letter-spacing: 0; }
 .wrap { width: min(100% - var(--pad) * 2, 1180px); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: absolute; top: 0; left: -999px; }
-.skip:focus { left: 16px; z-index: 4; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--paper); outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip:focus { top: 8px; left: 16px; z-index: 4; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--paper); outline: 3px solid var(--focus); outline-offset: 3px; }
 .is-hidden { display: none !important; }
 .nowrap { display: inline-block; max-width: 100%; }
 
@@ -58,10 +58,9 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .head-nav { flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 8px; font-size: 13px; font-weight: 500; line-height: 1.3; }
 .head-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; }
 
-/* ヒーロー: 見出しはアプリの説明句で組む。 */
+/* ヒーロー: 屋号だけを置く。 */
 .hero { padding: 24px 0; }
 .hero h1 { font-size: 28px; font-weight: 700; line-height: 1.25; text-align: left; font-feature-settings: normal; }
-.hero-note { margin-top: 8px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
 /* 検索とカテゴリ */
 .catalogue { padding-bottom: 36px; }
@@ -74,8 +73,9 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .filter-next { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
 .filter-next[hidden] { display: none; }
 .filter-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translate(-65%, -50%) rotate(45deg); }
-.filter-next:disabled { opacity: .35; cursor: default; }
-.filter-next:not(:disabled):active { background: var(--pressed); }
+/* 末尾まで送ったあとは、先頭へ戻す左向き。 */
+.filter-next.is-end::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.filter-next:active { background: var(--pressed); }
 /* 上下 6px はフォーカス枠（3px＋3px）が切れないための余白。 */
 .filter-row { display: flex; align-items: center; gap: 4px; padding: 6px var(--pad); overflow-x: auto; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; }
 .filter { position: relative; display: inline-flex; flex: 0 0 auto; align-items: stretch; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; }
@@ -83,31 +83,27 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .filter[aria-pressed="true"] { color: var(--ink); }
 /* 選択中の下線は文字の幅に合わせ、ボタン下端から 4px に置く。 */
 .filter[aria-pressed="true"] .filter-label::after { content: ""; position: absolute; right: 0; bottom: 4px; left: 0; height: 2px; background: var(--green); }
-.result-count { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-/* 平常時は画面から隠す（display:none だと role=status の更新が読み上げられない）。 */
-.catalogue:not(.is-filtering) .result-count { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
 /* 一覧 */
 .groups { display: grid; gap: 24px; margin-top: 12px; }
-.group-title { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.4; }
-.group-count { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.group-title { margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.4; }
 .card { display: grid; }
-.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 0; list-style: none; }
+/* 行の内側余白 8px を外へ出し、アイコンの左端を見出しと揃える。 */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-inline: -8px; padding: 0; list-style: none; }
 .card > a { align-self: stretch; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px; border-radius: 8px; background: transparent; color: inherit; text-decoration: none; }
 .card > a:focus-visible { outline-offset: -3px; }
 .card > a:active, .filter:active, .reset:active { background: var(--pressed); }
 .card-icon { flex: none; width: 48px; height: 48px; border: .5px solid var(--icon-line); border-radius: 22%; }
 .card-copy { min-width: 0; overflow-wrap: anywhere; word-break: auto-phrase; }
-.app-eyebrow { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.35; }
-.card h3 { margin-top: 2px; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.25; }
-.tagline { text-wrap: pretty; display: none; margin-top: 3px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.35; }
+.app-eyebrow { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+/* 名前の下線は、タッチ画面でも行がリンクだと分かるようにするため。 */
+.card h3 { margin-top: 2px; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 /* 注目行: 配信中の先頭1本。絞り込み中は通常行と同じ寸法に戻す。 */
 .catalogue:not(.is-filtering) .card--featured { grid-column: 1 / -1; }
 .catalogue:not(.is-filtering) .card--featured > a { gap: 14px; min-height: 104px; padding: 12px 8px; }
 .catalogue:not(.is-filtering) .card--featured .card-icon { width: 80px; height: 80px; }
 .catalogue:not(.is-filtering) .card--featured h3 { font-size: 20px; line-height: 1.2; }
-.catalogue:not(.is-filtering) .card--featured .tagline { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; }
 
 /* 空表示 */
 .empty { margin-top: 12px; }
@@ -116,10 +112,6 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* 発行元 */
 .site-foot .wrap { padding: 24px 0; border-top: 1px solid var(--line); }
-.foot-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.foot-brand { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; line-height: 1.25; }
-.foot-brand img { width: 26px; height: 26px; border-radius: 22%; }
-.foot-desc { margin-top: 8px; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.55; }
 .foot-links { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
 .foot-links a, .foot-links summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .foot-mail, .foot-social a, .policy-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
@@ -130,8 +122,9 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .foot-copy { margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; }
 
 @media (hover: hover) {
-  .card > a:hover, .filter:hover { background: var(--hover); }
-  .card > a:active, .filter:active, .reset:active { background: var(--pressed); }
+  .card > a:hover, .filter:hover, .filter-next:hover { background: var(--hover); }
+  /* 上の :hover に負けないよう、押下の色をここでも指定する。 */
+  .card > a:active, .filter:active, .filter-next:active { background: var(--pressed); }
   .head-nav a:hover, .brand:hover { text-decoration: underline; text-underline-offset: 3px; }
   .foot-links a:hover, .foot-links summary:hover { text-decoration-thickness: 2px; }
 }
@@ -146,7 +139,7 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .groups { margin-top: 10px; }
 }
 
-/* 中間幅 481〜760px: 2列 */
+/* 481px〜: 余白と文字を広げる。列はまだ1列（2列だと日本語の文節が途中で折れる）。 */
 @media (min-width: 481px) {
   :root { --pad: 24px; }
   .site-head { padding: 10px 0; }
@@ -154,45 +147,49 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .brand img { width: 32px; height: 32px; }
   .head-nav { gap: 12px; font-size: 14px; }
   .hero { padding: 32px 0 28px; }
-  .hero h1 { font-size: clamp(32px, 5vw, 36px); line-height: 1.2; }
-  .hero-note { margin-top: 10px; }
+  .hero h1 { font-size: clamp(28px, 5.4vw, 36px); line-height: 1.2; }
   .search-field { max-width: 440px; }
   .filter-scroller { margin-inline: -6px; }
   .filter-row { padding-inline: 6px; scroll-padding-inline: 6px; }
   .filter-scroller.has-more { padding-inline-end: 6px; }
   .catalogue { padding-bottom: 44px; }
   .groups { gap: 28px; margin-top: 14px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; }
+  .cards { gap: 6px 16px; }
   .card > a { min-height: 72px; }
   .card-icon { width: 52px; height: 52px; }
-  .tagline { display: block; }
   .catalogue:not(.is-filtering) .card--featured > a { gap: 18px; min-height: 112px; }
   .catalogue:not(.is-filtering) .card--featured .card-icon { width: 88px; height: 88px; }
   .catalogue:not(.is-filtering) .card--featured .app-eyebrow { font-size: 14px; }
   .catalogue:not(.is-filtering) .card--featured h3 { font-size: 22px; }
   .site-foot .wrap { padding: 28px 0; }
-  .foot-brand img { width: 32px; height: 32px; }
 }
 
-/* PC 761px〜: 3列 */
+/* 600px〜: 2列 */
+@media (min-width: 600px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* PC 761px〜 */
 @media (min-width: 761px) {
   :root { --pad: clamp(24px, 4vw, 48px); }
   .site-head { padding: 12px 0; }
   .head-nav { gap: 16px; }
-  .hero { padding: 44px 0 32px; }
-  .hero h1 { font-size: clamp(44px, 4.1vw, 52px); line-height: 1.16; }
-  .hero-note { margin-top: 12px; }
+  .hero { padding: 32px 0 24px; }
+  .hero h1 { font-size: clamp(36px, 4.2vw, 44px); line-height: 1.16; }
   .search-field { max-width: 400px; }
   .groups { gap: 32px; margin-top: 16px; }
   .catalogue { padding-bottom: 56px; }
-  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 20px; }
+  .cards { gap: 8px 20px; }
   .card-icon { width: 56px; height: 56px; }
   .card h3 { font-size: 17px; }
   .catalogue:not(.is-filtering) .card--featured > a { width: fit-content; max-width: min(100%, 560px); }
   .catalogue:not(.is-filtering) .card--featured h3 { font-size: 24px; }
-  .catalogue:not(.is-filtering) .card--featured .tagline { font-size: 15px; }
   .site-foot .wrap { padding: 32px 0; }
-  .foot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+}
+
+/* 960px〜: 3列 */
+@media (min-width: 960px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* 1050px〜: 検索とカテゴリを同じ段に */

@@ -17,13 +17,13 @@ const pages = {
     title: 'TempuraApps — 毎日がちょっと便利に、楽しくなる iPhone アプリ',
     description: '毎日がちょっと便利に、楽しくなるようなアプリをつくっています。',
     ogLocale: 'ja_JP', ogAlt: 'en_US', ogAltText: 'TempuraApps のブランドバナー',
-    apps: 'アプリ', contact: '連絡先', language: 'English', navLabel: 'サイト内リンク',
+    contact: '連絡先', language: 'English', navLabel: 'サイト内リンク',
     heroTitle: ['TempuraApps の', 'iPhone アプリ'],
     catalogTitle: 'アプリ一覧',
-    search: 'アプリを検索', searchLabel: 'アプリを検索', count: '{count} 件のアプリ', countSingular: '{count} 件のアプリ', countBreakdown: '（配信中 {live}・近日公開 {soon}）', countAllSoon: '（すべて近日公開）', comingSoon: '近日公開', groupLive: '配信中', groupSoon: '近日公開', groupCount: '{count}',
-    categories: [['all', 'すべて'], ['life', '暮らし'], ['records', '記録・習慣'], ['outings', 'おでかけ'], ['tools', 'ツール・趣味']],
-    categoryLabel: 'カテゴリで絞り込む', moreCategories: '次のカテゴリ',
-    noResults: '条件に合うアプリが見つかりませんでした。', reset: '絞り込みをリセット',
+    search: '検索', searchLabel: 'アプリを検索', count: '{count}本', countSingular: '{count}本', countBreakdown: '（配信中{live}・近日公開{soon}）', countAllSoon: '（すべて近日公開）', comingSoon: '近日公開', groupLive: '配信中', groupSoon: '近日公開',
+    categories: [['all', 'すべて'], ['life', '暮らし'], ['records', '習慣'], ['outings', 'おでかけ'], ['tools', 'ツール・趣味']],
+    categoryLabel: 'カテゴリで絞り込む', moreCategories: 'ほかのカテゴリを表示', firstCategory: '最初のカテゴリに戻る',
+    noResults: '見つかりませんでした。', reset: 'リセット',
     skip: 'アプリ一覧へ移動',
     policies: 'プライバシーポリシー', policyLabel: 'アプリごとのプライバシーポリシー',
     privacy: 'privacy.html',
@@ -34,13 +34,13 @@ const pages = {
     title: 'TempuraApps — iPhone apps that make every day a little easier',
     description: 'We make iPhone apps that make every day a little easier and a little more fun.',
     ogLocale: 'en_US', ogAlt: 'ja_JP', ogAltText: 'TempuraApps brand banner',
-    apps: 'Apps', contact: 'Contact', language: '日本語', navLabel: 'Site links',
+    contact: 'Contact', language: '日本語', navLabel: 'Site links',
     heroTitle: ['iPhone apps', 'by TempuraApps'],
     catalogTitle: 'All apps',
-    search: 'Search apps', searchLabel: 'Search apps', count: '{count} apps', countSingular: '{count} app', countBreakdown: ' ({live} available, {soon} coming soon)', countAllSoon: ' (all coming soon)', comingSoon: 'Coming soon', groupLive: 'Available now', groupSoon: 'Coming soon', groupCount: '({count})',
-    categories: [['all', 'All'], ['life', 'Everyday life'], ['records', 'Records & habits'], ['outings', 'Outings'], ['tools', 'Tools & hobbies']],
-    categoryLabel: 'Filter by category', moreCategories: 'More categories',
-    noResults: 'No apps match those filters.', reset: 'Reset filters',
+    search: 'Search', searchLabel: 'Search apps', count: '{count} apps', countSingular: '{count} app', countBreakdown: ' ({live} available, {soon} coming soon)', countAllSoon: ' (all coming soon)', comingSoon: 'Coming soon', groupLive: 'Available now', groupSoon: 'Coming soon',
+    categories: [['all', 'All'], ['life', 'Everyday life'], ['records', 'Habits'], ['outings', 'Outings'], ['tools', 'Tools & hobbies']],
+    categoryLabel: 'Filter by category', moreCategories: 'Show more categories', firstCategory: 'Back to first category',
+    noResults: 'No matching apps.', reset: 'Reset',
     skip: 'Skip to apps',
     policies: 'Privacy policies', policyLabel: 'Privacy policy for each app',
     privacy: 'en/privacy.html',
@@ -60,39 +60,27 @@ function phraseHtml(value) {
 }
 function card(page, app, featured) {
   const [name, eyebrow, tagline] = app[page.lang].map(plain);
-  const [, eyebrowRaw, taglineRaw] = app[page.lang];
+  const [, eyebrowRaw] = app[page.lang];
   // 検索は日英どちらの語でも当たるようにする（日本語ページで "Pitawari" と打っても出る）。
   const other = app[page.lang === 'ja' ? 'en' : 'ja'];
   const search = `${name} ${eyebrow} ${tagline} ${other.map(plain).join(' ')} ${categoryName(page, app.category)}${app.comingSoon ? ` ${page.comingSoon}` : ''}`;
   const size = featured ? 88 : 56;
   // 注目行の1本だけは遅延読み込みにしない（最初の画面に入る）。
   const icon = `<img class="card-icon" src="${page.prefix}${app.slug}/icon-180.png" width="${size}" height="${size}" alt="" ${featured ? '' : 'loading="lazy" '}decoding="async">`;
-  // 並びは「説明句 → アプリ名 → 一言」。説明句は用途そのもので、名前だけでは何のアプリか分からない。
-  // 公開状態はグループ見出し（配信中／近日公開）が示す。読み上げ名は説明句とアプリ名にする。
-  const label = `${eyebrow}${page.lang === 'ja' ? '、' : ', '}${name}`;
-  return `<li class="card${featured ? ' card--featured' : ''}" data-category="${app.category}"${app.comingSoon ? ' data-soon="true"' : ''} data-search="${esc(search)}"><a href="${appLink(page, app)}" aria-label="${esc(label)}">${icon}<div class="card-copy"><p class="app-eyebrow">${phraseHtml(eyebrowRaw)}</p><h3>${esc(name)}</h3><p class="tagline">${phraseHtml(taglineRaw)}</p></div></a></li>`;
+  // 出すのは説明句とアプリ名だけ。説明句は用途そのもので、名前だけでは何のアプリか分からない。
+  // 公開状態はグループ見出しが示す。リンクだけを拾う読み上げにも伝わるよう、近日公開は見えない文字で足す。
+  const soon = app.comingSoon ? `<span class="sr-only">${esc(page.comingSoon)}</span>` : '';
+  return `<li class="card${featured ? ' card--featured' : ''}" data-category="${app.category}"${app.comingSoon ? ' data-soon="true"' : ''} data-search="${esc(search)}"><a href="${appLink(page, app)}">${icon}<div class="card-copy"><p class="app-eyebrow">${phraseHtml(eyebrowRaw)}</p><h3>${esc(name)}</h3>${soon}</div></a></li>`;
 }
 function group(page, id, title, list, featuredFirst) {
   if (!list.length) return '';
-  return `<div class="card-group" data-group><p class="group-title" id="group-${id}"><span class="group-label">${esc(title)}</span> <span class="group-count" data-group-count data-template="${esc(page.groupCount)}">${page.groupCount.replace('{count}', list.length)}</span></p><ul class="cards" role="list" aria-labelledby="group-${id}">${list.map((app, index) => card(page, app, featuredFirst && index === 0)).join('')}</ul></div>`;
+  return `<div class="card-group" data-group><p class="group-title" id="group-${id}">${esc(title)}</p><ul class="cards" role="list" aria-labelledby="group-${id}">${list.map((app, index) => card(page, app, featuredFirst && index === 0)).join('')}</ul></div>`;
 }
 function socialLinks(page) { return page.social.map(([href, label]) => `<a href="${href}" rel="me noopener" target="_blank">${esc(label)}</a>`).join(''); }
 function policyLinks(page) { return apps.map((app) => `<a href="${page.prefix}${app.slug}/${page.privacy}">${esc(plain(app[page.lang][0]))}</a>`).join(''); }
-// 日本語の紹介文は最後の文節（つくっています。）を1つにまとめ、語の途中で切らない。
-function footDesc(page) { const text = esc(page.description); return page.lang === 'ja' ? text.replace('つくっています。', '<wbr><span class="nowrap">つくっています。</span>') : text; }
-
-// ヒーロー見出しは屋号だけを置く。何をつくっているかは、下の本数と一覧で見せる（2026-12-24 ユーザー決定）。
+// ヒーロー見出しは屋号だけを置く。何をつくっているかは、下の一覧で見せる（2026-12-24 ユーザー決定）。
 function heroHtml(page) {
   return page.heroTitle.map((part) => `<span class="nowrap">${esc(part)}</span>`).join(' ');
-}
-// 文の境目だけで折り返せるよう、1文ずつ .nowrap にする。
-function heroNote(page) {
-  const live = liveApps.length;
-  const soon = soonApps.length;
-  let sentences;
-  if (page.lang === 'ja') sentences = [live ? `配信中${live}本。` : '', soon ? `近日公開${soon}本。` : ''];
-  else sentences = [live ? `${live} available now.` : '', soon ? `${soon} coming soon.` : ''];
-  return sentences.filter(Boolean).map((text) => `<span class="nowrap">${esc(text)}</span>`).join(page.lang === 'ja' ? '<wbr>' : ' ');
 }
 function render(page) {
   const filters = page.categories.map(([id, label], index) => `<button class="filter" type="button" data-category="${id}" aria-pressed="${index === 0}"><span class="filter-label">${esc(label)}</span></button>`).join('');
@@ -132,12 +120,12 @@ function render(page) {
 </head>
 <body>
   <a class="skip" href="#apps">${page.skip}</a>
-  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="./"><img src="${page.prefix}icon-64.png" width="32" height="32" alt="">TempuraApps</a><nav class="head-nav" aria-label="${page.navLabel}"><a href="#apps">${page.apps}</a><a href="#links">${page.contact}</a><a href="${page.alternate}" lang="${page.lang === 'ja' ? 'en' : 'ja'}" hreflang="${page.lang === 'ja' ? 'en' : 'ja'}">${page.language}</a></nav></div></header>
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="./"><img src="${page.prefix}icon-64.png" width="32" height="32" alt="">TempuraApps</a><nav class="head-nav" aria-label="${page.navLabel}"><a href="#links">${page.contact}</a><a href="${page.alternate}" lang="${page.lang === 'ja' ? 'en' : 'ja'}" hreflang="${page.lang === 'ja' ? 'en' : 'ja'}">${page.language}</a></nav></div></header>
   <main>
-    <section class="hero"><div class="wrap"><h1>${heroHtml(page)}</h1>${heroNote(page) ? `<p class="hero-note">${heroNote(page)}</p>` : ''}</div></section>
-    <section class="catalogue" id="apps" aria-labelledby="apps-title"><div class="wrap"><h2 class="sr-only" id="apps-title">${page.catalogTitle}</h2><div class="filters"><label class="search-field"><span class="sr-only">${page.searchLabel}</span><input class="search" data-search type="search" placeholder="${page.search}" aria-label="${page.searchLabel}" autocomplete="off"></label><div class="filter-scroller"><div class="filter-row" role="group" aria-label="${page.categoryLabel}">${filters}</div><button class="filter-next" type="button" data-filter-next aria-label="${page.moreCategories}" hidden></button></div></div><p class="result-count" data-result-count data-template="${esc(page.count)}" data-singular-template="${esc(page.countSingular)}" data-breakdown-template="${esc(page.countBreakdown)}" data-all-soon-template="${esc(page.countAllSoon)}" role="status" aria-live="polite">${initialCount}</p><div class="groups">${group(page, 'live', page.groupLive, liveApps, true)}${group(page, 'soon', page.groupSoon, soonApps, false)}</div><div class="empty is-hidden" data-empty><p>${page.noResults}</p><button class="reset" type="button" data-reset>${page.reset}</button></div></div></section>
+    <section class="hero"><div class="wrap"><h1>${heroHtml(page)}</h1></div></section>
+    <section class="catalogue" id="apps" aria-labelledby="apps-title"><div class="wrap"><h2 class="sr-only" id="apps-title">${page.catalogTitle}</h2><div class="filters"><label class="search-field"><span class="sr-only">${page.searchLabel}</span><input class="search" data-search type="search" placeholder="${page.search}" autocomplete="off"></label><div class="filter-scroller"><div class="filter-row" role="group" aria-label="${page.categoryLabel}">${filters}</div><button class="filter-next" type="button" data-filter-next data-label-more="${page.moreCategories}" data-label-back="${page.firstCategory}" aria-label="${page.moreCategories}" hidden></button></div></div><p class="sr-only" data-result-count data-template="${esc(page.count)}" data-singular-template="${esc(page.countSingular)}" data-breakdown-template="${esc(page.countBreakdown)}" data-all-soon-template="${esc(page.countAllSoon)}" role="status" aria-live="polite">${initialCount}</p><div class="groups">${group(page, 'live', page.groupLive, liveApps, true)}${group(page, 'soon', page.groupSoon, soonApps, false)}</div><div class="empty is-hidden" data-empty><p>${page.noResults}</p><button class="reset" type="button" data-reset>${page.reset}</button></div></div></section>
   </main>
-  <footer class="site-foot" id="links"><div class="wrap"><div class="foot-row"><div class="foot-about"><p class="foot-brand"><img src="${page.prefix}icon-64.png" width="32" height="32" alt=""><span>TempuraApps</span></p><p class="foot-desc">${footDesc(page)}</p></div><div class="foot-links"><a class="foot-mail" href="mailto:${MAIL}">${MAIL}</a><p class="foot-social">${socialLinks(page)}</p><details><summary>${page.policies}</summary><div class="policy-links" role="group" aria-label="${page.policyLabel}">${policyLinks(page)}</div></details></div></div><p class="foot-copy">© 2026 TempuraApps</p></div></footer>
+  <footer class="site-foot" id="links"><div class="wrap"><div class="foot-links"><a class="foot-mail" href="mailto:${MAIL}">${MAIL}</a><p class="foot-social">${socialLinks(page)}</p><details><summary>${page.policies}</summary><div class="policy-links" role="group" aria-label="${page.policyLabel}">${policyLinks(page)}</div></details></div><p class="foot-copy">© 2026 TempuraApps</p></div></footer>
   <script src="${page.prefix}assets/catalog.js" defer></script>
 </body>
 </html>

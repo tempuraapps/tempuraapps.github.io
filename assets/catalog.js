@@ -1,6 +1,9 @@
 (function () {
+  // ひらがなはカタカナに寄せる（「ぴたわり」でもピタワリに当たる）。
   var normalize = function (value) {
-    return value.normalize('NFKC').toLocaleLowerCase();
+    return value.normalize('NFKC').toLocaleLowerCase().replace(/[ぁ-ゖ]/g, function (char) {
+      return String.fromCharCode(char.charCodeAt(0) + 0x60);
+    });
   };
   var controls = document.querySelectorAll('button[data-category]');
   var cards = document.querySelectorAll('.card');
@@ -11,9 +14,10 @@
   var count = document.querySelector('[data-result-count]');
   var empty = document.querySelector('[data-empty]');
   var catalogue = document.querySelector('.catalogue');
+  // 矢印まわりは、古い index.html がキャッシュに残っていると無い。無くても絞り込みは動かす。
   var scroller = document.querySelector('.filter-scroller');
-  var row = scroller.querySelector('.filter-row');
-  var next = scroller.querySelector('[data-filter-next]');
+  var row = document.querySelector('.filter-row');
+  var next = document.querySelector('[data-filter-next]');
   var selected = 'all';
 
   function update() {
@@ -38,9 +42,8 @@
 
     var template = visible === 1 ? count.dataset.singularTemplate : count.dataset.template;
     var text = template.replace('{count}', visible);
-    // 「13件」だけでは、いま入れられるアプリが何本あるのか分からない。絞り込みで内訳も動く。
-    // 全部が近日公開のときは内訳ではなく状態を書く（「5件」だけだと未配信だと分からない）。
-    // 全部が配信中のときは何も足さない（「8件（配信中8）」は同じことの繰り返し）。
+    // 件数は読み上げ専用。画面では一覧そのもので分かる。
+    // 全部が近日公開のときは内訳ではなく状態を書き、全部が配信中のときは何も足さない。
     // テンプレートが無い HTML（キャッシュに古い index.html が残っている場合）でも
     // 絞り込み自体は動かす。ここで投げると、以降のクリックがすべて死ぬ。
     if (soon > 0 && visible - soon > 0) {
@@ -53,14 +56,7 @@
     groups.forEach(function (group) {
       group.classList.toggle('is-hidden', !group.querySelector('.card:not(.is-hidden)'));
     });
-    // グループ見出しの本数は、そのグループの表示中の本数に合わせる。
-    groups.forEach(function (group) {
-      var groupCount = group.querySelector('[data-group-count]');
-      if (groupCount) {
-        groupCount.textContent = groupCount.dataset.template.replace('{count}', group.querySelectorAll('.card:not(.is-hidden)').length);
-      }
-    });
-    // 検索語かカテゴリで絞っている間だけ、注目行も通常行の寸法で出し、件数を見せる。
+    // 検索語かカテゴリで絞っている間だけ、注目行も通常行の寸法で出す。
     catalogue.classList.toggle('is-filtering', terms.length > 0 || selected !== 'all');
     empty.classList.toggle('is-hidden', visible !== 0);
   }
@@ -84,31 +80,49 @@
     controls.forEach(function (item) {
       item.setAttribute('aria-pressed', String(item.dataset.category === 'all'));
     });
-    row.scrollLeft = 0;
-    updateMore();
+    if (row) row.scrollLeft = 0;
     input.focus();
     update();
   });
 
-  // カテゴリ行が実際にあふれたときだけ「次のカテゴリ」ボタンを出す。
-  // 末尾まで送ったら、行の幅が変わらないようボタンは残して無効にする。
-  function updateMore() {
-    var max = row.scrollWidth - row.clientWidth;
-    next.hidden = max <= 1;
-    scroller.classList.toggle('has-more', !next.hidden);
-    next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
-  }
-  next.addEventListener('click', function () {
-    var edge = row.getBoundingClientRect().right;
-    var target = Array.prototype.find.call(controls, function (control) {
-      return control.getBoundingClientRect().right > edge + 1;
+  // カテゴリ行があふれたときだけ矢印を出す。末尾まで送ったら、先頭へ戻す矢印に替える。
+  // 無効にはしない（キーボードで押している途中にフォーカスが外れるため）。
+  if (scroller && row && next) {
+    var atEnd = false;
+    var syncArrow = function () {
+      atEnd = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+      next.classList.toggle('is-end', atEnd);
+      next.setAttribute('aria-label', atEnd ? next.dataset.labelBack : next.dataset.labelMore);
+    };
+    // 矢印を出すと行が狭くなる。あふれの判定は、矢印を外した幅で行う。
+    var measure = function () {
+      var left = row.scrollLeft;
+      next.hidden = true;
+      scroller.classList.remove('has-more');
+      var overflows = row.scrollWidth - row.clientWidth > 1;
+      next.hidden = !overflows;
+      scroller.classList.toggle('has-more', overflows);
+      row.scrollLeft = left;
+      syncArrow();
+    };
+    next.addEventListener('click', function () {
+      if (atEnd) {
+        row.scrollLeft = 0;
+        return;
+      }
+      var edge = row.getBoundingClientRect().right;
+      var target = Array.prototype.find.call(controls, function (control) {
+        return control.getBoundingClientRect().right > edge + 1;
+      });
+      // 最後のカテゴリが見えるところまで来たら、端の余白も含めて末尾まで送る。
+      var isLast = !target || target === controls[controls.length - 1];
+      row.scrollLeft = isLast ? row.scrollWidth : row.scrollLeft + target.getBoundingClientRect().right - edge + 6;
     });
-    row.scrollBy(target ? { left: target.getBoundingClientRect().right - edge + 6 } : { left: row.scrollWidth });
-  });
-  row.addEventListener('scroll', updateMore, { passive: true });
-  window.addEventListener('resize', updateMore);
-  window.addEventListener('load', updateMore);
-  updateMore();
+    row.addEventListener('scroll', syncArrow, { passive: true });
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    measure();
+  }
 
   update();
 })();

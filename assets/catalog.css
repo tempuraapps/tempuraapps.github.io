@@ -106,10 +106,10 @@ summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .catalogue:not(.is-filtering) .card--featured .card-icon { width: 80px; height: 80px; }
 .catalogue:not(.is-filtering) .card--featured h3 { font-size: 20px; line-height: 1.2; }
 
-/* 空表示 */
-.empty { margin-top: 12px; }
+/* 空表示。リセットは文言の横に置く。下に置くと、iPhone ではキーボード上の Safari のバーと重なり、1回目のタップが届かない。 */
+.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }
 .empty p { font-size: 14px; font-weight: 400; line-height: 1.5; }
-.reset { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.reset { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; }
 
 /* 発行元 */
 .site-foot .wrap { padding: 24px 0; border-top: 1px solid var(--line); }

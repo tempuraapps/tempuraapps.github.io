@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { apps: rawApps } = require('./apps-data');
+const searchWords = require('./search-words');
 // 配信中 → 近日公開の安定ソート。comingSoon を外したアプリは自動で配信中グループに入る。
 // 配信中の中の並びは apps-data.js の配列順（推したい順）。
 const apps = [...rawApps.filter((app) => !app.comingSoon), ...rawApps.filter((app) => app.comingSoon)];
@@ -63,7 +64,7 @@ function card(page, app, featured) {
   const [, eyebrowRaw] = app[page.lang];
   // 検索は日英どちらの語でも当たるようにする（日本語ページで "Pitawari" と打っても出る）。
   const other = app[page.lang === 'ja' ? 'en' : 'ja'];
-  const search = `${name} ${eyebrow} ${tagline} ${other.map(plain).join(' ')} ${categoryName(page, app.category)}${app.comingSoon ? ` ${page.comingSoon}` : ''}`;
+  const search = `${name} ${eyebrow} ${tagline} ${other.map(plain).join(' ')} ${categoryName(page, app.category)}${app.comingSoon ? ` ${page.comingSoon}` : ''}${searchWords[app.slug] ? ` ${searchWords[app.slug]}` : ''}`;
   const size = featured ? 88 : 56;
   // 注目行の1本だけは遅延読み込みにしない（最初の画面に入る）。
   const icon = `<img class="card-icon" src="${page.prefix}${app.slug}/icon-180.png" width="${size}" height="${size}" alt="" ${featured ? '' : 'loading="lazy" '}decoding="async">`;

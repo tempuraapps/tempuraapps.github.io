@@ -1,184 +1,211 @@
 :root {
   color-scheme: light dark;
-  --ivory: #f8f7f2;
-  --paper: #fffef9;
+  --paper: #f6f8f7;
   --ink: #20372d;
-  --muted: #64736a;
+  --muted: #56655e;
   --green: #275947;
-  --on-green: #ffffff;
-  --coral: #d9684f;
-  /* 小さい文字・操作の状態色。--coral は白地 3.47:1 / アイボリー地 3.24:1 で
-     14px 以下の文字には足りない。濃いほうの #a74832 は白地 5.81:1 / アイボリー地 5.41:1。
-     大きな見出しの装飾だけ --coral を使う。 */
-  --coral-ink: #a74832;
-  --line: #dfe5dc;
   --focus: #275947;
-  --card-hover-shadow: 0 10px 24px rgba(32, 55, 45, .08);
-  --banner-shadow: 0 8px 20px rgba(32, 55, 45, .06);
+  --line: #d5ddd8;
+  --control-line: #78867e;
+  --icon-line: #bcc8c1;
+  --hover: #ebf0ed;
+  --pressed: #e0e9e3;
+  --pad: 16px;
 }
 
 /* アプリLP（各 index.html の <style>）は最初からダークのトークンを持っている。
-   トップだけライト固定だと、LP へ移動した瞬間に地色が反転して見えるので揃える。
-   このサイトに data-theme は無い（OS の外観にそのまま従う）。 */
+   LP へ移動した瞬間に地色が反転しないよう、トップも OS の外観に従う（data-theme は無い）。 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --ivory: #171c19;
-    --paper: #1e2421;
+    --paper: #181d1b;
     --ink: #f0f3ec;
     --muted: #b9c4bc;
     --green: #7fc9a6;
-    --on-green: #10201a;
-    --coral: #f0917a;
-    --coral-ink: #f0a68f;
-    --line: #2e3833;
     --focus: #9fd6bb;
-    --card-hover-shadow: 0 10px 24px rgba(0, 0, 0, .45);
-    /* 6% の暗緑はダークの地（#171c19）の上では見えない。影は地に合わせて持ち替える。 */
-    --banner-shadow: 0 10px 26px rgba(0, 0, 0, .5);
+    --line: #39443e;
+    --control-line: #7d8e84;
+    --icon-line: #55665d;
+    --hover: #222c27;
+    --pressed: #2b3931;
   }
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--ivory); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; letter-spacing: 0; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul { margin: 0; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-.wrap { width: min(100% - 40px, 1180px); margin: auto; }
+button, input { font: inherit; letter-spacing: 0; }
+.wrap { width: min(100% - var(--pad) * 2, 1180px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip { position: absolute; top: 0; left: -999px; }
-.skip:focus { left: 16px; z-index: 4; padding: 8px 12px; background: var(--paper); outline: 2px solid var(--coral-ink); }
+.skip:focus { top: 8px; left: 16px; z-index: 4; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; background: var(--paper); outline: 3px solid var(--focus); outline-offset: 3px; }
+.is-hidden { display: none !important; }
+.nowrap { display: inline-block; max-width: 100%; }
 
-/* キーボード操作の現在位置。半透明のリングは地色に溶けて見えなかった（実測 約1.5:1）ので
-   不透明色で引く。--focus は light が --green、dark は明るい緑。 */
+/* キーボード操作の現在位置。不透明色で引く（半透明は地色に溶けて見えなかった）。 */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.site-head { padding: 18px 0; border-bottom: 1px solid var(--line); }
+/* ヘッダー: ロゴと屋号を左、文字リンクを右。当たり判定は 44px 以上。 */
+.site-head { padding: 6px 0; }
 .head-inner, .brand, .head-nav { display: flex; align-items: center; }
-.head-inner { justify-content: space-between; gap: 24px; }
-.brand { gap: 10px; min-height: 44px; text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
-.brand img { width: 32px; height: 32px; border-radius: 10px; }
-.head-nav { gap: 20px; font-size: 14px; }
-/* 指で押す面積を 44px 確保する。見た目の文字サイズは変えない。 */
-.head-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.head-nav a:hover, .head-nav a:focus-visible { color: var(--coral-ink); }
-/* 枠つきのカプセルなので、min-height を 44px にすると見た目まで 44px の枠になる。
-   見た目は 13px のまま、当たり判定だけ疑似要素で 44px 確保する。
-   ⚠️ セレクタは .head-nav a.locale。`.locale` (0,1,0) だと `.head-nav a` (0,1,1) の
-      min-height:44px に負けて、枠ごと 44px に伸びる。 */
-.head-nav a.locale { position: relative; min-height: 0; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
-.locale::after { content: ""; position: absolute; inset: 50% 0 auto 0; height: 44px; transform: translateY(-50%); }
+.head-inner { flex-wrap: wrap; justify-content: space-between; }
+.brand { gap: 6px; min-height: 44px; font-size: 14px; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.brand img { width: 26px; height: 26px; border-radius: 22%; }
+.head-nav { flex-wrap: wrap; min-width: 0; max-width: 100%; gap: 8px; font-size: 13px; font-weight: 500; line-height: 1.3; }
+.head-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; text-decoration: none; }
 
-.hero { padding: clamp(28px, 4vw, 48px) 0 clamp(40px, 5vw, 56px); }
-/* 本文が無くなって右の段が CTA だけになったので、2段組はやめた。
-   1180px の版面の右端にボタンだけが残ると、見出しから 600px 離れて宙に浮く。 */
-.hero-grid { display: grid; gap: clamp(24px, 3vw, 32px); }
-.eyebrow { margin: 0 0 15px; color: var(--coral-ink); font-size: 12px; font-weight: 750; letter-spacing: .14em; }
-.hero h1, .catalogue h2, .belief h2 { margin: 0; letter-spacing: -.055em; line-height: 1.18; }
-.hero h1 { font-size: clamp(40px, 4.2vw, 52px); }
-.hero h1 em { color: var(--coral); font-style: normal; }
-.mobile-break { display: none; }
-.nowrap { white-space: nowrap; }
-.button { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 20px; border: 1px solid var(--green); border-radius: 999px; background: var(--green); color: var(--on-green); text-decoration: none; font-weight: 700; }
-.button:hover, .button:focus-visible { border-color: var(--coral-ink); background: var(--coral-ink); color: var(--on-green); text-decoration: none; }
+/* ヒーロー: 屋号だけを置く。 */
+.hero { padding: 24px 0; }
+.hero h1 { font-size: 28px; font-weight: 700; line-height: 1.25; text-align: left; font-feature-settings: normal; }
 
-.catalogue { padding: clamp(58px, 10vw, 116px) 0; border-block: 1px solid var(--line); background: var(--paper); }
-/* 見出しは「アプリ一覧」だけにしてある。ヒーローで一度言った主張を、ここでもう一度
-   言い換えていたのをやめた（同じことを3回言っていた）。ここは一覧の入口の札。 */
-.section-intro { margin-bottom: 28px; }
-.catalogue h2 { font-size: clamp(26px, 3vw, 34px); }
-.belief h2 { font-size: clamp(31px, 4vw, 48px); }
-.filters { display: grid; gap: 16px; margin-bottom: 28px; }
-.search { width: 100%; min-height: 44px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; }
-.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
-.filter { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
-.filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: var(--on-green); }
-.result-count { color: var(--muted); font-size: 14px; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.card a { display: flex; flex-direction: column; height: 100%; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory); text-decoration: none; }
-.card a:hover, .card a:focus-visible { border-color: var(--coral-ink); box-shadow: var(--card-hover-shadow); }
-.card img { width: 64px; height: 64px; margin-bottom: 22px; border-radius: 22%; }
-.category { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 27px; margin: 0 0 10px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-/* 未配信アプリの「近日公開」。カード内の位置はカテゴリ名の右。
-   出す・出さないは scripts/apps-data.js の comingSoon が決める（HTML は生成物）。
-   文字色 --green のカード地 --ivory 上のコントラストは light 7.51:1 / dark 8.88:1（実測）。 */
-.soon { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--green); letter-spacing: .04em; }
-/* 用途を示す説明句（apps-data.js の 2 番目）。これが無いと、名前と情緒的な一言だけで
-   13本を見分けることになる。名前の直前に置く。 */
-.app-eyebrow { margin: 0 0 4px; color: var(--coral-ink); font-size: 13px; font-weight: 700; line-height: 1.5; }
-.card h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; letter-spacing: -.025em; }
-.tagline { margin: 0; color: var(--muted); font-size: 15px; }
-/* カードの高さが揃わないと「詳しく見る」の位置がばらつくので下端に寄せる。 */
-.more { margin: 0; padding-top: 22px; margin-top: auto; color: var(--green); font-size: 14px; font-weight: 700; }
-.empty { padding: 42px 20px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; }
-.empty p { margin: 0 0 14px; }
-.reset { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border: 1px solid var(--green); border-radius: 999px; background: transparent; color: var(--green); font: inherit; cursor: pointer; }
-.is-hidden { display: none !important; }
+/* 検索とカテゴリ */
+.catalogue { padding-bottom: 36px; }
+.search-field { display: block; }
+.search { display: block; width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--control-line); border-radius: 8px; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 400; line-height: 1.5; -webkit-appearance: none; appearance: none; }
+.search::placeholder { color: var(--muted); opacity: 1; }
+.filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.filter-scroller { margin-inline: calc(var(--pad) * -1); }
+.filter-scroller.has-more { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 4px; align-items: center; padding-inline-end: var(--pad); }
+.filter-next { position: relative; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+.filter-next[hidden] { display: none; }
+.filter-next::before { content: ""; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translate(-65%, -50%) rotate(45deg); }
+/* 末尾まで送ったあとは、先頭へ戻す左向き。 */
+.filter-next.is-end::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.filter-next:active { background: var(--pressed); }
+/* 上下 6px はフォーカス枠（3px＋3px）が切れないための余白。 */
+/* 左は、ボタンの内側余白 10px の分だけ寄せ、「すべて」の文字を見出しと揃える。 */
+.filter-row { display: flex; align-items: center; gap: 4px; padding: 6px var(--pad) 6px calc(var(--pad) - 10px); overflow-x: auto; scroll-padding-inline: var(--pad); overscroll-behavior-x: contain; }
+.filter { position: relative; display: inline-flex; flex: 0 0 auto; align-items: stretch; min-width: 44px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; cursor: pointer; }
+.filter-label { position: relative; display: flex; align-items: center; }
+.filter[aria-pressed="true"] { color: var(--ink); }
+/* 選択中の下線は文字の幅に合わせ、ボタン下端から 4px に置く。 */
+.filter[aria-pressed="true"] .filter-label::after { content: ""; position: absolute; right: 0; bottom: 4px; left: 0; height: 2px; background: var(--green); }
 
-.belief { padding: clamp(60px, 10vw, 115px) 0; }
-.brand-banner { display: block; color: var(--muted); font-size: 13px; text-decoration: none; }
-.brand-banner img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--banner-shadow); }
-.brand-banner span { display: inline-block; margin-top: 8px; text-underline-offset: 3px; }
-.brand-banner:hover span, .brand-banner:focus-visible span { color: var(--coral-ink); text-decoration: underline; }
-.brand-banner:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-/* バナーはヒーローの先頭。2026-09-14 に #140 の並び（本文→CTA→バナー）から入れ替えた。
-   バナー自身が屋号と一文を持っているので、直下にあった .hero-copy は同じことの繰り返しだった。
-   ⚠️ 先頭に来た画像は LCP 要素になる。`loading="lazy"` を外し `fetchpriority="high"` を付けてある
-      （cover.jpg 222KB / cover@2x.jpg 316KB）。width/height があるので読み込み中も高さは動かない。 */
-.hero-banner { margin: 0 0 clamp(32px, 5vw, 48px); text-align: right; }
-.belief-grid { display: grid; grid-template-columns: 1fr .8fr; align-items: end; gap: clamp(28px, 7vw, 90px); }
-.belief p { max-width: 36em; color: var(--muted); }
-.contact-link { color: var(--coral-ink); font-weight: 700; text-underline-offset: 4px; }
-.site-foot { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
-.foot-row { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
-.site-foot p { margin: 0; }
-.site-foot details { max-width: 760px; }
-.site-foot summary { min-height: 44px; cursor: pointer; }
-.policy-links { margin: 12px 0 0; line-height: 2; }
-.policy-links a { margin-right: 10px; }
-.policy-links a:hover { color: var(--coral-ink); }
+/* 一覧 */
+.groups { display: grid; gap: 24px; margin-top: 12px; }
+.group-title { margin-bottom: 8px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.card { display: grid; }
+/* 行の内側余白 8px を外へ出し、アイコンの左端を見出しと揃える。 */
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin-inline: -8px; padding: 0; list-style: none; }
+.card > a { align-self: stretch; display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 8px; border-radius: 8px; background: transparent; color: inherit; text-decoration: none; }
+.card > a:focus-visible { outline-offset: -3px; }
+.card > a:active, .filter:active, .reset:active { background: var(--pressed); }
+.card-icon { flex: none; width: 48px; height: 48px; border: .5px solid var(--icon-line); border-radius: 22%; }
+.card-copy { min-width: 0; overflow-wrap: anywhere; word-break: auto-phrase; }
+.app-eyebrow { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+/* 名前の下線は、タッチ画面でも行がリンクだと分かるようにするため。 */
+.card h3 { margin-top: 2px; color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
-/* 英語は日本語ほど字間を詰めない。長いアプリ名と重なると密度が上がりすぎる。 */
-html[lang="en"] .hero h1,
-html[lang="en"] .catalogue h2,
-html[lang="en"] .belief h2 { letter-spacing: -.03em; }
+/* 注目行: 配信中の先頭1本。絞り込み中は通常行と同じ寸法に戻す。 */
+.catalogue:not(.is-filtering) .card--featured { grid-column: 1 / -1; }
+.catalogue:not(.is-filtering) .card--featured > a { gap: 14px; min-height: 104px; padding: 12px 8px; }
+.catalogue:not(.is-filtering) .card--featured .card-icon { width: 80px; height: 80px; }
+.catalogue:not(.is-filtering) .card--featured h3 { font-size: 20px; line-height: 1.2; }
 
-@media (max-width: 760px) {
-  .wrap { width: min(100% - 32px, 1180px); }
-  .head-inner { align-items: center; }
-  .head-nav { flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
-  /* 縦積みになったら、見出しと本文の間は段の間隔ではなく文章の間隔にする
-     （PC の 90px がそのまま縦に出ると、見出しと説明が別のかたまりに見える）。 */
-  .belief-grid { grid-template-columns: 1fr; gap: 20px; }
-  /* ヒーローは元から1段。見出しと CTA の間だけ少し詰める。 */
-  .hero-grid { gap: 22px; }
-  .hero { padding-top: 24px; }
-  .hero-banner { margin-bottom: clamp(24px, 7vw, 32px); }
+/* 空表示。リセットは文言の横に置く。下に置くと、iPhone ではキーボード上の Safari のバーと重なり、1回目のタップが届かない。 */
+.empty { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 4px; }
+.empty p { font-size: 14px; font-weight: 400; line-height: 1.5; }
+.reset { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--control-line); border-radius: 8px; background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+
+/* 発行元 */
+.site-foot .wrap { padding: 24px 0; border-top: 1px solid var(--line); }
+.foot-links { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.foot-links a, .foot-links summary { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.foot-mail, .foot-social a, .policy-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.foot-mail { overflow-wrap: anywhere; }
+.foot-social a { justify-content: flex-start; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.foot-links summary { display: list-item; min-height: 44px; padding-block: 12px; font-weight: 600; cursor: pointer; }
+.policy-links { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.foot-copy { margin-top: 12px; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.4; text-align: left; }
+
+@media (hover: hover) {
+  .card > a:hover, .filter:hover, .filter-next:hover { background: var(--hover); }
+  /* 上の :hover に負けないよう、押下の色をここでも指定する。 */
+  .card > a:active, .filter:active, .filter-next:active { background: var(--pressed); }
+  .head-nav a:hover, .brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .foot-links a:hover, .foot-links summary:hover { text-decoration-thickness: 2px; }
+}
+.head-nav a:active, .brand:active { text-decoration: underline; text-underline-offset: 3px; }
+
+/* スマホの見出しは幅で 28 / 27 / 26px。 */
+@media (max-width: 383px) { .hero h1 { font-size: 27px; } }
+@media (max-width: 367px) { .hero h1 { font-size: 26px; } }
+@media (max-width: 359px) {
+  .site-head { padding: 4px 0; }
+  .hero { padding: 20px 0; }
+  .groups { margin-top: 10px; }
+}
+
+/* スマホで大きく拡大したときの幅（390px の画面なら約150%超）。見出しとアプリ名が語の途中で折れないようにする。 */
+@media (max-width: 259px) {
+  .hero h1 { font-size: 20px; }
+  .catalogue:not(.is-filtering) .card--featured > a { gap: 12px; min-height: 68px; padding: 8px; }
+  .catalogue:not(.is-filtering) .card--featured .card-icon { width: 48px; height: 48px; }
+  .catalogue:not(.is-filtering) .card--featured h3 { font-size: 16px; line-height: 1.25; }
+}
+
+/* 481px〜: 余白と文字を広げる。列はまだ1列（2列だと日本語の文節が途中で折れる）。 */
+@media (min-width: 481px) {
+  :root { --pad: 24px; }
+  .site-head { padding: 10px 0; }
+  .brand { gap: 8px; font-size: 16px; }
+  .brand img { width: 32px; height: 32px; }
+  .head-nav { gap: 12px; font-size: 14px; }
+  .hero { padding: 32px 0 28px; }
+  .hero h1 { font-size: clamp(28px, 5.4vw, 36px); line-height: 1.2; }
+  .search-field { max-width: 440px; }
+  .filter-scroller { margin-inline: -16px -6px; }
+  .filter-row { padding-inline: 6px; scroll-padding-inline: 6px; }
+  .filter-scroller.has-more { padding-inline-end: 6px; }
+  .catalogue { padding-bottom: 44px; }
+  .groups { gap: 28px; margin-top: 14px; }
+  .cards { gap: 6px 16px; }
+  .card > a { min-height: 72px; }
+  .card-icon { width: 52px; height: 52px; }
+  .catalogue:not(.is-filtering) .card--featured > a { gap: 18px; min-height: 112px; }
+  .catalogue:not(.is-filtering) .card--featured .card-icon { width: 88px; height: 88px; }
+  .catalogue:not(.is-filtering) .card--featured .app-eyebrow { font-size: 14px; }
+  .catalogue:not(.is-filtering) .card--featured h3 { font-size: 22px; }
+  .site-foot .wrap { padding: 28px 0; }
+}
+
+/* 600px〜: 2列 */
+@media (min-width: 600px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card a { padding: 18px; }
-  .card img { margin-bottom: 18px; }
 }
 
-@media (max-width: 480px) {
-  /* 390px では3つ並べても1行に収まらない（実測: 屋号 130px ＋ ナビ 227px ＞ 版面 358px）。
-     English は2行目に落ちる前提で、行間だけ詰めて2段が1つの塊に見えるようにする。 */
-  .head-nav { gap: 4px 12px; }
-  .head-nav a:not(.locale) { font-size: 13px; }
-  .head-nav a.locale { padding: 4px 8px; }
-  /* 縦積みだと1枚 300px 超 × 13本で、一覧を見るだけで 4,000px 以上スクロールする。
-     アイコンを左に出して、説明を右に積む。 */
-  .cards { grid-template-columns: 1fr; }
-  .card a { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; min-height: 0; padding: 16px; }
-  .card img { grid-column: 1; grid-row: 1 / span 5; width: 48px; height: 48px; margin: 0; }
-  .card a > :not(img) { grid-column: 2; }
-  .category { min-height: 0; margin-bottom: 6px; }
-  .more { padding-top: 12px; }
-  .hero h1 { font-size: clamp(36px, 10vw, 42px); }
-  .mobile-break { display: initial; }
+/* PC 761px〜 */
+@media (min-width: 761px) {
+  :root { --pad: clamp(24px, 4vw, 48px); }
+  .site-head { padding: 12px 0; }
+  .head-nav { gap: 16px; }
+  .hero { padding: 32px 0 24px; }
+  .hero h1 { font-size: clamp(36px, 4.2vw, 44px); line-height: 1.16; }
+  .search-field { max-width: 400px; }
+  .groups { gap: 32px; margin-top: 16px; }
+  .catalogue { padding-bottom: 56px; }
+  .cards { gap: 8px 20px; }
+  .card-icon { width: 56px; height: 56px; }
+  .card h3 { font-size: 17px; }
+  .catalogue:not(.is-filtering) .card--featured > a { width: fit-content; max-width: min(100%, 560px); }
+  .catalogue:not(.is-filtering) .card--featured h3 { font-size: 24px; }
+  .site-foot .wrap { padding: 32px 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; animation: none !important; }
+/* 960px〜: 3列 */
+@media (min-width: 960px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 1050px〜: 検索とカテゴリを同じ段に */
+@media (min-width: 1050px) {
+  .filters { display: flex; align-items: center; gap: 24px; }
+  .search-field { flex: 0 0 320px; max-width: 320px; }
+  .filter-scroller { flex: 1 1 auto; min-width: 0; margin-inline: 0; }
+  .filter-scroller.has-more { padding-inline-end: 0; }
 }

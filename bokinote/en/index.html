@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempuraApps | Bokinote - A notepad for journal entries</title>
+<meta name="description" content="Work through journal entry problems from your own workbook or videos on iPhone. Open it and start writing. The number keys double as a calculator.">
+<meta name="theme-color" content="#F6F7F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#19221D" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tempuraapps.github.io/bokinote/en/">
+<link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/bokinote/">
+<link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/bokinote/en/">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/bokinote/">
+<link rel="icon" type="image/png" sizes="64x64" href="../icon-64.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempuraApps">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="TempuraApps | Bokinote - A notepad for journal entries">
+<meta property="og:description" content="Work through journal entry problems from your own workbook or videos on iPhone. Open it and start writing. The number keys double as a calculator.">
+<meta property="og:url" content="https://tempuraapps.github.io/bokinote/en/">
+<meta property="og:image" content="https://tempuraapps.github.io/bokinote/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Bokinote app icon">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{ color-scheme:light dark; --canvas:#F6F7F3; --surface:#FFFFFF; --ink:#263D32; --ink-2:#59685F; --primary:#476C55; --soft:#E6EDE5; --rule:#DCE3DA; --rule-strong:#87958B; }
+  @media (prefers-color-scheme:dark){ :root{ --canvas:#19221D; --surface:#26332B; --ink:#EDF2EC; --ink-2:#B5C6B9; --primary:#9AC6A6; --soft:#314538; --rule:#3E5045; --rule-strong:#7E9486; } }
+  *{ box-sizing:border-box; } html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--canvas); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Helvetica Neue",Arial,sans-serif; font-size:16px; line-height:1.7; }
+  a{ color:var(--primary); text-underline-offset:3px; } a:focus-visible{ outline:3px solid var(--primary); outline-offset:3px; border-radius:4px; }
+  .page{ max-width:840px; margin-inline:auto; padding-inline:20px; }
+  .top{ display:flex; justify-content:space-between; padding-block:20px; font-size:14px; } .top a{ font-weight:600; text-decoration:none; }
+  .app{ display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:28px 0 24px; font-size:18px; font-weight:600; } .app img{ display:block; border-radius:22.37%; }
+  .soon{ background:var(--soft); color:var(--primary); border-radius:6px; padding:2px 10px; font-size:13px; font-weight:600; }
+  h1{ margin:0 0 14px; font-size:clamp(28px,6vw,44px); font-weight:600; line-height:1.4; text-wrap:balance; } h1 span{ display:inline-block; }
+  .lead{ margin:0; max-width:36em; color:var(--ink-2); }
+  .spread{ margin:36px 0 64px; }
+  .spread table{ width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; overflow:hidden; background:var(--surface); border:1px solid var(--rule); border-radius:12px; font-size:clamp(14px,2.2vw,18px); line-height:1.4; }
+  .spread th,.spread td{ height:48px; padding:6px 10px; font-weight:400; text-align:left; overflow-wrap:break-word; }
+  .spread .name{ width:29%; } .spread td:not(.n){ padding-right:0; }
+  .spread thead th{ height:36px; background:var(--soft); font-size:14px; font-weight:600; text-align:center; }
+  .spread tbody td{ border-bottom:1px dotted var(--rule-strong); } .spread tbody tr:last-child td{ border-bottom:0; }
+  .spread .n{ text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-left:0; }
+  .spread .gutter{ border-right:1px solid var(--rule-strong); }
+  .spread tfoot td{ background:var(--soft); border-top:4px double var(--rule-strong); } .spread tfoot td:not(.n){ color:var(--ink-2); font-size:14px; } .spread tfoot .n{ font-weight:600; }
+  .spread figcaption{ margin-top:10px; text-align:center; font-size:14px; color:var(--ink-2); }
+  section{ border-top:1px solid var(--rule); padding-block:32px; } h2{ margin:0 0 8px; font-size:20px; font-weight:600; line-height:1.5; }
+  section p,section ul{ margin:0; color:var(--ink-2); } section p+p,section ul+p{ margin-top:10px; } section ul{ padding-left:1.3em; } p,li{ text-wrap:pretty; }
+  .screens{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0; padding-block:8px 40px; }
+  .screens img{ display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:12px; }
+  @media (max-width:600px){ .screens{ grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:62%; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:-20px; padding-inline:20px; scroll-padding-inline:20px; } .screens img{ scroll-snap-align:start; } }
+  footer{ border-top:1px solid var(--rule); padding-block:24px 48px; font-size:14px; color:var(--ink-2); } footer p{ margin:0; } footer p+p{ margin-top:8px; } footer a{ margin-right:20px; display:inline-block; }
+  @media (min-width:720px){ .spread th,.spread td{ padding-inline:20px; } section{ display:grid; grid-template-columns:310px 1fr; gap:32px; } h2{ margin:0; } }
+</style>
+</head>
+<body>
+<header class="page top"><a href="../../en/">TempuraApps</a><a href="../" lang="ja" hreflang="ja">日本語</a></header>
+<main class="page">
+  <p class="app"><img src="../icon-180.png" width="56" height="56" alt="">Bokinote<span class="soon">Coming soon</span></p>
+  <h1><span>Paper workbook,</span> <span>entries on your phone.</span></h1>
+  <p class="lead">A notepad just for journal entries. Bring the problems from your own workbook or videos and work them out on your iPhone. No sign-up: open it and start writing.</p>
+  <figure class="spread">
+    <table>
+      <colgroup><col class="name"><col><col class="name"><col></colgroup>
+      <thead><tr><th class="gutter" scope="colgroup" colspan="2">Debit</th><th scope="colgroup" colspan="2">Credit</th></tr></thead>
+      <tbody>
+        <tr><td>Cash</td><td class="n gutter">10,000</td><td>Sales Revenue</td><td class="n">30,000</td></tr>
+        <tr><td>Accounts Receivable</td><td class="n gutter">20,000</td><td></td><td></td></tr>
+        <tr><td></td><td class="gutter"></td><td></td><td></td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td class="n gutter">30,000</td><td>Total</td><td class="n">30,000</td></tr></tfoot>
+    </table>
+    <figcaption>= Balanced</figcaption>
+  </figure>
+  <section><h2>One tap for an account</h2><div><p>The accounts you use most are a tap away. Search for the rest, or type a name of your own. Add debit and credit lines separately to write compound entries.</p></div></section>
+  <section><h2>Number keys that calculate</h2><div><p>The amount keypad is also a calculator. A result goes into the entry only when you tap “Use Result”.</p></div></section>
+  <section><h2>Save and keep going</h2><div><p>Saving takes you to the next entry. Use ‹ › to look back at earlier ones. If you leave halfway, your draft is still there.</p></div></section>
+  <div class="screens" role="group" aria-label="Screens of the app" tabindex="0">
+    <img src="./screen-start.webp" width="640" height="1305" alt="The screen right after launch, with frequently used accounts">
+    <img src="./screen-expression.webp" width="640" height="1305" alt="Calculating 120,000 × 0.1 with the number keys">
+    <img src="./screen-history.webp" width="640" height="1305" alt="Entries listed by date in History">
+  </div>
+  <section><h2>A history by date</h2><div><p>Search, edit or delete anything you’ve saved.</p></div></section>
+  <section><h2>Bring your own problems</h2><div><p>Bokinote has no problems or answers inside, and it doesn’t grade you. “Balanced” only means that debits equal credits. Check your work against your workbook.</p></div></section>
+  <section><h2>Bokinote Pro</h2><div><p>A one-time purchase for organizing and reviewing what you’ve solved.</p><ul><li>A notebook for each workbook</li><li>Review marks and a filter for them</li><li>Solve again</li><li>CSV and PDF export</li></ul><p>You can write and save as many entries as you like without Pro. There are no ads.</p></div></section>
+  <section><h2>Kept on your iPhone</h2><div><p>There is no account, no server holding your entries and no iCloud sync. Deleting the app deletes your entries too.</p></div></section>
+  <section><h2>Requirements</h2><div><p>iPhone with iOS 18.0 or later. In English and Japanese.</p></div></section>
+</main>
+<footer class="page"><p><a href="support.html">Help</a><a href="privacy.html">Privacy Policy</a><a href="../../en/">See our other apps</a></p><p>&copy; 2026 TempuraApps</p></footer>
+</body>
+</html>

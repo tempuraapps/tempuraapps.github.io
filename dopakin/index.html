@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempuraApps | ドパキン — 決めた時間は、もう開けない。</title>
+<meta name="description" content="SNSやショート動画のアプリを、自分で決めた時間だけロックする iPhone アプリ。時間を決めて、アプリを選んで、開始するだけ。時間になると自動で元に戻ります。ロック中はアプリ内から解除できません（iOS の設定からは解除できます）。">
+<meta name="theme-color" content="#FBF3E4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161312" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://tempuraapps.github.io/dopakin/">
+<link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/dopakin/">
+<link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/dopakin/en/">
+<link rel="alternate" hreflang="x-default" href="https://tempuraapps.github.io/dopakin/">
+<link rel="icon" type="image/png" sizes="64x64" href="./icon-64.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TempuraApps">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="TempuraApps | ドパキン — 決めた時間は、もう開けない。">
+<meta property="og:description" content="選んだアプリを、決めた時間だけロック。時間になれば自動で元に戻る、iPhone のアプリロック。">
+<meta property="og:url" content="https://tempuraapps.github.io/dopakin/">
+<meta property="og:image" content="https://tempuraapps.github.io/dopakin/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="ドパキン（アプリアイコン）">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    color-scheme: light dark;
+    /* ===== THEME TOKENS（アプリの Shared/Palette.swift を基にした値。--border のライトだけ紙色を沈めて決めた）===== */
+    --bg:#FBF3E4; --surface:#FFFFFF; --ink:#2D2422; --ink-2:#6A5C56;
+    --accent:#B43D31; --border:#EADFCB; --grad-a:#C9483B; --grad-b:#6B50B8;
+    /* 夜の面（料金の Pro パネル専用。ライト・ダーク共通の固定色なので、ダークの :root では上書きしない） */
+    --night:#241C3A; --night-ink:#F6F1FB; --night-sub:#C4B8DC; --night-accent:#FF9D8E;
+    --icon-shadow:0 16px 40px rgba(20,33,61,.16), 0 0 0 1px rgba(20,33,61,.06);
+    --card-shadow:none;
+    --shot-shadow:0 14px 36px rgba(45,36,34,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161312; --surface:#221D1B; --ink:#F4ECE6; --ink-2:#B5A8A0;
+      --accent:#FF9D8E; --border:#2E2825; --grad-a:#FF9D8E; --grad-b:#C6B6F5;
+      --icon-shadow:0 16px 40px rgba(0,0,0,.5); --card-shadow:none;
+      --shot-shadow:0 16px 44px rgba(0,0,0,.6);
+    }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+    line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--accent); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:960px; margin-inline:auto; padding-inline:20px; }
+
+  /* header */
+  .site-head .head-inner{
+    display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:12px; flex-wrap:wrap;
+  }
+  .wordmark{ font-size:13px; letter-spacing:.06em; color:var(--ink-2); font-weight:600; }
+  .wordmark:hover{ color:var(--accent); }
+  .head-links, .foot-links{ display:flex; align-items:center; flex-wrap:wrap; gap:18px; row-gap:2px; }
+  .head-links a, .foot-links a{ white-space:nowrap; }
+  .head-link{ font-size:14px; color:var(--ink-2); padding:8px 0; }
+  .head-link:hover{ color:var(--accent); }
+
+  /* hero */
+  .hero{
+    text-align:center;
+    padding-block:clamp(40px,10vw,96px) clamp(48px,9vw,88px);
+    background:var(--bg);
+    background-image:
+      radial-gradient(120% 70% at 50% -20%, color-mix(in srgb, var(--grad-a) 14%, transparent), transparent 70%),
+      radial-gradient(60% 42% at 82% 0%, color-mix(in srgb, var(--grad-b) 12%, transparent), transparent 70%);
+  }
+  .hero-inner{ max-width:640px; margin-inline:auto; padding-inline:20px; }
+  .app-icon{
+    width:128px; height:128px; border-radius:22.37%;
+    margin:0 auto 24px; box-shadow:var(--icon-shadow);
+  }
+  .eyebrow{ font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:600; margin:0 0 10px; }
+  h1{
+    font-size:clamp(30px,7.5vw,46px); line-height:1.3; letter-spacing:-0.02em;
+    font-weight:700; margin:0 0 16px;
+  }
+  .subcopy{ font-size:17px; color:var(--ink-2); max-width:34em; margin:0 auto 26px; }
+  .platform{ font-size:14px; color:var(--ink-2); margin:0; }
+
+  /* features */
+  .features{ padding-block:clamp(56px,11vw,104px); }
+  h2{
+    font-size:clamp(24px,5vw,32px); line-height:1.3; letter-spacing:-0.02em;
+    font-weight:700; text-align:center; margin:0 0 36px;
+  }
+  .cards{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
+  @media (min-width:640px){ .cards{ grid-template-columns:1fr 1fr; gap:20px; } }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; box-shadow:var(--card-shadow); }
+  .chip{
+    width:44px; height:44px; border-radius:10px; margin-bottom:14px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent);
+    background:color-mix(in srgb, var(--accent) 13%, var(--surface));
+  }
+  .chip svg{ width:24px; height:24px; }
+  .card h3{ font-size:17px; font-weight:600; margin:0 0 6px; }
+  .card p{ font-size:15px; color:var(--ink-2); margin:0; }
+
+  /* 使い方・料金・よくある質問（ドパキンだけの節。共有の app-detail.css には足さない） */
+  .howto, .pricing, .faq{ padding-block:clamp(56px,9vw,108px); }
+  .howto, .faq{ background:var(--bg); }
+  .pricing{ background:var(--surface); }
+  .howto h2, .pricing h2, .faq h2{ max-width:1180px; margin:0 auto 32px; text-align:left; color:var(--ink); }
+  .howto p, .howto figcaption, .pricing p, .faq p{ color:var(--ink-2); }
+  .howto h3, .pricing h3, .faq h3{ color:var(--ink); }
+
+  /* 使い方: 900px 以上は「手順｜図」の2列、未満は図を手順の下へ */
+  .howto-grid{ display:grid; gap:32px; }
+  @media (min-width:900px){
+    .howto-grid{ grid-template-columns:minmax(0,1fr) 240px; column-gap:clamp(40px,6vw,96px); align-items:center; }
+  }
+  .steps{ list-style:none; margin:0; padding:0; display:grid; gap:22px; max-width:65ch; }
+  .step{ display:grid; grid-template-columns:28px minmax(0,1fr); column-gap:14px; }
+  .step-no{
+    grid-row:1 / span 2; width:28px; height:28px; margin-top:1px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--accent); color:var(--surface); font-size:15px; font-weight:700; line-height:1;
+  }
+  .step h3{ font-size:17px; font-weight:600; line-height:1.6; margin:0 0 4px; }
+  .step p{ font-size:15px; margin:0; }
+  .howto-fig{ margin:0; text-align:center; }
+  .howto-fig img{ width:200px; height:200px; border-radius:50%; margin:0 auto 12px; }
+  .howto-fig figcaption{ font-size:14px; }
+  .howto-note{ font-size:14px; max-width:65ch; margin:32px 0 0; }
+
+  /* 料金: 2枚を横並び（680px 以下は縦）。Pro はライトでもダークでも夜色 */
+  .plans{ display:grid; gap:16px; }
+  @media (min-width:681px){ .plans{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; } }
+  .plan{ background:var(--bg); border:1px solid var(--border); border-radius:16px; padding:24px; }
+  .plan h3{ font-size:18px; font-weight:700; line-height:1.5; margin:0 0 8px; }
+  .plan p{ font-size:15px; margin:0; }
+  .plan-night{
+    display:grid; grid-template-columns:minmax(0,1fr) 120px; column-gap:16px; align-content:start;
+    background:var(--night); border-color:var(--night); color:var(--night-ink);
+  }
+  .plan-night > *{ grid-column:1; }
+  .plan-night > img{ grid-column:2; grid-row:1 / span 4; width:120px; height:120px; }
+  .plan-night h3{ color:var(--night-ink); }
+  .plan-night p{ color:var(--night-sub); }
+  .plan-night .plan-big{ color:var(--night-accent); font-size:clamp(28px,5vw,36px); font-weight:700; line-height:1.25; letter-spacing:-0.02em; margin:0 0 12px; }
+  .plan-night .plan-price{ font-size:14px; margin-top:12px; }
+  @media (max-width:420px){
+    .plan-night{ grid-template-columns:minmax(0,1fr) 84px; column-gap:12px; }
+    .plan-night > img{ width:84px; height:84px; }
+  }
+  .pricing-note{ font-size:15px; max-width:65ch; margin:24px 0 0; }
+
+  /* よくある質問: 開閉なし。.qa の間に罫線 */
+  .qa{ padding-block:20px; }
+  .qa + .qa{ border-top:1px solid var(--border); }
+  .qa h3{ font-size:17px; font-weight:600; line-height:1.6; margin:0 0 6px; }
+  .qa p{ font-size:15px; max-width:65ch; margin:0; }
+
+  @media (max-width:680px){
+    /* .features h2 と同じ左端にそろえる（app-detail.css が 680px 以下で .features h2 に足す余白と同じ） */
+    .howto h2, .pricing h2, .faq h2{ padding-inline:20px; }
+  }
+
+  /* privacy */
+  .privacy{ padding-block:0 clamp(56px,11vw,104px); }
+  .privacy-box{
+    background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    padding:clamp(28px,5vw,40px); text-align:center; max-width:720px; margin-inline:auto; box-shadow:var(--card-shadow);
+  }
+  .privacy-box h2{ margin:0 0 14px; }
+  .privacy-box p{ font-size:16px; color:var(--ink-2); max-width:34em; margin:0 auto; }
+
+  /* cta */
+  .cta{
+    text-align:center; padding-block:clamp(56px,11vw,104px);
+    background-image:radial-gradient(80% 70% at 50% 130%, color-mix(in srgb, var(--grad-a) 12%, transparent), transparent 72%);
+  }
+  .cta-head{ font-size:clamp(24px,5vw,34px); line-height:1.35; font-weight:700; letter-spacing:-0.02em; margin:0 0 12px; }
+  .cta p{ font-size:15px; color:var(--ink-2); margin:0; }
+
+  /* trademark */
+  .legal{ padding-block:0 clamp(40px,8vw,72px); }
+  .legal p{ font-size:13px; color:var(--ink-2); max-width:52em; margin-inline:auto; text-align:center; }
+
+  /* footer */
+  .site-foot{ border-top:1px solid var(--border); }
+  .site-foot .foot-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding-block:22px; font-size:13px; color:var(--ink-2);
+  }
+  .site-foot a{ color:var(--ink-2); }
+  .site-foot a:hover{ color:var(--accent); }
+  .foot-links a{ padding:6px 0; }
+
+  /* 地の文に混ざるリンクは、色だけでは本文と見分けられないので下線を戻す */
+  .privacy-box p a, .cta p a, .legal p a, .qa p a{ text-decoration:underline; text-underline-offset:2px; }
+  /* キーボード操作中の現在位置を明示する */
+  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+  /* 見出しを語中で割らせず、読点の位置でだけ折り返す */
+  .nowrap{ white-space:nowrap; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+  /* スマホ幅でも見出しを語の途中で折らない（共有 CSS は 680px 以下で .nowrap を解除するため、ページ内で戻す） */
+  @media (max-width:680px){ .hero-inner h1 .nowrap{ display:inline-block; } }
+  /* プライバシー欄の見出しは .nowrap が1つでも枠の内側（320px 幅で約250px）より長いと横にはみ出す。
+     360px 未満では語の途中でも折り返す。 */
+  @media (max-width:359px){ .privacy-box h2 .nowrap{ white-space:normal; } }
+  /* 送る点は共有 CSS で1つ 44px。7枚に戻すと 308px になり、320px 幅の内側（280px）に入らないので、360px 未満では幅を詰める。 */
+  @media (max-width:359px){ body.app-detail .shot-dot, body.app-detail .lightbox-dot{ width:36px; } }
+  /* ===== 画面の紹介（おそうじ合図の LP と同じ仕組み）=====
+     素材は画面画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
+       スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
+       900px〜 … 出す枚数ぶんを隙間なく並べる。送る操作は要らない
+     枠に対して画像を 700% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。 */
+  /* ヒントの下が次の区画の境目に付かないよう、下に余白を取る。後から読まれる共有 CSS の
+     `.app-detail .shots{ padding-block:22px 0; }` に勝つよう、body.app-detail で詳細度を上げる。 */
+  body.app-detail .shots{ padding-bottom:24px; }
+  .shot{ margin:0; }
+  .sr-only{
+    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+  }
+  .shot-frame{ width:100%; }
+  .shot-track{
+    display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    padding-inline:max(0px, calc((100% - 260px) / 2)); scrollbar-width:none;
+  }
+  .shot-track::-webkit-scrollbar{ display:none; }
+  .shot-slide{
+    /* 枠線を外側に出す。border-box のままだと絵の幅が 258px なのに縦横比は枠ごとで決まり、
+       1枚ぶんの幅（約259px）と送り幅（258px）がずれて、後ろの画面ほど前の画面の端が覗く。 */
+    box-sizing:content-box;
+    flex:0 0 auto; width:260px; aspect-ratio:1320/2868; scroll-snap-align:center;
+    position:relative; overflow:hidden; margin:0; padding:0; background:none;
+    border:1px solid var(--border); border-radius:12px; box-shadow:var(--shot-shadow);
+    cursor:zoom-in; -webkit-tap-highlight-color:transparent;
+  }
+  .shot-slide:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .shot-slide img{
+    position:absolute; top:0; left:calc(var(--i) * -100%);
+    height:100%; width:auto; max-width:none;
+  }
+  /* ドットとヒントは JS が動いて初めて機能するので、JS が付ける .has-lightbox が無ければ出さない。 */
+  .shot-dots{ display:none; justify-content:center; gap:8px; margin-top:14px; }
+  .has-lightbox .shot-dots{ display:flex; }
+  .shot-dot{
+    width:8px; height:8px; padding:0; border:0; border-radius:50%;
+    background:var(--ink-2); opacity:.28; cursor:pointer;
+  }
+  .shot-dot[aria-current="true"]{ opacity:1; background:var(--accent); }
+  .shot-hint{ display:none; margin:10px 0 0; font-size:13px; color:var(--ink-2); text-align:center; }
+  .has-lightbox .shot-hint{ display:block; }
+
+  @media (min-width:900px){
+    /* 送る意味がないので隙間なく並べる。角丸と枠は外側にまとめて1枚に見せる。 */
+    .shot-frame{
+      max-width:1160px; margin-inline:auto; overflow:hidden; border-radius:12px;
+      border:1px solid var(--border); box-shadow:var(--shot-shadow);
+    }
+    .shot-track{ gap:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
+    .shot-slide{ flex:1 1 0; width:auto; border:0; border-radius:0; box-shadow:none; }
+    .shot-dots, .has-lightbox .shot-dots{ display:none; }
+  }
+
+  /* ===== 拡大表示 =====
+     .shot-slide と同じ切り抜きで、1画面を画面の高さいっぱいに出す。
+     PC も同じ表示にして、点・矢印キー・スワイプで1枚ずつ送る。全部まとめて画面に収めると、
+     1枚の幅が通常表示とほとんど変わらず（1280px 幅で約1.08倍）拡大にならないため。 */
+  .lightbox{
+    position:fixed; inset:0; width:100%; height:100dvh; max-width:100%; max-height:100dvh;
+    margin:0; padding:0; border:0; overflow:hidden; background:#000;
+    /* 二度押しでページ側が拡大されないようにする（送り・つまみは残る） */
+    touch-action:manipulation;
+  }
+  .lightbox::backdrop{ background:#000; }
+  .lightbox-track{
+    display:flex; width:100%; height:100%; overflow-x:auto; overscroll-behavior:contain;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  }
+  .lightbox-track::-webkit-scrollbar{ display:none; }
+  .lightbox-slide{
+    flex:0 0 100%; height:100%; scroll-snap-align:center;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox-pane{
+    height:100%; aspect-ratio:1320/2868; position:relative; overflow:hidden;
+    touch-action:manipulation;
+  }
+  .lightbox-pane img{
+    position:absolute; top:0; left:calc(var(--i) * -100%);
+    height:100%; width:auto; max-width:none;
+  }
+  /* 明るい画面の上でも白い点が消えないよう、暗い地を敷く */
+  .lightbox-dots{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:max(18px, env(safe-area-inset-bottom));
+    display:flex; gap:10px; padding:9px 13px; border-radius:999px;
+    background:rgba(0,0,0,.45);
+  }
+  .lightbox-dot{
+    width:8px; height:8px; padding:0; border:0; border-radius:50%;
+    background:#fff; opacity:.4; cursor:pointer;
+  }
+  .lightbox-dot[aria-current="true"]{ opacity:1; }
+  .lightbox-dot:focus-visible, .lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+  .lightbox-close{
+    position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right));
+    width:44px; height:44px; padding:0; border:0; border-radius:50%;
+    background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.35);
+    color:#fff; font-size:24px; line-height:1; cursor:pointer;
+  }
+</style>
+  <link rel="stylesheet" href="../assets/app-detail.css">
+</head>
+<body class="app-detail" data-app="dopakin">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="wordmark" href="../">TempuraApps</a>
+    <nav class="head-links" aria-label="サイト内リンク">
+      <a class="head-link" href="./support.html">サポート</a>
+      <a class="head-link" href="./privacy.html">プライバシーポリシー</a>
+      <a class="head-link" href="./en/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="app-icon" src="./icon-384.jpg" width="128" height="128" fetchpriority="high" alt="ドパキン（アプリアイコン）">
+      <p class="eyebrow">ドパキン — ドーパミン、いったん禁止。</p>
+      <h1><span class="nowrap">決めた時間は、</span><span class="nowrap">もう開けない。</span></h1>
+      <p class="subcopy">SNSやショート動画のアプリを、自分で決めた時間だけロック。ロック中はアプリ内から解除できないので、「ちょっとだけ」が始まりにくくなります。時間になれば、自動で元に戻ります。</p>
+      <p class="coming">近日公開</p>
+      <p class="platform">iPhone 専用（iOS 18.0 以降）</p>
+      <p class="subcopy-more">緊急のときは、iOS の「設定」でドパキンのスクリーンタイムをオフにすると、ロックはすぐに外れます。ドパキンは、自分の iPhone を自分で管理するためのアプリです。</p>
+    </div>
+  </section>
+
+  <!-- 7分割の合成画像のうち6枚を、スクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
+       画像は 12/10 の訴求画像（01〜03, 05〜08。04 は未作成）。作り方は dopakin-work/fb1207/lp-shots.py。
+       4枚目（style が i:3 の「時間の設定」）は、ビルド7でなくした終了時刻の指定が写っているので出していない。
+       ⚠️ 撮り直した画像に差し替えたら、i:3 のボタン・点・拡大表示の枠を戻し、sr-only の説明と各ボタンの n/6 を n/7 に直して、data-zoom の @2x も揃えること。 -->
+  <section class="shots" aria-label="アプリの画面">
+    <div class="wrap">
+      <figure class="shot">
+        <p class="sr-only">アプリの6画面。1. ロック中「“あと1本”を、時間でロック」2. ロックの開始「時間を決めて、選んで、開始。アプリ・カテゴリ・Web サイトから選べます」3. 開始の確認「途中でやめるボタンはない。緊急時は iOS の「設定」で解除できます」4. 延長「ロック時間は延長だけ」5. 記録と共有「この7日間を記録して、共有」6. 月ごとのまとめとテーマカラー「月ごとのまとめとテーマカラーは Pro。画面はテーマカラー「スカイ」のとき」</p>
+        <div class="shot-frame">
+          <div class="shot-track">
+            <button type="button" class="shot-slide" style="--i:0" aria-label="ロック中の画面を拡大（1/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:1" aria-label="ロックの開始の画面を拡大（2/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:2" aria-label="開始の確認の画面を拡大（3/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:4" aria-label="延長の画面を拡大（4/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:5" aria-label="記録と共有の画面を拡大（5/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:6" aria-label="月ごとのまとめとテーマカラーの画面を拡大（6/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+          </div>
+        </div>
+        <div class="shot-dots">
+          <button type="button" class="shot-dot" aria-label="ロック中の画面を表示（1/6）"></button>
+          <button type="button" class="shot-dot" aria-label="ロックの開始の画面を表示（2/6）"></button>
+          <button type="button" class="shot-dot" aria-label="開始の確認の画面を表示（3/6）"></button>
+          <button type="button" class="shot-dot" aria-label="延長の画面を表示（4/6）"></button>
+          <button type="button" class="shot-dot" aria-label="記録と共有の画面を表示（5/6）"></button>
+          <button type="button" class="shot-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（6/6）"></button>
+        </div>
+        <p class="shot-hint">画面を押すと大きく見られます。</p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <h2 id="features-h">やることは少なく、ロックはしっかり</h2>
+      <ul class="cards" role="list">
+        <li class="card">
+          <div class="chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M14 17.2l2 2 4-4.4"/></svg>
+          </div>
+          <h3>ロックするアプリを選ぶ</h3>
+          <p>アプリ単位でも、カテゴリごとでも、Web サイトでも選べます（アプリと Web サイトは、それぞれ50件まで）。カテゴリで選ぶと、その中のアプリはすべてロックされます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="13.5" r="7.5"/><path d="M10 2.5h4"/><path d="M12 2.5v3.5"/><path d="M12 13.5V9.5"/><path d="M12 8v.01M17.5 13.5h-.01M12 19v-.01M6.5 13.5h.01"/></svg>
+          </div>
+          <h3>タイマーの感覚で時間を決める</h3>
+          <p>ホイールを回して長さを決めるだけ。5分から最長24時間まで、5分きざみで選べます（2時間をこえる長さはドパキン Pro）。ホイールの下に、終わる時刻が出ます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+          </div>
+          <h3>始めたら、アプリ内からは解除できない</h3>
+          <p>ロック中にできるのは延長だけで、短くする・やめる操作はアプリ内にありません。時間になると自動でロックが外れます。緊急のときは、iOS の「設定」でドパキンのスクリーンタイムをオフにすれば、すぐに外れます。</p>
+        </li>
+        <li class="card">
+          <div class="chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 20h16"/><path d="M7 16.5V12"/><path d="M12 16.5V7"/><path d="M17 16.5v-6"/></svg>
+          </div>
+          <h3>記録は見るだけ、共有は画像で</h3>
+          <p>どれだけロックしたかを、今日・この7日間・累計で見られます。連続日数や目標、ランキングはありません。ロックの宣言・完了・この7日間の記録は、画像にして共有できます。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="howto" aria-labelledby="howto-h">
+    <div class="wrap">
+      <h2 id="howto-h">使い方は3ステップ</h2>
+      <div class="howto-grid">
+        <ol class="steps">
+          <li class="step">
+            <span class="step-no" aria-hidden="true">1</span>
+            <h3>時間を決める</h3>
+            <p>長さをホイールで決めます。5分きざみで、下に終わる時刻が出ます。</p>
+          </li>
+          <li class="step">
+            <span class="step-no" aria-hidden="true">2</span>
+            <h3>アプリを選ぶ</h3>
+            <p>ロックしたいアプリ・カテゴリ・Web サイトを選びます。選んだ内容は次からもそのまま使えて、「ロック」タブの一覧で外したり並び替えたりできます。</p>
+          </li>
+          <li class="step">
+            <span class="step-no" aria-hidden="true">3</span>
+            <h3>開始する</h3>
+            <p>確認の画面で「開始する」を押すと、ロックが始まります。時間になると、ロックが外れます。</p>
+          </li>
+        </ol>
+        <figure class="howto-fig">
+          <picture><source media="(prefers-color-scheme: dark)" srcset="./mascot-sleep-night.webp"><img src="./mascot-sleep.webp" width="200" height="200" alt="" decoding="async" loading="lazy"></picture>
+          <figcaption>ロック中は、ドパキンもひと休み。</figcaption>
+        </figure>
+      </div>
+      <p class="howto-note">はじめに「スクリーンタイムへのアクセス」の許可が必要です。パスコードが未設定の iPhone や、スクリーンタイムが保護者に管理されている iPhone などでは使えません。</p>
+    </div>
+  </section>
+
+  <section class="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <h2 id="pricing-h">料金</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>無料</h3>
+          <p>2時間までのロックを、何回でも（延長を含めた合計）。ロックするアプリの数、時間になったときの自動解除、記録（今日・この7日間・累計）、画像での共有、テーマ（自動・ライト・ダーク）の切り替えは、Proと同じように使えます。</p>
+        </div>
+        <div class="plan plan-night">
+          <img src="./mascot-night.webp" width="120" height="120" alt="" decoding="async" loading="lazy">
+          <h3>ドパキン Pro（買い切り）</h3>
+          <p class="plan-big">最長24時間</p>
+          <p>記録の月ごとのまとめ、テーマカラー（スカイ・ミント・セージ・ローズ・モカ・インディゴ。コーラルは無料です）、アプリのグループ（よく使う組み合わせを10件まで保存）、そして2時間をこえる最長24時間のロックが使えます。テーマカラーで変わるのは、アプリ本体と共有画像の数字の色です。一度の購入でずっと使えて、サブスクリプション（自動更新）はありません。</p>
+          <p class="plan-price">日本の App Store では ¥680。価格は国や地域によって異なり、購入画面に表示される金額が正しい価格です。</p>
+        </div>
+      </div>
+      <p class="pricing-note">ロックの解除にお金はかかりません。時間になれば、無料でも Proでも同じように元に戻ります。</p>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">よくある質問</h2>
+      <div class="qa">
+        <h3>ロックの途中でやめられますか</h3>
+        <p>ドパキンの中からは解除できません。緊急のときは、iOS の「設定」でドパキンのスクリーンタイムをオフにすると、ロックはすぐに外れます。</p>
+      </div>
+      <div class="qa">
+        <h3>連絡に使うアプリまで開けなくなりませんか</h3>
+        <p>ロックされるのは、自分で選んだアプリ・カテゴリ・Web サイトだけです。カテゴリで選ぶと中のアプリはすべてロックされるので、連絡に使うアプリを残したいときは、アプリを1つずつ選んでください。</p>
+      </div>
+      <div class="qa">
+        <h3>時間を過ぎても開かないときは</h3>
+        <p>まず、ロックされたアプリの画面で「開く」または「OK」を押してください。開かなければ、ドパキンを開いてください。くわしい手順は<a href="./support.html">サポート</a>にあります。</p>
+      </div>
+      <div class="qa">
+        <h3>無料でどこまで使えますか</h3>
+        <p>2時間までのロックを、回数の制限なく使えます。記録の月ごとのまとめ、テーマカラー（コーラル以外）、アプリのグループ（10件まで）、2時間をこえる長さ（最長24時間）は、買い切りのドパキン Proで使えます。</p>
+      </div>
+      <div class="qa">
+        <h3>どのアプリを選んだか、外に送られますか</h3>
+        <p>送られません。選んだアプリの情報とロックの記録の一覧は、アプリから当方や外部のサービスへは送られません（iOS のバックアップには含まれることがあります）。改善のために、ロックを開始したことや設定した長さなどの利用状況を、インストールごとのランダムな ID で計測しています（アプリの「設定」でオフにできます）。くわしくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+      <div class="qa">
+        <h3>子どもの iPhone を管理できますか</h3>
+        <p>できません。ドパキンは、自分の iPhone を自分で管理するためのアプリです。スクリーンタイムが保護者に管理されている iPhone では使えません。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="privacy" aria-labelledby="privacy-h">
+    <div class="wrap">
+      <div class="privacy-box">
+        <h2 id="privacy-h"><span class="nowrap">何をロックしたかは、</span><span class="nowrap">あなたの iPhone だけが</span><span class="nowrap">知っている</span></h2>
+        <p>ロックするアプリの選択とロックの記録の一覧は、アプリから当方や外部のサービスへは送られません（iOS のバックアップには含まれることがあります）。アカウントの登録は要りません。改善のために利用状況（ロックを開始・完了したこと、設定した長さなど）をインストールごとのランダムな ID で計測しますが、どのアプリを選んだかは送りません。計測はアプリの「設定」でオフにできます。くわしくは<a href="./privacy.html">プライバシーポリシー</a>に書いています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-h">
+    <div class="wrap">
+      <h2 id="cta-h" class="cta-head">まずは5分、ロックしてみる。</h2>
+      <p class="cta-coming">近日公開予定です。App Store で配信が始まりしだい、ここにダウンロードのリンクを置きます。</p>
+      <p class="cta-note">困ったときの手順とご質問への回答は<a href="./support.html">サポート</a>にあります。ご連絡は <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a> へどうぞ。</p>
+    </div>
+  </section>
+
+  <section class="legal" aria-labelledby="legal-h">
+    <div class="wrap">
+      <h2 id="legal-h" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">商標について</h2>
+      <p>Apple、iPhone、App Store は、米国その他の国で登録された Apple Inc. の商標です。ドパキンは Apple Inc. が提供・後援するものではありません。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>ドパキン — © 2026 TempuraApps</span>
+    <nav class="foot-links" aria-label="補助リンク">
+      <a href="./support.html">サポート</a>
+      <a href="./privacy.html">プライバシーポリシー</a>
+      <a href="./en/" lang="en" hreflang="en">English</a>
+    </nav>
+  </div>
+</footer>
+<!-- data-zoom は拡大表示だけが読む画像。9240x2868 の @2x を指す。 -->
+<dialog class="lightbox" data-zoom="./app-image@2x.webp" aria-label="画面の拡大表示">
+  <div class="lightbox-track">
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:4"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:5"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:6"><img alt="" decoding="async"></div></div>
+  </div>
+  <div class="lightbox-dots">
+    <button type="button" class="lightbox-dot" aria-label="ロック中の画面を表示（1/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="ロックの開始の画面を表示（2/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="開始の確認の画面を表示（3/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="延長の画面を表示（4/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="記録と共有の画面を表示（5/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（6/6）"></button>
+  </div>
+  <button type="button" class="lightbox-close" aria-label="閉じる">&times;</button>
+</dialog>
+<script>
+(function(){
+  var figure = document.querySelector('.shot');
+  var dlg = document.querySelector('.lightbox');
+  if(!figure || !dlg || typeof dlg.showModal !== 'function') return;
+
+  var track = figure.querySelector('.shot-track');
+  var slides = figure.querySelectorAll('.shot-slide');
+  var dots = figure.querySelectorAll('.shot-dot');
+  var lbTrack = dlg.querySelector('.lightbox-track');
+  var lbDots = dlg.querySelectorAll('.lightbox-dot');
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  var opener = null, loaded = false;
+
+  document.documentElement.classList.add('has-lightbox');
+
+  // どの1枚を見ているかは「枠の中央にいちばん近い子」で決める。
+  function nearest(el){
+    var box = el.getBoundingClientRect(), mid = box.left + box.width / 2;
+    var best = 0, min = Infinity;
+    for(var i = 0; i < el.children.length; i++){
+      var r = el.children[i].getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - mid);
+      if(d < min){ min = d; best = i; }
+    }
+    return best;
+  }
+  function mark(list, at){
+    for(var i = 0; i < list.length; i++){
+      if(i === at) list[i].setAttribute('aria-current', 'true');
+      else list[i].removeAttribute('aria-current');
+    }
+  }
+  // scrollIntoView は先祖まで動かしてしまうので、差分を出して自分だけ動かす。
+  function goTo(el, at, smooth){
+    var kid = el.children[at];
+    if(!kid) return;
+    var box = el.getBoundingClientRect(), r = kid.getBoundingClientRect();
+    var delta = (r.left + r.width / 2) - (box.left + box.width / 2);
+    el.scrollTo({ left: el.scrollLeft + delta, behavior: (smooth && !still.matches) ? 'smooth' : 'auto' });
+  }
+  // 押して移動したときは押した先を正とする（送りの途中で次を押されても1つずつ進めるため）。
+  var lbAt = 0;
+  function watch(el, list, set){
+    var queued = false;
+    el.addEventListener('scroll', function(){
+      if(queued) return;
+      queued = true;
+      requestAnimationFrame(function(){
+        queued = false;
+        var now = nearest(el);
+        if(set) set(now);
+        mark(list, now);
+      });
+    }, {passive:true});
+  }
+  function bindDots(list, el, set){
+    for(var i = 0; i < list.length; i++) (function(to){
+      list[to].addEventListener('click', function(){ if(set) set(to); mark(list, to); goTo(el, to, true); });
+    })(i);
+  }
+
+  // 送るつもりのスワイプで開かないように、10px 以上動いたタッチは開く操作として扱わない。
+  var moved = false, sx = 0, sy = 0;
+  for(var i = 0; i < slides.length; i++) (function(index){
+    var slide = slides[index];
+    slide.addEventListener('touchstart', function(e){
+      moved = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    }, {passive:true});
+    slide.addEventListener('touchmove', function(e){
+      var t = e.touches[0];
+      if(Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
+    }, {passive:true});
+    slide.addEventListener('click', function(){
+      if(moved){ moved = false; return; }
+      if(!loaded){
+        // 拡大用の画像（data-zoom）は、開かれるまで取りに行かない。
+        var img = slide.querySelector('img');
+        var src = dlg.getAttribute('data-zoom') || img.currentSrc || img.src;
+        var big = dlg.querySelectorAll('.lightbox-pane img');
+        for(var n = 0; n < big.length; n++) big[n].src = src;
+        loaded = true;
+      }
+      opener = slide;
+      dlg.showModal();
+      lbAt = index;
+      mark(lbDots, index);
+      goTo(lbTrack, index, false);   // 押した1枚から開く
+    });
+  })(i);
+
+  bindDots(dots, track);
+  bindDots(lbDots, lbTrack, function(i){ lbAt = i; });
+  watch(track, dots);
+  watch(lbTrack, lbDots, function(i){ lbAt = i; });
+  mark(dots, 0);
+  mark(lbDots, 0);
+
+  // 画像の上のタップでは閉じない（送る操作と紛れるため）。閉じるのは閉じるボタン・Esc・余白。
+  dlg.addEventListener('click', function(e){
+    if(!e.target.closest('.lightbox-pane') && !e.target.closest('.lightbox-dots')) dlg.close();
+  });
+
+  dlg.addEventListener('keydown', function(e){
+    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var to = lbAt + (e.key === 'ArrowRight' ? 1 : -1);
+    if(to < 0 || to >= lbTrack.children.length) return;
+    e.preventDefault();
+    lbAt = to;
+    mark(lbDots, to);
+    goTo(lbTrack, to, true);
+  });
+  dlg.addEventListener('close', function(){ if(opener) opener.focus({preventScroll:true}); });
+})();
+</script>
+</body>
+</html>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TempuraApps | Pitawari — Split it, to the last unit.</title>
 <meta name="description" content="“These three shared the platter, those two had the wine.” Assign each line item to the people who had it, and settling up is grouped into fewer transfers.">
-<meta name="theme-color" content="#F5F7FC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14161D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tempuraapps.github.io/pitawari/en/">
 <link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/pitawari/">
 <link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/pitawari/en/">
@@ -25,540 +25,62 @@
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="The Pitawari app icon">
 <meta name="twitter:card" content="summary">
-<style>
-  :root{
-    color-scheme: light dark;
-    /* ===== THEME TOKENS（アプリ別に差し替え）===== */
-    --bg:#F5F7FC; --surface:#FFFFFF; --ink:#2E3550; --ink-2:#565E7A;
-    --accent:#4D63CE; --border:#E2E6F2; --grad-a:#4D63CE; --grad-b:#5FC8B0;
-    --icon-shadow:0 16px 40px rgba(0,0,0,.14), 0 0 0 1px rgba(24,33,43,.06); --card-shadow:0 1px 2px rgba(0,0,0,.04);
-    --shot-shadow:0 14px 36px rgba(0,0,0,.12);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#14161D; --surface:#20232C; --ink:#EAECF6; --ink-2:#A9AEC4;
-      --accent:#AAB8FF; --border:#2A2E3A; --grad-a:#AAB8FF; --grad-b:#7FDCC6;
-      --icon-shadow:0 16px 40px rgba(0,0,0,.5); --card-shadow:none;
-      --shot-shadow:0 16px 44px rgba(0,0,0,.6);
-    }
-  }
-  /* ===== 構造CSS（LP共通。トークンのみ参照）===== */
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
-    line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;
-  }
-  a{ color:var(--accent); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
-  img{ max-width:100%; display:block; }
-  .wrap{ max-width:960px; margin-inline:auto; padding-inline:20px; }
-
-  /* header */
-  .site-head .head-inner{
-    display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:12px; flex-wrap:wrap;
-  }
-  .wordmark{ font-size:13px; letter-spacing:.06em; color:var(--ink-2); font-weight:600; }
-  .wordmark:hover{ color:var(--accent); }
-  .head-links, .foot-links{ display:flex; align-items:center; flex-wrap:wrap; gap:18px; row-gap:2px; }
-  .head-links a, .foot-links a{ white-space:nowrap; }
-  .head-link{ font-size:14px; color:var(--ink-2); padding:8px 0; }
-  .head-link:hover{ color:var(--accent); }
-
-  /* hero */
-  .hero{
-    text-align:center;
-    padding-block:clamp(40px,10vw,96px) clamp(48px,9vw,88px);
-    background:var(--bg);
-    background-image:
-      radial-gradient(120% 70% at 50% -20%, color-mix(in srgb, var(--grad-a) 15%, transparent), transparent 70%),
-      radial-gradient(60% 42% at 82% 0%, color-mix(in srgb, var(--grad-b) 12%, transparent), transparent 70%);
-  }
-  .hero-inner{ max-width:640px; margin-inline:auto; padding-inline:20px; }
-  .app-icon{
-    width:128px; height:128px; border-radius:22.37%;
-    margin:0 auto 24px; box-shadow:var(--icon-shadow);
-  }
-  .eyebrow{ font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:600; margin:0 0 10px; }
-  h1{
-    font-size:clamp(30px,7.5vw,46px); line-height:1.3; letter-spacing:-0.02em;
-    font-weight:700; margin:0 0 16px;
-  }
-  .subcopy{ font-size:17px; color:var(--ink-2); max-width:34em; margin:0 auto 26px; }
-  .platform{ font-size:14px; color:var(--ink-2); margin:0; }
-  /* App Store への導線。Apple 公式バッジ画像（assets/app-store-badge-{ja,en}-{black,white}.svg）。
-     Apple のマーケティングリソースから取得した原本そのまま。原本と md5 一致を確認済み。
-     light は黒バッジ（外周 #a6a6a6 の枠があり、淡い --bg 上でも輪郭が出る）、dark は白バッジ。
-     出し分けは <picture> の media="(prefers-color-scheme: dark)"。このサイトに data-theme は無い。
-     ⚠️ バッジ画像に手を加えないこと。背景色・角丸・影・filter・opacity・transform はすべて規約違反。
-        hover の見た目変化も付けない（下の text-decoration:none はグローバル a:hover の下線を消すためだけ）。
-     ⚠️ 1レイアウトにつきバッジは1つ。このヒーロー以外に足さない。
-     クリアスペースは上 26px（.subcopy の margin-bottom）と下 16px ＋ <p> の 16px で確保。
-     フォーカスリングはグローバルの a:focus-visible がそのまま効く（画像への装飾ではない）。 */
-  /* vertical-align:top は必須。既定の baseline だと、包む <p> の strut の
-     ディセンダ分（実測 9.09px）が下に出て .platform との間隔が 32px から 41px へ広がる。
-     line-height:0 は保険。下の picture{ display:block } でアンカー内に行ボックスが
-     生成されなくなるため現状は効いていないが、picture のブロック化を外したときに
-     画像下のディセンダ隙間が出るのを防ぐ。 */
-  .store-badge{ display:inline-block; vertical-align:top; margin:0 0 16px; line-height:0; }
-  .store-badge:hover{ text-decoration:none; }
-  .store-badge picture{ display:block; }
-  /* max-width:none は必須。グローバルの img{ max-width:100% } が効くと、
-     幅だけ縮んで height:54px が残り、バッジが横に潰れる
-     （実測: 版面 100px のとき 100x54 = 比率1.85。本来の比率は ja 2.72 / en 2.99）。
-     縦横比を変えることも Apple の規約違反にあたるため、クランプ自体を無効化する。
-     ⚠️ このコメントは配信中LPの ja/en 全ファイルで共有している。片方の値だけ書かないこと。
-     実機幅では発生しない（320px 幅でも版面 280px > バッジ幅 ja 147px / en 162px）ので、
-     はみ出しの心配もない。 */
-  .store-badge img{ height:54px; width:auto; max-width:none; }
-
-  /* features */
-  .features{ padding-block:clamp(56px,11vw,104px); }
-  h2{
-    font-size:clamp(24px,5vw,32px); line-height:1.3; letter-spacing:-0.02em;
-    font-weight:700; text-align:center; margin:0 0 36px;
-  }
-  .cards{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-  @media (min-width:640px){ .cards{ grid-template-columns:1fr 1fr; gap:20px; } }
-  .card{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:var(--card-shadow); }
-  .chip{
-    width:44px; height:44px; border-radius:12px; margin-bottom:14px;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--accent);
-    background:var(--surface);
-    background:color-mix(in srgb, var(--accent) 13%, var(--surface));
-  }
-  .chip svg{ width:24px; height:24px; }
-  .card h3{ font-size:17px; font-weight:600; margin:0 0 6px; }
-  .card p{ font-size:15px; color:var(--ink-2); margin:0; }
-  .instruments{ text-align:center; font-size:14px; color:var(--ink-2); margin:24px 0 0; }
-
-  /* privacy */
-  .privacy{ padding-block:0 clamp(56px,11vw,104px); }
-  .privacy-box{
-    background:var(--surface); border:1px solid var(--border); border-radius:24px;
-    padding:clamp(28px,5vw,40px); text-align:center; max-width:720px; margin-inline:auto; box-shadow:var(--card-shadow);
-  }
-  .privacy-box h2{ margin:0 0 14px; }
-  .privacy-box p{ font-size:16px; color:var(--ink-2); max-width:34em; margin:0 auto; }
-
-  /* cta */
-  .cta{
-    text-align:center; padding-block:clamp(56px,11vw,104px);
-    background-image:radial-gradient(80% 70% at 50% 130%, color-mix(in srgb, var(--grad-a) 12%, transparent), transparent 72%);
-  }
-  .cta-head{ font-size:clamp(24px,5vw,34px); line-height:1.35; font-weight:700; letter-spacing:-0.02em; margin:0 0 12px; }
-  .cta p{ font-size:15px; color:var(--ink-2); margin:0; }
-
-  /* footer */
-  .site-foot{ border-top:1px solid var(--border); }
-  .site-foot .foot-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding-block:22px; font-size:13px; color:var(--ink-2);
-  }
-  .site-foot a{ color:var(--ink-2); }
-  .site-foot a:hover{ color:var(--accent); }
-  .foot-links a{ padding:6px 0; }
-
-  /* 地の文に混ざるリンクは、色だけでは本文と見分けられないので下線を戻す */
-  .privacy-box p a, .cta p a{ text-decoration:underline; text-underline-offset:2px; }
-  /* キーボード操作中の現在位置を明示する */
-  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
-  /* 見出しを語中で割らせず、読点の位置でだけ折り返す */
-  .nowrap{ white-space:nowrap; }
-
-  /* アプリ画面。4画面を1枚にまとめた横長の紹介画像（ライト/ダーク共通） */
-  .shots{ padding-block:0 clamp(8px,2vw,16px); }
-  .shot{ margin:0; }
-  .sr-only{
-    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
-    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
-  }
-
-  /* ===== 画面の紹介（LP共通）=====
-     素材は「4画面ぶんを横に並べた1枚の合成画像」（比率16:9）。これを CSS で4分割して
-     1画面ずつ見せる。画像ファイルは1枚のままで、追加の書き出しは要らない。
-       スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
-       900px〜 … 4枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
-     枠に対して画像を 400% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。
-     以前は 640px の画像を横に引っ張らせていたが、スクロールバーが出るうえ、
-     4枚のうちどこを見ているのか分からなかった。 */
-  .shot-frame{ width:100%; }
-  .shot-track{
-    display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-    padding-inline:max(0px, calc((100% - 260px) / 2)); scrollbar-width:none;
-  }
-  .shot-track::-webkit-scrollbar{ display:none; }
-  .shot-slide{
-    flex:0 0 auto; width:260px; aspect-ratio:4/9; scroll-snap-align:center;
-    position:relative; overflow:hidden; margin:0; padding:0; background:none;
-    border:1px solid var(--border); border-radius:12px; box-shadow:var(--shot-shadow);
-    cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-  }
-  .shot-slide:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .shot-slide img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* ドットは JS が動いて初めて機能するので、押しても何も起きない状態で出さない
-     （ヒントと同じ扱い）。JS 無しでも枠内を指でなぞれば送れる。 */
-  .shot-dots{ display:none; justify-content:center; gap:8px; margin-top:14px; }
-  .has-lightbox .shot-dots{ display:flex; }
-  .shot-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:var(--ink-2); opacity:.28; cursor:pointer;
-  }
-  .shot-dot[aria-current="true"]{ opacity:1; background:var(--accent); }
-  /* 拡大できることは見た目では分からないので一言添える。ただし script が動かなかったときに
-     嘘の案内が残らないよう、JS が付ける .has-lightbox が無ければ出さない。 */
-  .shot-hint{ display:none; margin:10px 0 0; font-size:13px; color:var(--ink-2); text-align:center; }
-  .has-lightbox .shot-hint{ display:block; }
-
-  @media (min-width:900px){
-    /* 送る意味がないので4枚を隙間なく並べる。角丸と枠は外側にまとめて1枚に見せる。 */
-    .shot-frame{
-      max-width:920px; margin-inline:auto; overflow:hidden; border-radius:12px;
-      border:1px solid var(--border); box-shadow:var(--shot-shadow);
-    }
-    .shot-track{ gap:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
-    .shot-slide{ flex:1 1 0; width:auto; border:0; border-radius:0; box-shadow:none; }
-    .shot-dots, .has-lightbox .shot-dots{ display:none; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  /* ===== 拡大表示（LP共通）=====
-     .shot-slide と同じ4分割の仕掛けで、1画面を画面の高さいっぱいに出す。
-     390x844 なら1枚が約375px＝実機の画面幅とほぼ同じになる。
-     900px 以上は送る必要がないので、4枚まとめて画面に収める。 */
-  .lightbox{
-    position:fixed; inset:0; width:100%; height:100dvh; max-width:100%; max-height:100dvh;
-    margin:0; padding:0; border:0; overflow:hidden; background:#000;
-    /* iOS は画像を二度押しするとページ側を拡大する。拡大表示では邪魔にしかならないので
-       止める。manipulation は送り・つまみは残したまま二度押し拡大だけを無効にする。 */
-    touch-action:manipulation;
-  }
-  .lightbox::backdrop{ background:#000; }
-  .lightbox-track{
-    display:flex; width:100%; height:100%; overflow-x:auto; overscroll-behavior:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
-  }
-  .lightbox-track::-webkit-scrollbar{ display:none; }
-  .lightbox-slide{
-    flex:0 0 100%; height:100%; scroll-snap-align:center;
-    display:flex; align-items:center; justify-content:center;
-  }
-  /* 1画面ぶんの切り抜き。img を4画面ぶんの幅のまま置いて、--i の位置までずらして見せる。 */
-  .lightbox-pane{
-    height:100%; aspect-ratio:4/9; position:relative; overflow:hidden;
-    touch-action:manipulation;
-  }
-  .lightbox-pane img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* 閉じるボタンと同じ理由で、地色を暗く敷いた上に白を置く。明るい画面の上だと
-     白い点だけでは消えてしまう。 */
-  .lightbox-dots{
-    position:absolute; left:50%; transform:translateX(-50%);
-    bottom:max(18px, env(safe-area-inset-bottom));
-    display:flex; gap:10px; padding:9px 13px; border-radius:999px;
-    background:rgba(0,0,0,.45);
-  }
-  .lightbox-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:#fff; opacity:.4; cursor:pointer;
-  }
-  .lightbox-dot[aria-current="true"]{ opacity:1; }
-  .lightbox-dot:focus-visible, .lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
-  .lightbox-close{
-    position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right));
-    width:44px; height:44px; padding:0; border:0; border-radius:50%;
-    /* 画像は明るいものも暗いものもあるので、地色を暗く敷いた上に白抜きにして
-       どちらの上でも読めるようにする（白の半透明だと明るい画面の上で消える）。 */
-    background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.35);
-    color:#fff; font-size:24px; line-height:1; cursor:pointer;
-  }
-  @media (min-width:900px){
-    .lightbox[open]{ display:flex; align-items:center; justify-content:center; padding:24px; }
-    /* 幅は「入る高さから逆算した幅」と「実際の幅」の小さい方。max-width で詰めると
-       高さが比率どおりに縮まず、4分割の切り出し位置がずれる。 */
-    .lightbox-track{
-      width:min(100%, calc((100dvh - 48px) * 16 / 9)); height:auto; aspect-ratio:16/9;
-      overflow:visible; scroll-snap-type:none;
-    }
-    .lightbox-slide{ flex:1 1 0; height:auto; }
-    .lightbox-pane{ width:100%; height:auto; }
-    .lightbox-dots{ display:none; }
-  }
-</style>
-  <link rel="stylesheet" href="../../assets/app-detail.css">
+<link rel="stylesheet" href="../../assets/app-page.css">
 </head>
-<body class="app-detail" data-app="pitawari">
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="wordmark" href="../../en/">TempuraApps</a>
-    <nav class="head-links" aria-label="Site links">
-      <a class="head-link" href="./support.html">Support</a>
-      <a class="head-link" href="./privacy.html">Privacy Policy</a>
-      <a class="head-link" href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</header>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../icon-64.png" width="32" height="32" alt="">TempuraApps</a>
+  <a class="lang" href="../" lang="ja" hreflang="ja">日本語</a>
+</div></header>
 
-<main>
-  <section class="hero">
-    <div class="hero-inner">
-      <img class="app-icon" src="../icon-384.jpg" width="128" height="128" fetchpriority="high" alt="The Pitawari app icon">
-      <p class="eyebrow">Pitawari</p>
-      <h1>Split it,<br>to the last unit.</h1>
-      <p class="subcopy">“These three shared the platter, those two had the wine.” Assign each line item to the people who actually had it, and a bill that never splits evenly lands exactly. Leftovers go to whoever paid the most, and settling up is grouped into fewer transfers.</p>
-      <p><a class="store-badge" href="https://apps.apple.com/app/id6789930868"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store" decoding="async"></picture></a></p>
-      <p class="platform">iOS 18.0 or later / iPhone</p>
-      <p class="subcopy-more">Your records stay on your device.</p>
+<main class="wrap">
+  <section class="lead">
+    <div class="text">
+      <div class="app-name"><img src="../icon-180.png" width="48" height="48" alt=""><h1>Pitawari</h1></div>
+      <p class="what">Split each item on a bill among the people who shared it.</p>
+      <a class="store-badge" href="https://apps.apple.com/app/id6789930868"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store"></picture></a>
+      <p class="os">For iPhone, iOS 18.0 or later</p>
     </div>
+    <div class="screen screen--sheet"><img src="../screen-bill-en.webp" width="816" height="1598" fetchpriority="high" alt="Editing a bill: the total, and who shares each item"></div>
   </section>
 
-  <section class="shots" aria-label="App screens">
-    <div class="wrap">
-      <figure class="shot">
-        <p class="sr-only">Four app screens. 1. Editing a bill — “Pick who pays, item by item. Split each item by who joined.” 2. The settle-up screen — “Who pays whom, and how much. Settle up in fewer transfers.” 3. An event’s detail — “Keep every advance in one place. Add each payment; balances update automatically.” 4. Sharing — “Share the result as an image.”</p>
-        <div class="shot-frame">
-          <div class="shot-track">
-            <button type="button" class="shot-slide" style="--i:0" aria-label="Enlarge the Editing a bill screen (1 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:1" aria-label="Enlarge the settle-up screen (2 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:2" aria-label="Enlarge the event’s detail screen (3 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:3" aria-label="Enlarge the Sharing screen (4 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-          </div>
-        </div>
-        <div class="shot-dots">
-          <button type="button" class="shot-dot" aria-label="Show the Editing a bill screen (1 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the settle-up screen (2 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the event’s detail screen (3 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Sharing screen (4 of 4)"></button>
-        </div>
-        <figcaption class="shot-hint">Tap to enlarge</figcaption>
-      </figure>
+  <section class="step" aria-labelledby="settle">
+    <div class="text">
+      <h2 id="settle">Settle up</h2>
+      <p>See who pays whom, grouped into fewer transfers. Settled payments stay on record.</p>
     </div>
+    <div class="screen"><img src="../screen-settle-en.webp" width="768" height="1118" loading="lazy" decoding="async" alt="Settling up: what each person owes, and who pays whom"></div>
   </section>
 
-  <section class="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <h2 id="features-h">Six tools for splitting it exactly</h2>
-      <ul class="cards" role="list">
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3.5h12v17.2l-2.4-1.4-2.4 1.4-2.4-1.4-2.4 1.4L6 20.7z"/><path d="M9 8.5h6"/><path d="M9 12.5h6"/></svg>
-          </div>
-          <h3>Split by line item</h3>
-          <p>Break a bill into items and pick who covers each one: everyone, just a few, or one person. Tables where people ate and drank differently still work out on the first try.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/></svg>
-          </div>
-          <h3>The total does the math</h3>
-          <p>Type “1200+800” or “3600/3” straight into a bill's total. No jumping to a calculator while you read down the receipt.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 8.2l3.2 3.7 3.2-3.7"/><path d="M9.2 13h5.6"/><path d="M9.2 15.5h5.6"/><path d="M12 11.9v4.6"/></svg>
-          </div>
-          <h3>The remainder goes to whoever paid</h3>
-          <p>By default it splits down to the smallest unit of the currency and gives whatever won't divide to whoever fronted the most. In Japanese yen you can round up or to the nearest hundred instead. Six currencies are supported, so it works abroad too.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 8.5h13"/><path d="M13.5 5L17 8.5 13.5 12"/><path d="M20 15.5H7"/><path d="M10.5 12L7 15.5 10.5 19"/></svg>
-          </div>
-          <h3>Fewer transfers</h3>
-          <p>Everyone's balances are netted out into a shorter list of who pays whom. Once settled, it stays on the ledger.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="9" cy="8.4" r="3.3"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M15.8 5.5a3.3 3.3 0 0 1 0 5.9"/><path d="M17.4 14.8c2.1.7 3.8 2.5 3.8 5.2"/></svg>
-          </div>
-          <h3>Save the usual crowd</h3>
-          <p>Keep the people you settle up with most often as a group, and reuse it instead of retyping names for every new event.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="6" r="2.6"/><circle cx="17.5" cy="18" r="2.6"/><path d="M8.3 10.8l6.9-3.6"/><path d="M8.3 13.2l6.9 3.6"/></svg>
-          </div>
-          <h3>Send the result as it is</h3>
-          <p>Tap "Share results" on the event screen to send who pays whom as plain text. It reads fine even if nobody else has the app. Sharing the full report with the breakdown, as an image or text, requires Pro.</p>
-        </li>
-      </ul>
-      <p class="instruments">Splitting, recording, settling and dark mode need no upgrade. Without Pro you can create 3 events in total (deleting one does not give it back), 8 bills per event, 1 member group, and 5 uses of "Mark all as settled" in total. Pro removes those limits and adds the settlement report with the full breakdown, shared as an image or text, plus JSON backup. Pro is a one-time purchase or a monthly subscription.</p>
-    </div>
-  </section>
-
-  <section class="privacy" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <div class="privacy-box">
-        <h2 id="privacy-h">Your split stays on <span class="nowrap">your iPhone</span></h2>
-        <p>Events, member names, amounts, and settlement records are stored only on your device. No account is required, and none of it is collected on our servers. We measure anonymous usage to help improve the app, but never member names or the amounts themselves. See the <a href="./privacy.html">Privacy Policy</a> for details.</p>
+  <section class="more plans" aria-labelledby="plans">
+    <h2 id="plans">Free and Pro</h2>
+    <div class="plan">
+      <h3>Free</h3>
+      <div>
+        <p>Split, record and settle bills. Dark mode included. Send the result as text, even to people without the app.</p>
+        <ul>
+          <li>Up to 3 events in total. Deleting one doesn’t free up a slot.</li>
+          <li>Up to 8 bills per event.</li>
+          <li>1 member group.</li>
+          <li>“Mark all as settled” up to 5 times in total. Settling one by one is unlimited.</li>
+        </ul>
       </div>
     </div>
+    <div class="plan">
+      <h3>Pro</h3>
+      <p>Removes the free limits. View the full settlement report and share it as an image or text. Includes backup. One-time purchase or monthly subscription.</p>
+    </div>
   </section>
 
-  <section class="cta" aria-labelledby="cta-h">
-    <div class="wrap">
-      <h2 class="cta-head" id="cta-h">Stop leaving “we'll settle later” <span class="nowrap">for later.</span></h2>
-      <p><a class="cta-store" href="https://apps.apple.com/app/id6789930868">Download on the App Store</a></p>
-      <p class="cta-note">Common questions are answered on the <a href="./support.html">support page</a>. Contact: <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a></p>
-    </div>
+  <section class="more privacy" aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>Events, member names, amounts and settlement records are stored only on your device. We measure anonymous usage, but never send member names or amounts.</p>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-inner">
-    <span>&copy; 2026 TempuraApps</span>
-    <nav class="foot-links" aria-label="Secondary">
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</footer>
-<dialog class="lightbox" data-zoom="../app-image-en@2x.webp" aria-label="Enlarged view">
-  <div class="lightbox-track">
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:3"><img alt="" decoding="async"></div></div>
-  </div>
-  <div class="lightbox-dots">
-    <button type="button" class="lightbox-dot" aria-label="Show the Editing a bill screen (1 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the settle-up screen (2 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the event’s detail screen (3 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Sharing screen (4 of 4)"></button>
-  </div>
-  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-</dialog>
-<script>
-(function(){
-  var figure = document.querySelector('.shot');
-  var dlg = document.querySelector('.lightbox');
-  if(!figure || !dlg || typeof dlg.showModal !== 'function') return;
-
-  var track = figure.querySelector('.shot-track');
-  var slides = figure.querySelectorAll('.shot-slide');
-  var dots = figure.querySelectorAll('.shot-dot');
-  var lbTrack = dlg.querySelector('.lightbox-track');
-  var lbDots = dlg.querySelectorAll('.lightbox-dot');
-  var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var opener = null, loaded = false;
-
-  document.documentElement.classList.add('has-lightbox');
-
-  // どの1枚を見ているかは「枠の中央にいちばん近い子」で決める。
-  // 送っている最中の端数や、900px 以上で横に並んでいるときも同じ式で通る。
-  function nearest(el){
-    var box = el.getBoundingClientRect(), mid = box.left + box.width / 2;
-    var best = 0, min = Infinity;
-    for(var i = 0; i < el.children.length; i++){
-      var r = el.children[i].getBoundingClientRect();
-      var d = Math.abs(r.left + r.width / 2 - mid);
-      if(d < min){ min = d; best = i; }
-    }
-    return best;
-  }
-  function mark(list, at){
-    for(var i = 0; i < list.length; i++){
-      if(i === at) list[i].setAttribute('aria-current', 'true');
-      else list[i].removeAttribute('aria-current');
-    }
-  }
-  // scrollIntoView は先祖まで動かしてしまうので、差分を出して自分だけ動かす。
-  function goTo(el, at, smooth){
-    var kid = el.children[at];
-    if(!kid) return;
-    var box = el.getBoundingClientRect(), r = kid.getBoundingClientRect();
-    var delta = (r.left + r.width / 2) - (box.left + box.width / 2);
-    el.scrollTo({ left: el.scrollLeft + delta, behavior: (smooth && !still.matches) ? 'smooth' : 'auto' });
-  }
-  // 送っている最中はスクロールから拾い、押して移動したときは押した先を正とする。
-  // 「今どこか」を測り直すのではなく持っておくのは、送りのアニメーションが終わる前に
-  // 次を押されても正しく1つ進めるため（測り直すと動き終わるまで同じ場所を指す）。
-  var lbAt = 0;
-  function watch(el, list, set){
-    var queued = false;
-    el.addEventListener('scroll', function(){
-      if(queued) return;
-      queued = true;
-      requestAnimationFrame(function(){
-        queued = false;
-        var now = nearest(el);
-        if(set) set(now);
-        mark(list, now);
-      });
-    }, {passive:true});
-  }
-  function bindDots(list, el, set){
-    for(var i = 0; i < list.length; i++) (function(to){
-      list[to].addEventListener('click', function(){ if(set) set(to); mark(list, to); goTo(el, to, true); });
-    })(i);
-  }
-
-  // 送るつもりのスワイプで開かないように、10px 以上動いたタッチは開く操作として扱わない。
-  var moved = false, sx = 0, sy = 0;
-  for(var i = 0; i < slides.length; i++) (function(index){
-    var slide = slides[index];
-    slide.addEventListener('touchstart', function(e){
-      moved = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-    }, {passive:true});
-    slide.addEventListener('touchmove', function(e){
-      var t = e.touches[0];
-      if(Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
-    }, {passive:true});
-    slide.addEventListener('click', function(){
-      if(moved){ moved = false; return; }
-      if(!loaded){
-        // インラインは1画面260pxしか無いので 2560 版で十分。拡大表示は1画面が
-        // 実機の画面幅まで広がるので、そこだけ 5120 版を読む。
-        // 開かれるまで取りに行かないので、最初の表示の重さは変わらない。
-        var img = slide.querySelector('img');
-        var src = dlg.getAttribute('data-zoom') || img.currentSrc || img.src;
-        var big = dlg.querySelectorAll('.lightbox-pane img');
-        for(var n = 0; n < big.length; n++) big[n].src = src;
-        loaded = true;
-      }
-      opener = slide;
-      dlg.showModal();
-      lbAt = index;
-      mark(lbDots, index);
-      goTo(lbTrack, index, false);   // 押した1枚から開く
-    });
-  })(i);
-
-  bindDots(dots, track);
-  bindDots(lbDots, lbTrack, function(i){ lbAt = i; });
-  watch(track, dots);
-  watch(lbTrack, lbDots, function(i){ lbAt = i; });
-  mark(dots, 0);
-  mark(lbDots, 0);
-
-  // 拡大中は1枚が画面をほぼ覆うので、画像の上のタップでは閉じない（送る操作と紛れるため）。
-  // 閉じるのは閉じるボタン・Esc、それと 900px 以上で余る黒い余白。
-  dlg.addEventListener('click', function(e){
-    if(!e.target.closest('.lightbox-pane') && !e.target.closest('.lightbox-dots')) dlg.close();
-  });
-
-  dlg.addEventListener('keydown', function(e){
-    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var to = lbAt + (e.key === 'ArrowRight' ? 1 : -1);
-    if(to < 0 || to >= lbTrack.children.length) return;
-    e.preventDefault();
-    lbAt = to;
-    mark(lbDots, to);
-    goTo(lbTrack, to, true);
-  });
-  dlg.addEventListener('close', function(){ if(opener) opener.focus({preventScroll:true}); });
-})();
-</script>
+<footer class="site-foot"><div class="wrap">
+  <a href="./support.html">Support</a>
+  <a href="./privacy.html">Privacy Policy</a>
+</div></footer>
 </body>
 </html>

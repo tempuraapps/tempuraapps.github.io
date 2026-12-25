@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TempuraApps | AI Noritsugi - AI Transfer — Pass context to the next AI.</title>
 <meta name="description" content="Pick up in Claude where you left off in ChatGPT. Save the context, not the whole transcript, and hand it to the next AI. A context manager for iPhone.">
-<meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tempuraapps.github.io/ai-noritsugi/en/">
 <link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/ai-noritsugi/">
 <link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/ai-noritsugi/en/">
@@ -25,528 +25,57 @@
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="The AI Noritsugi app icon">
 <meta name="twitter:card" content="summary">
-<style>
-  :root{
-    color-scheme: light dark;
-    /* ===== THEME TOKENS（アプリ別に差し替え）===== */
-    --bg:#F7F8FA; --surface:#FFFFFF; --ink:#18212B; --ink-2:#566270;
-    --accent:#264A73; --border:#E2E7EC; --grad-a:#264A73; --grad-b:#C8432A;
-    --icon-shadow:0 16px 40px rgba(0,0,0,.14), 0 0 0 1px rgba(24,33,43,.06); --card-shadow:0 1px 2px rgba(0,0,0,.04);
-    --shot-shadow:0 14px 36px rgba(0,0,0,.12);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#101418; --surface:#191E24; --ink:#F2F4F6; --ink-2:#A3AEBA;
-      --accent:#7EA6D1; --border:#28313B; --grad-a:#7EA6D1; --grad-b:#E08A70;
-      --icon-shadow:0 16px 40px rgba(0,0,0,.5); --card-shadow:none;
-      --shot-shadow:0 16px 44px rgba(0,0,0,.6);
-    }
-  }
-  /* ===== 構造CSS（4LP共通。トークンのみ参照）===== */
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
-    line-height:1.85; font-size:16px; -webkit-font-smoothing:antialiased;
-  }
-  a{ color:var(--accent); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
-  img{ max-width:100%; display:block; }
-  .wrap{ max-width:960px; margin-inline:auto; padding-inline:20px; }
-
-  /* header */
-  .site-head .head-inner{
-    display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:12px;
-  }
-  .wordmark{ font-size:13px; letter-spacing:.06em; color:var(--ink-2); font-weight:600; }
-  .wordmark:hover{ color:var(--accent); }
-  .head-link{ font-size:14px; color:var(--ink-2); padding:8px 0; }
-  .head-link:hover{ color:var(--accent); }
-
-  /* hero */
-  .hero{
-    text-align:center;
-    padding-block:clamp(40px,10vw,96px) clamp(48px,9vw,88px);
-    background:var(--bg);
-    background-image:
-      radial-gradient(120% 70% at 50% -20%, color-mix(in srgb, var(--grad-a) 15%, transparent), transparent 70%),
-      radial-gradient(60% 42% at 82% 0%, color-mix(in srgb, var(--grad-b) 12%, transparent), transparent 70%);
-  }
-  .hero-inner{ max-width:640px; margin-inline:auto; padding-inline:20px; }
-  .app-icon{
-    width:128px; height:128px; border-radius:22.37%;
-    margin:0 auto 24px; box-shadow:var(--icon-shadow);
-  }
-  .eyebrow{ font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:600; margin:0 0 10px; }
-  h1{
-    font-size:clamp(30px,7.5vw,46px); line-height:1.3; letter-spacing:-0.02em;
-    font-weight:700; margin:0 0 16px;
-  }
-  .subcopy{ font-size:17px; color:var(--ink-2); max-width:34em; margin:0 auto 26px; }
-  .platform{ font-size:14px; color:var(--ink-2); margin:0; }
-  /* App Store への導線。Apple 公式バッジ画像（assets/app-store-badge-{ja,en}-{black,white}.svg）。
-     Apple のマーケティングリソースから取得した原本そのまま。原本と md5 一致を確認済み。
-     light は黒バッジ（外周 #a6a6a6 の枠があり、淡い --bg 上でも輪郭が出る）、dark は白バッジ。
-     出し分けは <picture> の media="(prefers-color-scheme: dark)"。このサイトに data-theme は無い。
-     ⚠️ バッジ画像に手を加えないこと。背景色・角丸・影・filter・opacity・transform はすべて規約違反。
-        hover の見た目変化も付けない（下の text-decoration:none はグローバル a:hover の下線を消すためだけ）。
-     ⚠️ 1レイアウトにつきバッジは1つ。このヒーロー以外に足さない。
-     クリアスペースは上 26px（.subcopy の margin-bottom）と下 16px ＋ <p> の 16px で確保。
-     フォーカスリングはグローバルの a:focus-visible がそのまま効く（画像への装飾ではない）。 */
-  /* vertical-align:top は必須。既定の baseline だと、包む <p> の strut の
-     ディセンダ分（実測 9.09px）が下に出て .platform との間隔が 32px から 41px へ広がる。
-     line-height:0 は保険。下の picture{ display:block } でアンカー内に行ボックスが
-     生成されなくなるため現状は効いていないが、picture のブロック化を外したときに
-     画像下のディセンダ隙間が出るのを防ぐ。 */
-  .store-badge{ display:inline-block; vertical-align:top; margin:0 0 16px; line-height:0; }
-  .store-badge:hover{ text-decoration:none; }
-  .store-badge picture{ display:block; }
-  /* max-width:none は必須。グローバルの img{ max-width:100% } が効くと、
-     幅だけ縮んで height:54px が残り、バッジが横に潰れる
-     （実測: 版面 100px のとき 100x54 = 比率1.85。本来の比率は ja 2.72 / en 2.99）。
-     縦横比を変えることも Apple の規約違反にあたるため、クランプ自体を無効化する。
-     ⚠️ このコメントは配信中LPの ja/en 全ファイルで共有している。片方の値だけ書かないこと。
-     実機幅では発生しない（320px 幅でも版面 280px > バッジ幅 ja 147px / en 162px）ので、
-     はみ出しの心配もない。 */
-  .store-badge img{ height:54px; width:auto; max-width:none; }
-
-  /* features */
-  .features{ padding-block:clamp(56px,11vw,104px); }
-  h2{
-    font-size:clamp(24px,5vw,32px); line-height:1.3; letter-spacing:-0.02em;
-    font-weight:700; text-align:center; margin:0 0 36px;
-  }
-  .cards{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-  @media (min-width:640px){ .cards{ grid-template-columns:1fr 1fr; gap:20px; } }
-  .card{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:var(--card-shadow); }
-  .chip{
-    width:44px; height:44px; border-radius:12px; margin-bottom:14px;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--accent);
-    background:var(--surface);
-    background:color-mix(in srgb, var(--accent) 13%, var(--surface));
-  }
-  .chip svg{ width:24px; height:24px; }
-  .card h3{ font-size:17px; font-weight:600; margin:0 0 6px; }
-  .card p{ font-size:15px; color:var(--ink-2); margin:0; }
-  .instruments{ text-align:center; font-size:14px; color:var(--ink-2); margin:24px 0 0; }
-
-  /* privacy */
-  .privacy{ padding-block:0 clamp(56px,11vw,104px); }
-  .privacy-box{
-    background:var(--surface); border:1px solid var(--border); border-radius:24px;
-    padding:clamp(28px,5vw,40px); text-align:center; max-width:720px; margin-inline:auto; box-shadow:var(--card-shadow);
-  }
-  .privacy-box h2{ margin:0 0 14px; }
-  .privacy-box p{ font-size:16px; color:var(--ink-2); max-width:34em; margin:0 auto; }
-
-  /* cta */
-  .cta{
-    text-align:center; padding-block:clamp(56px,11vw,104px);
-    background-image:radial-gradient(80% 70% at 50% 130%, color-mix(in srgb, var(--grad-a) 12%, transparent), transparent 72%);
-  }
-  .cta-head{ font-size:clamp(24px,5vw,34px); line-height:1.35; font-weight:700; letter-spacing:-0.02em; margin:0 0 12px; }
-  .cta p{ font-size:15px; color:var(--ink-2); margin:0; }
-
-  /* footer */
-  .site-foot{ border-top:1px solid var(--border); }
-  .site-foot .foot-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding-block:22px; font-size:13px; color:var(--ink-2);
-  }
-  .site-foot a{ color:var(--ink-2); }
-  .site-foot a:hover{ color:var(--accent); }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  /* ===== このアプリ固有の追加（他アプリと違いサポートページと英語版を持つため、
-         ヘッダー・フッターのリンクが増える。以降が共通CSSとの差分）===== */
-  .head-links, .foot-links{ display:flex; align-items:center; flex-wrap:wrap; gap:18px; row-gap:2px; }
-  /* 狭い画面ではリンクを語中で折らず、まとめて次の行へ送る */
-  .site-head .head-inner{ flex-wrap:wrap; }
-  .head-links a, .foot-links a{ white-space:nowrap; }
-  .foot-links a{ padding:6px 0; }
-  /* 見出しを語中で割らせず、読点の位置でだけ折り返す */
-  .nowrap{ white-space:nowrap; }
-  /* 地の文に混ざるリンクは、色だけでは本文と見分けられないので下線を戻す */
-  .privacy-box p a, .cta p a{ text-decoration:underline; text-underline-offset:2px; }
-  /* キーボード操作中の現在位置を明示する */
-  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
-  /* アプリ画面。4画面を1枚にまとめた横長の紹介画像（ライト/ダーク共通） */
-  .shots{ padding-block:0 clamp(8px,2vw,16px); }
-  .shot{ margin:0; }
-  .sr-only{
-    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
-    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
-  }
-
-  /* ===== 画面の紹介（LP共通）=====
-     素材は「4画面ぶんを横に並べた1枚の合成画像」（比率16:9）。これを CSS で4分割して
-     1画面ずつ見せる。画像ファイルは1枚のままで、追加の書き出しは要らない。
-       スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
-       900px〜 … 4枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
-     枠に対して画像を 400% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。
-     以前は 640px の画像を横に引っ張らせていたが、スクロールバーが出るうえ、
-     4枚のうちどこを見ているのか分からなかった。 */
-  .shot-frame{ width:100%; }
-  .shot-track{
-    display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-    padding-inline:max(0px, calc((100% - 260px) / 2)); scrollbar-width:none;
-  }
-  .shot-track::-webkit-scrollbar{ display:none; }
-  .shot-slide{
-    flex:0 0 auto; width:260px; aspect-ratio:4/9; scroll-snap-align:center;
-    position:relative; overflow:hidden; margin:0; padding:0; background:none;
-    border:1px solid var(--border); border-radius:12px; box-shadow:var(--shot-shadow);
-    cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-  }
-  .shot-slide:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .shot-slide img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* ドットは JS が動いて初めて機能するので、押しても何も起きない状態で出さない
-     （ヒントと同じ扱い）。JS 無しでも枠内を指でなぞれば送れる。 */
-  .shot-dots{ display:none; justify-content:center; gap:8px; margin-top:14px; }
-  .has-lightbox .shot-dots{ display:flex; }
-  .shot-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:var(--ink-2); opacity:.28; cursor:pointer;
-  }
-  .shot-dot[aria-current="true"]{ opacity:1; background:var(--accent); }
-  /* 拡大できることは見た目では分からないので一言添える。ただし script が動かなかったときに
-     嘘の案内が残らないよう、JS が付ける .has-lightbox が無ければ出さない。 */
-  .shot-hint{ display:none; margin:10px 0 0; font-size:13px; color:var(--ink-2); text-align:center; }
-  .has-lightbox .shot-hint{ display:block; }
-
-  @media (min-width:900px){
-    /* 送る意味がないので4枚を隙間なく並べる。角丸と枠は外側にまとめて1枚に見せる。 */
-    .shot-frame{
-      max-width:920px; margin-inline:auto; overflow:hidden; border-radius:12px;
-      border:1px solid var(--border); box-shadow:var(--shot-shadow);
-    }
-    .shot-track{ gap:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
-    .shot-slide{ flex:1 1 0; width:auto; border:0; border-radius:0; box-shadow:none; }
-    .shot-dots, .has-lightbox .shot-dots{ display:none; }
-  }
-  /* ===== 拡大表示（LP共通）=====
-     .shot-slide と同じ4分割の仕掛けで、1画面を画面の高さいっぱいに出す。
-     390x844 なら1枚が約375px＝実機の画面幅とほぼ同じになる。
-     900px 以上は送る必要がないので、4枚まとめて画面に収める。 */
-  .lightbox{
-    position:fixed; inset:0; width:100%; height:100dvh; max-width:100%; max-height:100dvh;
-    margin:0; padding:0; border:0; overflow:hidden; background:#000;
-    /* iOS は画像を二度押しするとページ側を拡大する。拡大表示では邪魔にしかならないので
-       止める。manipulation は送り・つまみは残したまま二度押し拡大だけを無効にする。 */
-    touch-action:manipulation;
-  }
-  .lightbox::backdrop{ background:#000; }
-  .lightbox-track{
-    display:flex; width:100%; height:100%; overflow-x:auto; overscroll-behavior:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
-  }
-  .lightbox-track::-webkit-scrollbar{ display:none; }
-  .lightbox-slide{
-    flex:0 0 100%; height:100%; scroll-snap-align:center;
-    display:flex; align-items:center; justify-content:center;
-  }
-  /* 1画面ぶんの切り抜き。img を4画面ぶんの幅のまま置いて、--i の位置までずらして見せる。 */
-  .lightbox-pane{
-    height:100%; aspect-ratio:4/9; position:relative; overflow:hidden;
-    touch-action:manipulation;
-  }
-  .lightbox-pane img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* 閉じるボタンと同じ理由で、地色を暗く敷いた上に白を置く。明るい画面の上だと
-     白い点だけでは消えてしまう。 */
-  .lightbox-dots{
-    position:absolute; left:50%; transform:translateX(-50%);
-    bottom:max(18px, env(safe-area-inset-bottom));
-    display:flex; gap:10px; padding:9px 13px; border-radius:999px;
-    background:rgba(0,0,0,.45);
-  }
-  .lightbox-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:#fff; opacity:.4; cursor:pointer;
-  }
-  .lightbox-dot[aria-current="true"]{ opacity:1; }
-  .lightbox-dot:focus-visible, .lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
-  .lightbox-close{
-    position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right));
-    width:44px; height:44px; padding:0; border:0; border-radius:50%;
-    /* 画像は明るいものも暗いものもあるので、地色を暗く敷いた上に白抜きにして
-       どちらの上でも読めるようにする（白の半透明だと明るい画面の上で消える）。 */
-    background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.35);
-    color:#fff; font-size:24px; line-height:1; cursor:pointer;
-  }
-  @media (min-width:900px){
-    .lightbox[open]{ display:flex; align-items:center; justify-content:center; padding:24px; }
-    /* 幅は「入る高さから逆算した幅」と「実際の幅」の小さい方。max-width で詰めると
-       高さが比率どおりに縮まず、4分割の切り出し位置がずれる。 */
-    .lightbox-track{
-      width:min(100%, calc((100dvh - 48px) * 16 / 9)); height:auto; aspect-ratio:16/9;
-      overflow:visible; scroll-snap-type:none;
-    }
-    .lightbox-slide{ flex:1 1 0; height:auto; }
-    .lightbox-pane{ width:100%; height:auto; }
-    .lightbox-dots{ display:none; }
-  }
-</style>
-  <link rel="stylesheet" href="../../assets/app-detail.css">
+<link rel="stylesheet" href="../../assets/app-page.css">
 </head>
-<body class="app-detail" data-app="ai-noritsugi">
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="wordmark" href="../../en/">TempuraApps</a>
-    <nav class="head-links" aria-label="Primary">
-      <a class="head-link" href="./support.html">Support</a>
-      <a class="head-link" href="./privacy.html">Privacy Policy</a>
-      <a class="head-link" href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</header>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../icon-64.png" width="32" height="32" alt="">TempuraApps</a>
+  <a class="lang" href="../" lang="ja" hreflang="ja">日本語</a>
+</div></header>
 
-<main>
-  <section class="hero">
-    <div class="hero-inner">
-      <img class="app-icon" src="../icon-384.jpg" width="128" height="128" fetchpriority="high" alt="The AI Noritsugi app icon">
-      <p class="eyebrow">AI Noritsugi</p>
-      <h1>Pass context to<br>the next AI.</h1>
-      <p class="subcopy">Pick up in Claude where you left off in ChatGPT. Save the context behind a conversation instead of the whole transcript, and it's ready to paste into whichever AI you open next.</p>
-      <p><a class="store-badge" href="https://apps.apple.com/app/id6796743897"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store" decoding="async"></picture></a></p>
-      <p class="platform">iOS 18.0 or later / iPhone</p>
-      <p class="subcopy-more">A context manager for iPhone — no account, no ads.</p>
+<main class="wrap">
+  <section class="lead">
+    <div class="text">
+      <div class="app-name"><img src="../icon-180.png" width="48" height="48" alt=""><h1>AI Noritsugi</h1></div>
+      <p class="what">Carry your conversation context from one AI to another.</p>
+      <a class="store-badge" href="https://apps.apple.com/app/id6796743897"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store"></picture></a>
+      <p class="os">For iPhone, iOS 18.0 or later</p>
     </div>
+    <div class="screen"><img src="../screen-context-en.webp" width="816" height="1390" fetchpriority="high" alt="A sample trip-planning context with a Pass to AI button"></div>
   </section>
 
-  <section class="shots" aria-label="App screens">
-    <div class="wrap">
-      <figure class="shot">
-        <p class="sr-only">Four app screens. 1. The context list — “Change the AI. Keep the context. Save the details that matter, then carry them forward.” 2. A single context — “The right context, in one tap. Pick it once, then pass it straight to your next AI.” 3. The tag list — “Find any context by tag. Work, travel, learning—right where you left it.” 4. The keyboard open in another app, listing your saved contexts — “Pass context from your keyboard. Stay in the conversation. No app switching required.”</p>
-        <div class="shot-frame">
-          <div class="shot-track">
-            <button type="button" class="shot-slide" style="--i:0" aria-label="Enlarge the context list screen (1 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:1" aria-label="Enlarge the single context screen (2 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:2" aria-label="Enlarge the tag list screen (3 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:3" aria-label="Enlarge the keyboard open in another app, listing your saved contexts screen (4 of 4)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-          </div>
-        </div>
-        <div class="shot-dots">
-          <button type="button" class="shot-dot" aria-label="Show the context list screen (1 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the single context screen (2 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the tag list screen (3 of 4)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the keyboard open in another app, listing your saved contexts screen (4 of 4)"></button>
-        </div>
-        <figcaption class="shot-hint">Tap to enlarge</figcaption>
-      </figure>
-    </div>
+  <section class="more how" aria-labelledby="how">
+    <h2 id="how">Passing it on</h2>
+    <p>Tap Pass to AI and choose an app. The text is copied and the app opens, so you can paste it and carry on. You can also insert it from the keyboard.</p>
   </section>
 
-  <section class="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <h2 id="features-h">Four tools for carrying context</h2>
-      <ul class="cards" role="list">
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v9.5"/><path d="M8.5 9l3.5 3.5L15.5 9"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-          </div>
-          <h3>Save from the share sheet</h3>
-          <p>Select any text — an answer from an AI, or a note of your own — and pick AI Noritsugi from the share sheet. It's saved as a context: a reusable brief you can hand to any AI.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.5 13.3l-7.2 7.2a1.5 1.5 0 0 1-2.1 0l-7.7-7.7A1.5 1.5 0 0 1 3 11.7V4.5A1.5 1.5 0 0 1 4.5 3h7.2a1.5 1.5 0 0 1 1.1.4l7.7 7.7a1.5 1.5 0 0 1 0 2.2z"/><circle cx="7.9" cy="7.9" r="1.4"/></svg>
-          </div>
-          <h3>Organize with tags and search</h3>
-          <p>Every context shows the AI it came from, when you last edited it, and its tags. Favorites and search keep the one you need close at hand.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 8.5h14"/><path d="M13.5 5L17 8.5 13.5 12"/><path d="M21 15.5H7"/><path d="M10.5 12L7 15.5 10.5 19"/></svg>
-          </div>
-          <h3>Carry it to the next AI</h3>
-          <p>Tap Pass to AI: the text is copied and the app you picked opens — all that's left is to paste. Choose from ChatGPT, Claude, Gemini, and more.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M7 10h.01M12 10h.01M17 10h.01M7 13.2h.01M12 13.2h.01M17 13.2h.01"/><path d="M8.5 16.2h7"/></svg>
-          </div>
-          <h3>Insert without leaving the app</h3>
-          <p>Switch to the AI Noritsugi keyboard inside any app and drop a saved context straight into the text field. If you type Japanese, it's a full IME too: kana-kanji conversion, live conversion, and a one-handed layout.</p>
-        </li>
-      </ul>
-      <p class="instruments">Export and import your contexts as JSON. Without Pro you can still keep 5 contexts and 3 favorites. Passing a context to the next AI, inserting from the keyboard, and JSON export and import have no limits. AI Noritsugi Pro removes the counts. See <a href="./support.html">Support</a> for details.</p>
-    </div>
-  </section>
-
-  <section class="privacy" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <div class="privacy-box">
-        <h2 id="privacy-h">Your context stays on <span class="nowrap">your iPhone</span></h2>
-        <p>The app never calls the ChatGPT, Claude, or Gemini APIs, and it never uploads what you save. The keyboard and share-sheet extensions make no network requests. The main app collects anonymous usage statistics to help us improve it — never the text you write. See the <a href="./privacy.html">Privacy Policy</a> for details.</p>
+  <section class="more plans" aria-labelledby="plans">
+    <h2 id="plans">Free and Pro</h2>
+    <div class="plan">
+      <h3>Free</h3>
+      <div>
+        <p>Save contexts, pass them to an AI, use the keyboard, and back up.</p>
+        <ul>
+          <li>Up to 5 saved contexts.</li>
+          <li>Up to 3 favorites.</li>
+        </ul>
       </div>
     </div>
+    <div class="plan">
+      <h3>Pro</h3>
+      <p>Removes the count limits. Add tags, register more AIs, and change the theme. Monthly or yearly subscription.</p>
+    </div>
   </section>
 
-  <section class="cta" aria-labelledby="cta-h">
-    <div class="wrap">
-      <h2 class="cta-head" id="cta-h">Never brief an AI <span class="nowrap">from scratch again.</span></h2>
-      <p><a class="cta-store" href="https://apps.apple.com/app/id6796743897">Download on the App Store</a></p>
-      <p class="cta-note">Common questions are answered on the <a href="./support.html">support page</a>. Contact: <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a></p>
-    </div>
+  <section class="more privacy" aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>Your text is stored only on your device, and the app never sends it to an AI or anywhere else. We measure anonymous usage, but never what you write.</p>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-inner">
-    <span>© 2026 TempuraApps</span>
-    <nav class="foot-links" aria-label="Secondary">
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</footer>
-<dialog class="lightbox" data-zoom="../app-image-en@2x.webp" aria-label="Enlarged view">
-  <div class="lightbox-track">
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:3"><img alt="" decoding="async"></div></div>
-  </div>
-  <div class="lightbox-dots">
-    <button type="button" class="lightbox-dot" aria-label="Show the context list screen (1 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the single context screen (2 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the tag list screen (3 of 4)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the keyboard open in another app, listing your saved contexts screen (4 of 4)"></button>
-  </div>
-  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-</dialog>
-<script>
-(function(){
-  var figure = document.querySelector('.shot');
-  var dlg = document.querySelector('.lightbox');
-  if(!figure || !dlg || typeof dlg.showModal !== 'function') return;
-
-  var track = figure.querySelector('.shot-track');
-  var slides = figure.querySelectorAll('.shot-slide');
-  var dots = figure.querySelectorAll('.shot-dot');
-  var lbTrack = dlg.querySelector('.lightbox-track');
-  var lbDots = dlg.querySelectorAll('.lightbox-dot');
-  var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var opener = null, loaded = false;
-
-  document.documentElement.classList.add('has-lightbox');
-
-  // どの1枚を見ているかは「枠の中央にいちばん近い子」で決める。
-  // 送っている最中の端数や、900px 以上で横に並んでいるときも同じ式で通る。
-  function nearest(el){
-    var box = el.getBoundingClientRect(), mid = box.left + box.width / 2;
-    var best = 0, min = Infinity;
-    for(var i = 0; i < el.children.length; i++){
-      var r = el.children[i].getBoundingClientRect();
-      var d = Math.abs(r.left + r.width / 2 - mid);
-      if(d < min){ min = d; best = i; }
-    }
-    return best;
-  }
-  function mark(list, at){
-    for(var i = 0; i < list.length; i++){
-      if(i === at) list[i].setAttribute('aria-current', 'true');
-      else list[i].removeAttribute('aria-current');
-    }
-  }
-  // scrollIntoView は先祖まで動かしてしまうので、差分を出して自分だけ動かす。
-  function goTo(el, at, smooth){
-    var kid = el.children[at];
-    if(!kid) return;
-    var box = el.getBoundingClientRect(), r = kid.getBoundingClientRect();
-    var delta = (r.left + r.width / 2) - (box.left + box.width / 2);
-    el.scrollTo({ left: el.scrollLeft + delta, behavior: (smooth && !still.matches) ? 'smooth' : 'auto' });
-  }
-  // 送っている最中はスクロールから拾い、押して移動したときは押した先を正とする。
-  // 「今どこか」を測り直すのではなく持っておくのは、送りのアニメーションが終わる前に
-  // 次を押されても正しく1つ進めるため（測り直すと動き終わるまで同じ場所を指す）。
-  var lbAt = 0;
-  function watch(el, list, set){
-    var queued = false;
-    el.addEventListener('scroll', function(){
-      if(queued) return;
-      queued = true;
-      requestAnimationFrame(function(){
-        queued = false;
-        var now = nearest(el);
-        if(set) set(now);
-        mark(list, now);
-      });
-    }, {passive:true});
-  }
-  function bindDots(list, el, set){
-    for(var i = 0; i < list.length; i++) (function(to){
-      list[to].addEventListener('click', function(){ if(set) set(to); mark(list, to); goTo(el, to, true); });
-    })(i);
-  }
-
-  // 送るつもりのスワイプで開かないように、10px 以上動いたタッチは開く操作として扱わない。
-  var moved = false, sx = 0, sy = 0;
-  for(var i = 0; i < slides.length; i++) (function(index){
-    var slide = slides[index];
-    slide.addEventListener('touchstart', function(e){
-      moved = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-    }, {passive:true});
-    slide.addEventListener('touchmove', function(e){
-      var t = e.touches[0];
-      if(Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
-    }, {passive:true});
-    slide.addEventListener('click', function(){
-      if(moved){ moved = false; return; }
-      if(!loaded){
-        // インラインは1画面260pxしか無いので 2560 版で十分。拡大表示は1画面が
-        // 実機の画面幅まで広がるので、そこだけ 5120 版を読む。
-        // 開かれるまで取りに行かないので、最初の表示の重さは変わらない。
-        var img = slide.querySelector('img');
-        var src = dlg.getAttribute('data-zoom') || img.currentSrc || img.src;
-        var big = dlg.querySelectorAll('.lightbox-pane img');
-        for(var n = 0; n < big.length; n++) big[n].src = src;
-        loaded = true;
-      }
-      opener = slide;
-      dlg.showModal();
-      lbAt = index;
-      mark(lbDots, index);
-      goTo(lbTrack, index, false);   // 押した1枚から開く
-    });
-  })(i);
-
-  bindDots(dots, track);
-  bindDots(lbDots, lbTrack, function(i){ lbAt = i; });
-  watch(track, dots);
-  watch(lbTrack, lbDots, function(i){ lbAt = i; });
-  mark(dots, 0);
-  mark(lbDots, 0);
-
-  // 拡大中は1枚が画面をほぼ覆うので、画像の上のタップでは閉じない（送る操作と紛れるため）。
-  // 閉じるのは閉じるボタン・Esc、それと 900px 以上で余る黒い余白。
-  dlg.addEventListener('click', function(e){
-    if(!e.target.closest('.lightbox-pane') && !e.target.closest('.lightbox-dots')) dlg.close();
-  });
-
-  dlg.addEventListener('keydown', function(e){
-    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var to = lbAt + (e.key === 'ArrowRight' ? 1 : -1);
-    if(to < 0 || to >= lbTrack.children.length) return;
-    e.preventDefault();
-    lbAt = to;
-    mark(lbDots, to);
-    goTo(lbTrack, to, true);
-  });
-  dlg.addEventListener('close', function(){ if(opener) opener.focus({preventScroll:true}); });
-})();
-</script>
+<footer class="site-foot"><div class="wrap">
+  <a href="./support.html">Support</a>
+  <a href="./privacy.html">Privacy Policy</a>
+</div></footer>
 </body>
 </html>

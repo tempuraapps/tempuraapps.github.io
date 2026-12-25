@@ -147,7 +147,7 @@
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
   }
-  /* アプリ画面。6画面を1枚にまとめた横長の紹介画像（ASC 訴求画像そのもの） */
+  /* アプリ画面。6画面を1枚にまとめた横長の紹介画像 */
   .shots{ padding-block:0 clamp(8px,2vw,16px); }
   .shot{ margin:0; }
   .sr-only{
@@ -295,8 +295,6 @@
       <p class="eyebrow">おそうじ合図</p>
       <h1><span class="nowrap">掃除する日を</span>、<span class="nowrap">覚えておかなくていい。</span></h1>
       <p class="subcopy">タスクごとに周期を決めておくと、予定の日に通知が届きます。できなかった日は選び直すだけ——アプリが周期を勝手に変えることはありません。</p>
-      <!-- 配信されたら、この <p class="coming"> を App Store バッジの <p> に差し替える。
-           あわせて CTA セクションの本文にも導線を足すこと。 -->
       <p class="coming">近日公開</p>
       <p class="platform">iOS 18.0 以降 / iPhone 向け</p>
       <p class="subcopy-more">掃除していて見つけた汚れは、1回だけのタスクとしてその場で足せます。アカウント登録不要・広告なしの掃除アプリです。</p>
@@ -304,7 +302,6 @@
   </section>
 
   <!-- 6分割の合成画像を、6枚のスクリーンショットとして見せる仕掛け。
-       中身は ASC に上げている訴求画像そのもの（`shots/asc/{ja,en}/`）。
        ⚠️ 画面を撮り直したら、sr-only の説明と data-zoom の @2x も必ず揃えること。 -->
   <section class="shots" aria-label="アプリの画面">
     <div class="wrap">

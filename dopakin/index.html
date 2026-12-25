@@ -218,8 +218,7 @@
   /* 送る点は共有 CSS で1つ 44px。7枚に戻すと 308px になり、320px 幅の内側（280px）に入らないので、360px 未満では幅を詰める。 */
   @media (max-width:359px){ body.app-detail .shot-dot, body.app-detail .lightbox-dot{ width:36px; } }
   /* ===== 画面の紹介（おそうじ合図の LP と同じ仕組み）=====
-     素材は ASC の訴求画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
-     作り方は dopakin-work/fb1207/lp-shots.py。
+     素材は画面画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
        スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
        900px〜 … 出す枚数ぶんを隙間なく並べる。送る操作は要らない
      枠に対して画像を 700% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。 */
@@ -343,7 +342,6 @@
       <p class="eyebrow">ドパキン — ドーパミン、いったん禁止。</p>
       <h1><span class="nowrap">決めた時間は、</span><span class="nowrap">もう開けない。</span></h1>
       <p class="subcopy">SNSやショート動画のアプリを、自分で決めた時間だけロック。ロック中はアプリ内から解除できないので、「ちょっとだけ」が始まりにくくなります。時間になれば、自動で元に戻ります。</p>
-      <!-- 配信後: 「近日公開」の段落を App Store バッジの段落に差し替える（リンク先は https://apps.apple.com/app/id6836379936 。締めの cta-coming も cta-store のリンクに替える） -->
       <p class="coming">近日公開</p>
       <p class="platform">iPhone 専用（iOS 18.0 以降）</p>
       <p class="subcopy-more">緊急のときは、iOS の「設定」でドパキンのスクリーンタイムをオフにすると、ロックはすぐに外れます。ドパキンは、自分の iPhone を自分で管理するためのアプリです。</p>

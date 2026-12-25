@@ -66,7 +66,27 @@ h2 + p { margin-top: 8px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .site-foot a { color: var(--green); text-underline-offset: 3px; }
 
-@media (min-width: 740px) {
+/* スマホ。1画面目に、名前・説明・ダウンロード・画面の要点までを入れる。 */
+@media (max-width: 767px) {
+  .lead { padding-top: 16px; }
+  h1 { font-size: 30px; }
+  .lead .what { margin-top: 8px; line-height: 22px; }
+  p, li { font-size: 15px; line-height: 24px; }
+  .store-badge { display: block; width: fit-content; margin-top: 14px; }
+  .store-badge img { height: 48px; }
+  .store-badge--end { margin-top: 24px; }
+  .os { margin-top: 6px; font-size: 13px; line-height: 18px; }
+  .screen, .lead--wide .screen, .step .screen, .step--stack .screen { width: min(100%, 420px); margin: 12px 0 0; border-radius: 10px; }
+  .lead .screen--photo { width: min(100%, 320px); }
+  @media (max-width: 480px) { .lead .screen--photo { margin-inline: auto; } }
+  .step { margin-top: 36px; }
+  .plans, .how, .privacy { margin-top: 32px; }
+  h2 { font-size: 20px; line-height: 26px; }
+  .site-foot { margin-top: 24px; }
+}
+
+@media (min-width: 768px) {
+  .store-badge--end, .phone-only { display: none; }
   .wrap { width: min(100% - 80px, 1180px); }
   .site-head { padding: 10px 0; }
   .brand { gap: 8px; font-size: 16px; }

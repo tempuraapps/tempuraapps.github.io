@@ -79,7 +79,7 @@ function group(page, id, title, list, featuredFirst) {
 }
 function socialLinks(page) { return page.social.map(([href, label]) => `<a href="${href}" rel="me noopener" target="_blank">${esc(label)}</a>`).join(''); }
 function policyLinks(page) { return apps.map((app) => `<a href="${page.prefix}${app.slug}/${page.privacy}">${esc(plain(app[page.lang][0]))}</a>`).join(''); }
-// ヒーロー見出しは屋号だけを置く。何をつくっているかは、下の一覧で見せる（2026-12-24 ユーザー決定）。
+// ヒーロー見出しは屋号だけを置く。何をつくっているかは、下の一覧で見せる。
 function heroHtml(page) {
   return page.heroTitle.map((part) => `<span class="nowrap">${esc(part)}</span>`).join(' ');
 }

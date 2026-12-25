@@ -215,8 +215,7 @@
   /* 送る点は共有 CSS で1つ 44px。7枚に戻すと 308px になり、320px 幅の内側（280px）に入らないので、360px 未満では幅を詰める。 */
   @media (max-width:359px){ body.app-detail .shot-dot, body.app-detail .lightbox-dot{ width:36px; } }
   /* ===== 画面の紹介（おそうじ合図の LP と同じ仕組み）=====
-     素材は ASC の訴求画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
-     作り方は dopakin-work/fb1207/lp-shots.py。
+     素材は画面画像7枚を横に並べた1枚の webp（app-image.webp 4620x1434）。
        スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
        900px〜 … 7枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
      枠に対して画像を 700% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。 */
@@ -340,7 +339,6 @@
       <p class="eyebrow">Dopakin</p>
       <h1>Locked until the time you set.</h1>
       <p class="subcopy">Lock social and short-video apps for as long as you decide. A lock can’t be ended from inside the app, so “just a quick look” is harder to start. When time is up, everything opens again on its own.</p>
-      <!-- 配信後: 「近日公開」の段落を App Store バッジの段落に差し替える（リンク先は https://apps.apple.com/app/id6836379936 。締めの cta-coming も cta-store のリンクに替える） -->
       <p class="coming">Coming soon</p>
       <p class="platform">iPhone only (iOS 18.0 or later)</p>
       <p class="subcopy-more">In an emergency, turn off Screen Time for Dopakin in iOS Settings and the lock is removed right away. Dopakin is a self-control tool for your own iPhone.</p>

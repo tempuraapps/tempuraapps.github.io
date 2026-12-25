@@ -33,23 +33,28 @@ a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .app-name { display: flex; align-items: center; gap: 12px; }
 .app-name img { width: 44px; height: 44px; flex: none; border-radius: 22%; outline: .5px solid var(--icon-line); outline-offset: -.5px; }
 h1 { font-size: 32px; font-weight: 700; line-height: 1.15; }
-.lead .what { margin-top: 12px; }
+.lead .what { margin-top: 12px; text-wrap: balance; }
 .store-badge { display: inline-block; margin-top: 20px; }
 .store-badge img { width: auto; height: 54px; }
 .os { margin-top: 8px; color: var(--muted); font-size: 14px; }
 
 /* 素のアプリ画面。端末の枠や影は付けない。 */
-.screen { width: 280px; margin: 16px auto 0; border: 1px solid var(--control-line); border-radius: 10px; background: var(--screen-bg, #fff); overflow: hidden; }
+.screen { width: 280px; max-width: 100%; margin: 16px auto 0; border: 1px solid var(--control-line); border-radius: 10px; background: var(--screen-bg, #fff); overflow: hidden; }
 .screen img { width: 100%; }
 /* シート状の画面は、画像の四隅の丸みに枠を合わせる。 */
 .screen--sheet { border-radius: 33px 33px 10px 10px; }
 .step { margin-top: 64px; }
 .step .screen { width: 260px; }
+/* 横長に切り出した画面。説明の下に置く。 */
+.step.step--stack { display: block; }
+.step--stack .screen { width: min(100%, 400px); margin: 16px 0 0; }
+/* 1画面だけで見せるアプリの、大きめの主役。 */
+.lead--wide .screen { width: min(100%, 336px); }
 h2 { font-size: 22px; font-weight: 700; line-height: 1.3; }
 h2 + p { margin-top: 8px; }
 
 .more { max-width: 680px; }
-.plans { margin-top: 48px; }
+.plans, .how { margin-top: 48px; }
 .plan { padding-top: 16px; }
 .plan + .plan { margin-top: 20px; border-top: 1px solid var(--line); }
 .plan h3 { font-size: 16px; font-weight: 700; }
@@ -61,7 +66,27 @@ h2 + p { margin-top: 8px; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .site-foot a { color: var(--green); text-underline-offset: 3px; }
 
-@media (min-width: 740px) {
+/* スマホ。1画面目に、名前・説明・ダウンロード・画面の要点までを入れる。 */
+@media (max-width: 767px) {
+  .lead { padding-top: 16px; }
+  h1 { font-size: 30px; }
+  .lead .what { margin-top: 8px; line-height: 22px; }
+  p, li { font-size: 15px; line-height: 24px; }
+  .store-badge { display: block; width: fit-content; margin-top: 14px; }
+  .store-badge img { height: 48px; }
+  .store-badge--end { margin-top: 24px; }
+  .os { margin-top: 6px; font-size: 13px; line-height: 18px; }
+  .screen, .lead--wide .screen, .step .screen, .step--stack .screen { width: min(100%, 420px); margin: 12px 0 0; border-radius: 10px; }
+  .lead .screen--photo { width: min(100%, 320px); }
+  @media (max-width: 480px) { .lead .screen--photo { margin-inline: auto; } }
+  .step { margin-top: 36px; }
+  .plans, .how, .privacy { margin-top: 32px; }
+  h2 { font-size: 20px; line-height: 26px; }
+  .site-foot { margin-top: 24px; }
+}
+
+@media (min-width: 768px) {
+  .store-badge--end, .phone-only { display: none; }
   .wrap { width: min(100% - 80px, 1180px); }
   .site-head { padding: 10px 0; }
   .brand { gap: 8px; font-size: 16px; }
@@ -74,12 +99,16 @@ h2 + p { margin-top: 8px; }
   h1 { font-size: 48px; line-height: 1.12; }
   .lead .what { margin-top: 16px; font-size: 18px; }
   .lead .screen { width: 272px; margin: 0; }
+  .lead.lead--wide { grid-template-columns: minmax(0, 1fr) 336px; }
+  .lead--wide .screen { width: 336px; }
   .screen--sheet { border-radius: 32px 32px 10px 10px; }
   .step { grid-template-columns: 256px minmax(0, 1fr); column-gap: 56px; margin-top: 72px; }
   .step .screen { grid-column: 1; grid-row: 1; width: 256px; margin: 0; }
   .step .text { grid-column: 2; }
+  .step--stack .screen { width: 400px; margin: 20px 0 0; }
   h2 { font-size: 26px; line-height: 1.25; }
-  .plans { margin-top: 72px; }
+  .plans, .how { margin-top: 72px; }
+  .how + .plans { margin-top: 48px; }
   .plan { display: grid; grid-template-columns: 96px minmax(0, 1fr); }
   .privacy { margin-top: 48px; }
   .site-foot { margin-top: 64px; }

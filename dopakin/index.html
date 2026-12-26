@@ -348,31 +348,31 @@
     </div>
   </section>
 
-  <!-- 7分割の合成画像のうち6枚を、スクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
-       画像は 12/10 の訴求画像（01〜03, 05〜08。04 は未作成）。作り方は dopakin-work/fb1207/lp-shots.py。
-       4枚目（style が i:3 の「時間の設定」）は、ビルド7でなくした終了時刻の指定が写っているので出していない。
-       ⚠️ 撮り直した画像に差し替えたら、i:3 のボタン・点・拡大表示の枠を戻し、sr-only の説明と各ボタンの n/6 を n/7 に直して、data-zoom の @2x も揃えること。 -->
+  <!-- 7分割の合成画像を、スクリーンショットとして見せる（おそうじ合図の LP と同じ仕組み）。
+       画像は 12/24 にビルド7で撮り直した訴求画像（01〜03, 05〜08。04 は未作成）を横に並べたもの。 -->
   <section class="shots" aria-label="アプリの画面">
     <div class="wrap">
       <figure class="shot">
-        <p class="sr-only">アプリの6画面。1. ロック中「“あと1本”を、時間でロック」2. ロックの開始「時間を決めて、選んで、開始。アプリ・カテゴリ・Web サイトから選べます」3. 開始の確認「途中でやめるボタンはない。緊急時は iOS の「設定」で解除できます」4. 延長「ロック時間は延長だけ」5. 記録と共有「この7日間を記録して、共有」6. 月ごとのまとめとテーマカラー「月ごとのまとめとテーマカラーは Pro。画面はテーマカラー「スカイ」のとき」</p>
+        <p class="sr-only">アプリの7画面。1. ロック中「“あと1本”を、時間でロック」2. ロックの開始「時間を決めて、選んで、開始。アプリ・カテゴリ・Web サイトから選べます」3. 開始の確認「途中でやめるボタンはない。緊急時は iOS の「設定」で解除できます」4. 時間の設定「5分から。ホイールで決める。予定やルールの設定はいりません」5. 延長「ロック時間は延長だけ」6. 記録と共有「この7日間を記録して、共有」7. 月ごとのまとめとテーマカラー「月ごとのまとめとテーマカラーは Pro。画面はテーマカラー「スカイ」のとき」</p>
         <div class="shot-frame">
           <div class="shot-track">
-            <button type="button" class="shot-slide" style="--i:0" aria-label="ロック中の画面を拡大（1/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:1" aria-label="ロックの開始の画面を拡大（2/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:2" aria-label="開始の確認の画面を拡大（3/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:4" aria-label="延長の画面を拡大（4/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:5" aria-label="記録と共有の画面を拡大（5/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:6" aria-label="月ごとのまとめとテーマカラーの画面を拡大（6/6）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:0" aria-label="ロック中の画面を拡大（1/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:1" aria-label="ロックの開始の画面を拡大（2/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:2" aria-label="開始の確認の画面を拡大（3/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:3" aria-label="時間の設定の画面を拡大（4/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:4" aria-label="延長の画面を拡大（5/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:5" aria-label="記録と共有の画面を拡大（6/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
+            <button type="button" class="shot-slide" style="--i:6" aria-label="月ごとのまとめとテーマカラーの画面を拡大（7/7）"><img src="./app-image.webp" alt="" decoding="async"></button>
           </div>
         </div>
         <div class="shot-dots">
-          <button type="button" class="shot-dot" aria-label="ロック中の画面を表示（1/6）"></button>
-          <button type="button" class="shot-dot" aria-label="ロックの開始の画面を表示（2/6）"></button>
-          <button type="button" class="shot-dot" aria-label="開始の確認の画面を表示（3/6）"></button>
-          <button type="button" class="shot-dot" aria-label="延長の画面を表示（4/6）"></button>
-          <button type="button" class="shot-dot" aria-label="記録と共有の画面を表示（5/6）"></button>
-          <button type="button" class="shot-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（6/6）"></button>
+          <button type="button" class="shot-dot" aria-label="ロック中の画面を表示（1/7）"></button>
+          <button type="button" class="shot-dot" aria-label="ロックの開始の画面を表示（2/7）"></button>
+          <button type="button" class="shot-dot" aria-label="開始の確認の画面を表示（3/7）"></button>
+          <button type="button" class="shot-dot" aria-label="時間の設定の画面を表示（4/7）"></button>
+          <button type="button" class="shot-dot" aria-label="延長の画面を表示（5/7）"></button>
+          <button type="button" class="shot-dot" aria-label="記録と共有の画面を表示（6/7）"></button>
+          <button type="button" class="shot-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（7/7）"></button>
         </div>
         <p class="shot-hint">画面を押すと大きく見られます。</p>
       </figure>
@@ -451,7 +451,7 @@
       <div class="plans">
         <div class="plan">
           <h3>無料</h3>
-          <p>2時間までのロックを、何回でも（延長を含めた合計）。ロックするアプリの数、時間になったときの自動解除、記録（今日・この7日間・累計）、画像での共有、テーマ（自動・ライト・ダーク）の切り替えは、Proと同じように使えます。</p>
+          <p>2時間までのロックを、何回でも（延長を含めた合計）。ロックするアプリの数、時間になったときの自動解除、記録（今日・この7日間・累計）、画像での共有、外観（自動・ライト・ダーク）の切り替えは、Proと同じように使えます。</p>
         </div>
         <div class="plan plan-night">
           <img src="./mascot-night.webp" width="120" height="120" alt="" decoding="async" loading="lazy">
@@ -536,17 +536,19 @@
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
+    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:3"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:4"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:5"><img alt="" decoding="async"></div></div>
     <div class="lightbox-slide"><div class="lightbox-pane" style="--i:6"><img alt="" decoding="async"></div></div>
   </div>
   <div class="lightbox-dots">
-    <button type="button" class="lightbox-dot" aria-label="ロック中の画面を表示（1/6）"></button>
-    <button type="button" class="lightbox-dot" aria-label="ロックの開始の画面を表示（2/6）"></button>
-    <button type="button" class="lightbox-dot" aria-label="開始の確認の画面を表示（3/6）"></button>
-    <button type="button" class="lightbox-dot" aria-label="延長の画面を表示（4/6）"></button>
-    <button type="button" class="lightbox-dot" aria-label="記録と共有の画面を表示（5/6）"></button>
-    <button type="button" class="lightbox-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（6/6）"></button>
+    <button type="button" class="lightbox-dot" aria-label="ロック中の画面を表示（1/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="ロックの開始の画面を表示（2/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="開始の確認の画面を表示（3/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="時間の設定の画面を表示（4/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="延長の画面を表示（5/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="記録と共有の画面を表示（6/7）"></button>
+    <button type="button" class="lightbox-dot" aria-label="月ごとのまとめとテーマカラーの画面を表示（7/7）"></button>
   </div>
   <button type="button" class="lightbox-close" aria-label="閉じる">&times;</button>
 </dialog>

@@ -23,6 +23,11 @@ const apps = [
     en: ['Kajidori', 'Chore splitting', 'Split the chores, run them by time.']
   },
   {
+    slug: 'osoujiaizu', category: 'life',
+    ja: ['おそうじ合図', '掃除のリマインダー', '掃除する日を、覚えておかなくていい。'],
+    en: ['OsoujiAizu', 'Cleaning reminders', "You don't have to remember cleaning days."]
+  },
+  {
     slug: 'ichinichiichizen', category: 'records',
     ja: ['一日一善', '善行日記', '毎日一つ、世界を少し良くする'],
     en: ['One Good Deed', 'Good deed diary', 'One a day, and the world gets a little better.']
@@ -61,11 +66,6 @@ const apps = [
     slug: 'fukumeguri', category: 'outings',
     ja: ['服メグリ', '服屋めぐりの記録', '好きな店を、めぐりにいこう。'],
     en: ['FukuMeguri', 'Clothing shop journal', 'Go visit the shops you love.']
-  },
-  {
-    slug: 'osoujiaizu', category: 'life', comingSoon: true,
-    ja: ['おそうじ合図', '掃除のリマインダー', '掃除する日を、覚えておかなくていい。'],
-    en: ['OsoujiAizu', 'Cleaning reminders', "You don't have to remember cleaning days."]
   },
   {
     slug: 'ainokori', category: 'tools', comingSoon: true,

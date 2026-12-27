@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TempuraApps | OsoujiAizu — You don't have to remember cleaning days.</title>
 <meta name="description" content="Keep the steps, tools, and cautions for each cleaning task, set a cycle, and get notified on the day. Couldn't do it? Skip it, do it tomorrow, pick a date, or mark it done — the app never changes the cycle on its own. Spotted some grime? Add it as a one-off. Your records stay on your iPhone — and in iCloud only if you start sharing (Pro). No sign-up, no ads.">
-<meta name="theme-color" content="#F4FAFB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101619" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181d1b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://tempuraapps.github.io/osoujiaizu/en/">
 <link rel="alternate" hreflang="ja" href="https://tempuraapps.github.io/osoujiaizu/">
 <link rel="alternate" hreflang="en" href="https://tempuraapps.github.io/osoujiaizu/en/">
@@ -25,518 +25,62 @@
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="OsoujiAizu app icon">
 <meta name="twitter:card" content="summary">
-<style>
-  :root{
-    color-scheme: light dark;
-    /* ===== THEME TOKENS（アプリの Theme.swift のブランド色に合わせる）===== */
-    --bg:#F4FAFB; --surface:#FEFFFF; --ink:#17304D; --ink-2:#51627A;
-    --accent:#0E7086; --border:#D3E5E9; --grad-a:#0E7086; --grad-b:#0A6074;
-    --icon-shadow:0 16px 40px rgba(0,0,0,.14), 0 0 0 1px rgba(24,33,43,.06); --card-shadow:0 1px 2px rgba(0,0,0,.04);
-    --shot-shadow:0 14px 36px rgba(0,0,0,.12);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#101619; --surface:#1A2327; --ink:#E7EDF5; --ink-2:#9DACBF;
-      --accent:#7CC5D8; --border:#35434A; --grad-a:#7CC5D8; --grad-b:#1E6E82;
-      --icon-shadow:0 16px 40px rgba(0,0,0,.5); --card-shadow:none;
-      --shot-shadow:0 16px 44px rgba(0,0,0,.6);
-    }
-  }
-  /* ===== 構造CSS（LP共通。トークンのみ参照）===== */
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    line-height:1.75; font-size:16px; -webkit-font-smoothing:antialiased;
-  }
-  a{ color:var(--accent); text-decoration:none; }
-  a:hover{ text-decoration:underline; }
-  img{ max-width:100%; display:block; }
-  .wrap{ max-width:960px; margin-inline:auto; padding-inline:20px; }
-
-  /* header */
-  .site-head .head-inner{
-    display:flex; align-items:center; justify-content:space-between; min-height:56px; gap:12px; flex-wrap:wrap;
-  }
-  .wordmark{ font-size:13px; letter-spacing:.06em; color:var(--ink-2); font-weight:600; }
-  .wordmark:hover{ color:var(--accent); }
-  .head-links, .foot-links{ display:flex; align-items:center; flex-wrap:wrap; gap:18px; row-gap:2px; }
-  .head-links a, .foot-links a{ white-space:nowrap; }
-  .head-link{ font-size:14px; color:var(--ink-2); padding:8px 0; }
-  .head-link:hover{ color:var(--accent); }
-
-  /* hero */
-  .hero{
-    text-align:center;
-    padding-block:clamp(40px,10vw,96px) clamp(48px,9vw,88px);
-    background:var(--bg);
-    background-image:
-      radial-gradient(120% 70% at 50% -20%, color-mix(in srgb, var(--grad-a) 15%, transparent), transparent 70%),
-      radial-gradient(60% 42% at 82% 0%, color-mix(in srgb, var(--grad-b) 12%, transparent), transparent 70%);
-  }
-  .hero-inner{ max-width:640px; margin-inline:auto; padding-inline:20px; }
-  .app-icon{
-    width:128px; height:128px; border-radius:22.37%;
-    margin:0 auto 24px; box-shadow:var(--icon-shadow);
-  }
-  .eyebrow{ font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:600; margin:0 0 10px; }
-  h1{
-    font-size:clamp(30px,7.5vw,46px); line-height:1.25; letter-spacing:-0.02em;
-    font-weight:700; margin:0 0 16px;
-  }
-  .subcopy{ font-size:17px; color:var(--ink-2); max-width:34em; margin:0 auto 26px; }
-  .platform{ font-size:14px; color:var(--ink-2); margin:0; }
-
-  /* features */
-  .features{ padding-block:clamp(56px,11vw,104px); }
-  h2{
-    font-size:clamp(24px,5vw,32px); line-height:1.25; letter-spacing:-0.02em;
-    font-weight:700; text-align:center; margin:0 0 36px;
-  }
-  .cards{ list-style:none; margin:0; padding:0; display:grid; gap:16px; }
-  @media (min-width:640px){ .cards{ grid-template-columns:1fr 1fr; gap:20px; } }
-  .card{ background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:24px; box-shadow:var(--card-shadow); }
-  .chip{
-    width:44px; height:44px; border-radius:12px; margin-bottom:14px;
-    display:flex; align-items:center; justify-content:center;
-    color:var(--accent);
-    background:var(--surface);
-    background:color-mix(in srgb, var(--accent) 13%, var(--surface));
-  }
-  .chip svg{ width:24px; height:24px; }
-  .card h3{ font-size:17px; font-weight:600; margin:0 0 6px; }
-  .card p{ font-size:15px; color:var(--ink-2); margin:0; }
-  .instruments{ text-align:center; font-size:14px; color:var(--ink-2); margin:24px 0 0; }
-
-  /* privacy */
-  .privacy{ padding-block:0 clamp(56px,11vw,104px); }
-  .privacy-box{
-    background:var(--surface); border:1px solid var(--border); border-radius:24px;
-    padding:clamp(28px,5vw,40px); text-align:center; max-width:720px; margin-inline:auto; box-shadow:var(--card-shadow);
-  }
-  .privacy-box h2{ margin:0 0 14px; }
-  .privacy-box p{ font-size:16px; color:var(--ink-2); max-width:34em; margin:0 auto; }
-
-  /* cta */
-  .cta{
-    text-align:center; padding-block:clamp(56px,11vw,104px);
-    background-image:radial-gradient(80% 70% at 50% 130%, color-mix(in srgb, var(--grad-a) 12%, transparent), transparent 72%);
-  }
-  .cta-head{ font-size:clamp(24px,5vw,34px); line-height:1.3; font-weight:700; letter-spacing:-0.02em; margin:0 0 12px; }
-  .cta p{ font-size:15px; color:var(--ink-2); margin:0; }
-
-  /* footer */
-  .site-foot{ border-top:1px solid var(--border); }
-  .site-foot .foot-inner{
-    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding-block:22px; font-size:13px; color:var(--ink-2);
-  }
-  .site-foot a{ color:var(--ink-2); }
-  .site-foot a:hover{ color:var(--accent); }
-  .foot-links a{ padding:6px 0; }
-
-  .privacy-box p a, .cta p a{ text-decoration:underline; text-underline-offset:2px; }
-  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
-
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  /* アプリ画面。6画面を1枚にまとめた横長の紹介画像 */
-  .shots{ padding-block:0 clamp(8px,2vw,16px); }
-  .shot{ margin:0; }
-  .sr-only{
-    position:absolute; width:1px; height:1px; margin:-1px; padding:0;
-    overflow:hidden; clip-path:inset(50%); white-space:nowrap;
-  }
-
-  /* ===== 画面の紹介（LP共通）=====
-     素材は「4画面ぶんを横に並べた1枚の合成画像」（比率16:9）。これを CSS で4分割して
-     1画面ずつ見せる。画像ファイルは1枚のままで、追加の書き出しは要らない。
-       スマホ  … 1画面ずつスナップして送る。前後が少し覗くので送れることが分かる
-       900px〜 … 6枚を隙間なく並べる。合成画像そのままの見た目で、送る操作は要らない
-     枠に対して画像を 600% の幅で置き、1画面ぶん（-100%）ずつ左へずらして目的の1枚を出す。
-     以前は 640px の画像を横に引っ張らせていたが、スクロールバーが出るうえ、
-     6枚のうちどこを見ているのか分からなかった。 */
-  .shot-frame{ width:100%; }
-  .shot-track{
-    display:flex; gap:12px; overflow-x:auto; overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-    padding-inline:max(0px, calc((100% - 260px) / 2)); scrollbar-width:none;
-  }
-  .shot-track::-webkit-scrollbar{ display:none; }
-  .shot-slide{
-    flex:0 0 auto; width:260px; aspect-ratio:1320/2868; scroll-snap-align:center;
-    position:relative; overflow:hidden; margin:0; padding:0; background:none;
-    border:1px solid var(--border); border-radius:12px; box-shadow:var(--shot-shadow);
-    cursor:zoom-in; -webkit-tap-highlight-color:transparent;
-  }
-  .shot-slide:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  .shot-slide img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* ドットは JS が動いて初めて機能するので、押しても何も起きない状態で出さない
-     （ヒントと同じ扱い）。JS 無しでも枠内を指でなぞれば送れる。 */
-  .shot-dots{ display:none; justify-content:center; gap:8px; margin-top:14px; }
-  .has-lightbox .shot-dots{ display:flex; }
-  .shot-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:var(--ink-2); opacity:.28; cursor:pointer;
-  }
-  .shot-dot[aria-current="true"]{ opacity:1; background:var(--accent); }
-  /* 拡大できることは見た目では分からないので一言添える。ただし script が動かなかったときに
-     嘘の案内が残らないよう、JS が付ける .has-lightbox が無ければ出さない。 */
-  .shot-hint{ display:none; margin:10px 0 0; font-size:13px; color:var(--ink-2); text-align:center; }
-  .has-lightbox .shot-hint{ display:block; }
-
-  @media (min-width:900px){
-    /* 送る意味がないので6枚を隙間なく並べる。角丸と枠は外側にまとめて1枚に見せる。 */
-    .shot-frame{
-      max-width:1160px; margin-inline:auto; overflow:hidden; border-radius:12px;
-      border:1px solid var(--border); box-shadow:var(--shot-shadow);
-    }
-    .shot-track{ gap:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
-    .shot-slide{ flex:1 1 0; width:auto; border:0; border-radius:0; box-shadow:none; }
-    .shot-dots, .has-lightbox .shot-dots{ display:none; }
-  }
-
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  /* ===== 拡大表示（LP共通）=====
-     .shot-slide と同じ6分割の仕掛けで、1画面を画面の高さいっぱいに出す。
-     390x844 なら1枚が約375px＝実機の画面幅とほぼ同じになる。
-     900px 以上は送る必要がないので、6枚まとめて画面に収める。 */
-  .lightbox{
-    position:fixed; inset:0; width:100%; height:100dvh; max-width:100%; max-height:100dvh;
-    margin:0; padding:0; border:0; overflow:hidden; background:#000;
-    /* iOS は画像を二度押しするとページ側を拡大する。拡大表示では邪魔にしかならないので
-       止める。manipulation は送り・つまみは残したまま二度押し拡大だけを無効にする。 */
-    touch-action:manipulation;
-  }
-  .lightbox::backdrop{ background:#000; }
-  .lightbox-track{
-    display:flex; width:100%; height:100%; overflow-x:auto; overscroll-behavior:contain;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none;
-  }
-  .lightbox-track::-webkit-scrollbar{ display:none; }
-  .lightbox-slide{
-    flex:0 0 100%; height:100%; scroll-snap-align:center;
-    display:flex; align-items:center; justify-content:center;
-  }
-  /* 1画面ぶんの切り抜き。img を6画面ぶんの幅のまま置いて、--i の位置までずらして見せる。 */
-  .lightbox-pane{
-    height:100%; aspect-ratio:1320/2868; position:relative; overflow:hidden;
-    touch-action:manipulation;
-  }
-  .lightbox-pane img{
-    position:absolute; top:0; left:calc(var(--i) * -100%);
-    height:100%; width:auto; max-width:none;
-  }
-  /* 閉じるボタンと同じ理由で、地色を暗く敷いた上に白を置く。明るい画面の上だと
-     白い点だけでは消えてしまう。 */
-  .lightbox-dots{
-    position:absolute; left:50%; transform:translateX(-50%);
-    bottom:max(18px, env(safe-area-inset-bottom));
-    display:flex; gap:10px; padding:9px 13px; border-radius:999px;
-    background:rgba(0,0,0,.45);
-  }
-  .lightbox-dot{
-    width:8px; height:8px; padding:0; border:0; border-radius:50%;
-    background:#fff; opacity:.4; cursor:pointer;
-  }
-  .lightbox-dot[aria-current="true"]{ opacity:1; }
-  .lightbox-dot:focus-visible, .lightbox-close:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
-  .lightbox-close{
-    position:absolute; top:max(10px, env(safe-area-inset-top)); right:max(10px, env(safe-area-inset-right));
-    width:44px; height:44px; padding:0; border:0; border-radius:50%;
-    /* 画像は明るいものも暗いものもあるので、地色を暗く敷いた上に白抜きにして
-       どちらの上でも読めるようにする（白の半透明だと明るい画面の上で消える）。 */
-    background:rgba(0,0,0,.55); box-shadow:0 0 0 1px rgba(255,255,255,.35);
-    color:#fff; font-size:24px; line-height:1; cursor:pointer;
-  }
-  @media (min-width:900px){
-    .lightbox[open]{ display:flex; align-items:center; justify-content:center; padding:24px; }
-    /* 幅は「入る高さから逆算した幅」と「実際の幅」の小さい方。max-width で詰めると
-       高さが比率どおりに縮まず、6分割の切り出し位置がずれる。 */
-    .lightbox-track{
-      width:min(100%, calc((100dvh - 48px) * 7920 / 2868)); height:auto; aspect-ratio:7920/2868;
-      overflow:visible; scroll-snap-type:none;
-    }
-    .lightbox-slide{ flex:1 1 0; height:auto; }
-    .lightbox-pane{ width:100%; height:auto; }
-    .lightbox-dots{ display:none; }
-  }
-</style>
-  <link rel="stylesheet" href="../../assets/app-detail.css">
+<link rel="stylesheet" href="../../assets/app-page.css">
 </head>
-<body class="app-detail" data-app="osoujiaizu">
-<header class="site-head">
-  <div class="wrap head-inner">
-    <a class="wordmark" href="../../en/">TempuraApps</a>
-    <nav class="head-links" aria-label="Site links">
-      <a class="head-link" href="./support.html">Support</a>
-      <a class="head-link" href="./privacy.html">Privacy Policy</a>
-      <a class="head-link" href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</header>
+<body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../../en/"><img src="../../icon-64.png" width="32" height="32" alt="">TempuraApps</a>
+  <a class="lang" href="../" lang="ja" hreflang="ja">日本語</a>
+</div></header>
 
-<main>
-  <section class="hero">
-    <div class="hero-inner">
-      <img class="app-icon" src="../icon-384.jpg" width="128" height="128" fetchpriority="high" alt="OsoujiAizu app icon">
-      <p class="eyebrow">OsoujiAizu</p>
-      <h1>You don't have to remember cleaning days.</h1>
-      <p class="subcopy">Set a cycle for each cleaning task, and you'll get a notification on the day. Miss a day? Just choose a new one — the app never changes the cycle on its own.</p>
-      <p class="coming">Coming soon</p>
-      <p class="platform">iOS 18.0 or later / iPhone</p>
-      <p class="subcopy-more">Spotted some grime mid-clean? Add it as a one-off task on the spot. No sign-up, no ads.</p>
+<main class="wrap">
+  <section class="lead">
+    <div class="text">
+      <div class="app-name"><img src="../icon-180.png" width="48" height="48" alt=""><h1>OsoujiAizu</h1></div>
+      <p class="what">Set how often to clean, and get a reminder on the day.</p>
+      <a class="store-badge" href="https://apps.apple.com/app/id6805540134"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store"></picture></a>
+      <p class="os">For iPhone, iOS 18.0 or later<br>No sign-up, no ads</p>
     </div>
+    <div class="screen"><picture><source media="(max-width: 767px)" srcset="../screen-today-m-en.webp" width="1000" height="1210"><img src="../screen-today-en.webp" width="1008" height="1589" fetchpriority="high" alt="The Schedule screen, with one overdue task and five tasks for today"></picture></div>
   </section>
 
-  <!-- 6分割の合成画像を、6枚のスクリーンショットとして見せる仕掛け。
-       ⚠️ 画面を撮り直したら、sr-only の説明と data-zoom の @2x も必ず揃えること。 -->
-  <section class="shots" aria-label="App screens">
-    <div class="wrap">
-      <figure class="shot">
-        <p class="sr-only">Six app screens. 1. Schedule "You don't have to remember cleaning days. Set a repeat schedule. Get a reminder when it's due." 2. Change schedule "Missed a cleaning day? Just choose what happens next. Skip, do it tomorrow, pick a date, or mark as done. Your repeat settings stay the same. Preview changes to this time and next time." 3. Task detail "Your cleaning notes, together. Save steps, tools, and cautions with each task." 4. Sharing and assignees "Share chores and assign them. Keep schedules in sync with people you live with. Sharing and assignees require Pro." 5. Tasks by room "Every room, in order. See what's next and when you last cleaned. Search by task, room, tool, or repeat schedule." 6. Dark mode and themes "Make it feel like yours. Dark mode ready. More themes with Pro. Five themes, including the default Aqua. Shown in Lavender, a Pro theme."</p>
-        <div class="shot-frame">
-          <div class="shot-track">
-            <button type="button" class="shot-slide" style="--i:0" aria-label="Enlarge the Schedule screen (1 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:1" aria-label="Enlarge the Change schedule screen (2 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:2" aria-label="Enlarge the Task detail screen (3 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:3" aria-label="Enlarge the Sharing and assignees screen (4 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:4" aria-label="Enlarge the Tasks by room screen (5 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-            <button type="button" class="shot-slide" style="--i:5" aria-label="Enlarge the Dark mode and themes screen (6 of 6)"><img src="../app-image-en.webp" alt="" decoding="async"></button>
-          </div>
-        </div>
-        <div class="shot-dots">
-          <button type="button" class="shot-dot" aria-label="Show the Schedule screen (1 of 6)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Change schedule screen (2 of 6)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Task detail screen (3 of 6)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Sharing and assignees screen (4 of 6)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Tasks by room screen (5 of 6)"></button>
-          <button type="button" class="shot-dot" aria-label="Show the Dark mode and themes screen (6 of 6)"></button>
-        </div>
-        <p class="shot-hint">Tap a screen to enlarge it.</p>
-      </figure>
+  <section class="step" aria-labelledby="reschedule">
+    <div class="text">
+      <h2 id="reschedule">If you miss a day</h2>
+      <p>Choose what to do next. How often you clean stays the same.</p>
     </div>
+    <div class="screen"><img src="../screen-reschedule-en.webp" width="1000" height="1200" loading="lazy" decoding="async" alt="The rescheduling screen, showing how this date and the next one change, with four choices"></div>
   </section>
 
-  <section class="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <h2 id="features-h">Five tools for everyday cleaning</h2>
-      <ul class="cards" role="list">
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12a8 8 0 0 1 13.9-5.4"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-13.9 5.4"/><path d="M4 20v-5h5"/></svg>
-          </div>
-          <h3>Keep a regular schedule</h3>
-          <p>Choose a cycle for each task: daily, days of the week, every few days, every few weeks, or every few months. Interval cycles (every few days, weeks, or months) count from the day you actually finished, so finishing late never squeezes the gap before the next one.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/><path d="M9.5 15l2.5 2.5 2.5-2.5"/></svg>
-          </div>
-          <h3>Miss a day, and you can still get back on track</h3>
-          <p>Couldn't get to it? Skip it, do it tomorrow, pick a date, or mark it done. Only this date and the next one move — <strong>the cycle itself never changes</strong>. Preview the new dates before you confirm.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-          </div>
-          <h3>Add it the moment you spot it</h3>
-          <p>Grime you notice mid-clean can go straight in as a one-off task for today or tomorrow. All it takes is a name, a room, and a rough duration, and it doesn't repeat once it's done — so things that don't deserve a cycle still don't get forgotten.</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6h9M9 12h9M9 18h9"/><path d="M4.5 6l1 1 2-2"/><path d="M4.5 12l1 1 2-2"/><path d="M4.5 18l1 1 2-2"/></svg>
-          </div>
-          <h3>Never wonder what to do next</h3>
-          <p>Keep steps, tools, cautions, photos, and history on every task. Register your tools once and you can search by them — "where do I use this cleaner again?" — or search by cycle, like "every 3 days".</p>
-        </li>
-        <li class="card">
-          <div class="chip" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <h3>See today, and what's coming</h3>
-          <p>Switch the Schedule screen between today only and 7 days ahead. The calendar shows upcoming plans and finished records month by month. A task can only be completed once a day, and if you tap it by mistake you can undo it the same day.</p>
-        </li>
-      </ul>
-      <p class="instruments">Free covers 15 tasks and 15 schedules. There's no limit on the records you keep. Pro removes the caps and adds iCloud sharing with assignees, four more color themes (five in all), and export and import of your records. To share, both the person inviting and the person joining need Pro and an iPhone signed in to iCloud.</p>
-    </div>
-  </section>
-
-  <section class="privacy" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <div class="privacy-box">
-        <h2 id="privacy-h">Your cleaning records stay with you</h2>
-        <p>Your tasks, their steps, tools, cautions, cycles, photos, and cleaning records are stored on your device. You don't need to create an account or sign in with us, and none of this content is ever sent to our servers. If you use Sharing (a Pro feature), they are also stored in iCloud, so they stay in sync across your iPhones and with the people you invite. See the <a href="./privacy.html">Privacy Policy</a> for details.</p>
+  <section class="more plans" aria-labelledby="plans">
+    <h2 id="plans">Free and Pro</h2>
+    <div class="plan">
+      <h3>Free</h3>
+      <div>
+        <p>Set cleaning cycles, get reminders, save steps, tools, cautions, and photos, and use the calendar.</p>
+        <ul>
+          <li>Up to 15 tasks and 15 schedules.</li>
+          <li>No limit on cleaning records.</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <section class="cta" aria-labelledby="cta-h">
-    <div class="wrap">
-      <h2 class="cta-head" id="cta-h">Forget the dates. The cleaning still gets done.</h2>
-      <p class="cta-coming">Coming soon. You&rsquo;ll be able to download it from this page once it&rsquo;s out.</p>
-      <p class="cta-note">Tips and FAQs live on the <a href="./support.html">support page</a>. For anything else, email <a href="mailto:tempuraapps.support@gmail.com">tempuraapps.support@gmail.com</a>.</p>
+    <div class="plan">
+      <h3>Pro</h3>
+      <p>No limit on tasks or schedules. Share over iCloud and assign tasks, change the color theme, and back up your data (photos not included). Everyone you share with also needs Pro. Monthly or yearly subscription.</p>
     </div>
   </section>
+
+  <section class="more privacy" aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <p>Your records are stored on your device, and also in iCloud only if you start sharing. App usage is measured anonymously, but never includes what you record, such as task names or photos.</p>
+  </section>
+
+  <a class="store-badge store-badge--end" href="https://apps.apple.com/app/id6805540134"><picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/app-store-badge-en-white.svg"><img loading="lazy" src="../../assets/app-store-badge-en-black.svg" width="162" height="54" alt="Download on the App Store"></picture></a>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-inner">
-    <span>© 2026 TempuraApps</span>
-    <nav class="foot-links" aria-label="Secondary links">
-      <a href="./support.html">Support</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="../" lang="ja" hreflang="ja">日本語</a>
-    </nav>
-  </div>
-</footer>
-<!-- data-zoom is read only by the enlarged view: the 7920x2868 @2x sheet. -->
-<dialog class="lightbox" data-zoom="../app-image-en@2x.webp" aria-label="Enlarged screen">
-  <div class="lightbox-track">
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:0"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:1"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:2"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:3"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:4"><img alt="" decoding="async"></div></div>
-    <div class="lightbox-slide"><div class="lightbox-pane" style="--i:5"><img alt="" decoding="async"></div></div>
-  </div>
-  <div class="lightbox-dots">
-    <button type="button" class="lightbox-dot" aria-label="Show the Schedule screen (1 of 6)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Change schedule screen (2 of 6)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Task detail screen (3 of 6)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Sharing and assignees screen (4 of 6)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Tasks by room screen (5 of 6)"></button>
-    <button type="button" class="lightbox-dot" aria-label="Show the Dark mode and themes screen (6 of 6)"></button>
-  </div>
-  <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
-</dialog>
-<script>
-(function(){
-  var figure = document.querySelector('.shot');
-  var dlg = document.querySelector('.lightbox');
-  if(!figure || !dlg || typeof dlg.showModal !== 'function') return;
-
-  var track = figure.querySelector('.shot-track');
-  var slides = figure.querySelectorAll('.shot-slide');
-  var dots = figure.querySelectorAll('.shot-dot');
-  var lbTrack = dlg.querySelector('.lightbox-track');
-  var lbDots = dlg.querySelectorAll('.lightbox-dot');
-  var still = matchMedia('(prefers-reduced-motion: reduce)');
-  var opener = null, loaded = false;
-
-  document.documentElement.classList.add('has-lightbox');
-
-  // どの1枚を見ているかは「枠の中央にいちばん近い子」で決める。
-  // 送っている最中の端数や、900px 以上で横に並んでいるときも同じ式で通る。
-  function nearest(el){
-    var box = el.getBoundingClientRect(), mid = box.left + box.width / 2;
-    var best = 0, min = Infinity;
-    for(var i = 0; i < el.children.length; i++){
-      var r = el.children[i].getBoundingClientRect();
-      var d = Math.abs(r.left + r.width / 2 - mid);
-      if(d < min){ min = d; best = i; }
-    }
-    return best;
-  }
-  function mark(list, at){
-    for(var i = 0; i < list.length; i++){
-      if(i === at) list[i].setAttribute('aria-current', 'true');
-      else list[i].removeAttribute('aria-current');
-    }
-  }
-  // scrollIntoView は先祖まで動かしてしまうので、差分を出して自分だけ動かす。
-  function goTo(el, at, smooth){
-    var kid = el.children[at];
-    if(!kid) return;
-    var box = el.getBoundingClientRect(), r = kid.getBoundingClientRect();
-    var delta = (r.left + r.width / 2) - (box.left + box.width / 2);
-    el.scrollTo({ left: el.scrollLeft + delta, behavior: (smooth && !still.matches) ? 'smooth' : 'auto' });
-  }
-  // 送っている最中はスクロールから拾い、押して移動したときは押した先を正とする。
-  // 「今どこか」を測り直すのではなく持っておくのは、送りのアニメーションが終わる前に
-  // 次を押されても正しく1つ進めるため（測り直すと動き終わるまで同じ場所を指す）。
-  var lbAt = 0;
-  function watch(el, list, set){
-    var queued = false;
-    el.addEventListener('scroll', function(){
-      if(queued) return;
-      queued = true;
-      requestAnimationFrame(function(){
-        queued = false;
-        var now = nearest(el);
-        if(set) set(now);
-        mark(list, now);
-      });
-    }, {passive:true});
-  }
-  function bindDots(list, el, set){
-    for(var i = 0; i < list.length; i++) (function(to){
-      list[to].addEventListener('click', function(){ if(set) set(to); mark(list, to); goTo(el, to, true); });
-    })(i);
-  }
-
-  // 送るつもりのスワイプで開かないように、10px 以上動いたタッチは開く操作として扱わない。
-  var moved = false, sx = 0, sy = 0;
-  for(var i = 0; i < slides.length; i++) (function(index){
-    var slide = slides[index];
-    slide.addEventListener('touchstart', function(e){
-      moved = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-    }, {passive:true});
-    slide.addEventListener('touchmove', function(e){
-      var t = e.touches[0];
-      if(Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true;
-    }, {passive:true});
-    slide.addEventListener('click', function(){
-      if(moved){ moved = false; return; }
-      if(!loaded){
-        // 拡大表示で読む画像は data-zoom で指定する（無ければインラインと同じものを使う）。
-        // 開かれるまで取りに行かないので、最初の表示の重さは変わらない。
-        var img = slide.querySelector('img');
-        var src = dlg.getAttribute('data-zoom') || img.currentSrc || img.src;
-        var big = dlg.querySelectorAll('.lightbox-pane img');
-        for(var n = 0; n < big.length; n++) big[n].src = src;
-        loaded = true;
-      }
-      opener = slide;
-      dlg.showModal();
-      lbAt = index;
-      mark(lbDots, index);
-      goTo(lbTrack, index, false);   // 押した1枚から開く
-    });
-  })(i);
-
-  bindDots(dots, track);
-  bindDots(lbDots, lbTrack, function(i){ lbAt = i; });
-  watch(track, dots);
-  watch(lbTrack, lbDots, function(i){ lbAt = i; });
-  mark(dots, 0);
-  mark(lbDots, 0);
-
-  // 拡大中は1枚が画面をほぼ覆うので、画像の上のタップでは閉じない（送る操作と紛れるため）。
-  // 閉じるのは閉じるボタン・Esc、それと 900px 以上で余る黒い余白。
-  dlg.addEventListener('click', function(e){
-    if(!e.target.closest('.lightbox-pane') && !e.target.closest('.lightbox-dots')) dlg.close();
-  });
-
-  dlg.addEventListener('keydown', function(e){
-    if(e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    var to = lbAt + (e.key === 'ArrowRight' ? 1 : -1);
-    if(to < 0 || to >= lbTrack.children.length) return;
-    e.preventDefault();
-    lbAt = to;
-    mark(lbDots, to);
-    goTo(lbTrack, to, true);
-  });
-  dlg.addEventListener('close', function(){ if(opener) opener.focus({preventScroll:true}); });
-})();
-</script>
+<footer class="site-foot"><div class="wrap">
+  <a href="./support.html">Support</a>
+  <a href="./privacy.html">Privacy Policy</a>
+</div></footer>
 </body>
 </html>

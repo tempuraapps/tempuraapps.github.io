@@ -88,7 +88,7 @@ const apps = [
     en: ['Yumitecho', 'Japanese archery notebook', 'Every arrow and every insight, in one notebook.']
   },
   {
-    slug: 'bokinote', category: 'tools', comingSoon: true,
+    slug: 'bokinote', category: 'tools',
     ja: ['簿記ノート', '仕訳を解くノート', '紙の問題集、スマホで仕訳。'],
     en: ['Bokinote', 'Notepad for bookkeeping practice', 'Paper workbook, entries on your phone.']
   }

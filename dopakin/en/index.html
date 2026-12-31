@@ -27,9 +27,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../../assets/app-page.css">
 <style>
-  /* 配信が始まったら、この表示を App Store のバッジ（.store-badge）に替える。 */
+  /* 配信が始まったら、この表示を App Store のバッジ（.store-badge）に替え、main の末尾に .store-badge--end を足す。 */
   .soon { display: inline-block; margin-top: 20px; padding: 4px 14px; border: 1px solid var(--control-line); border-radius: 99px; font-size: 14px; font-weight: 700; }
   .step p + p, .how p + p { margin-top: 8px; }
+  @media (max-width: 767px) { .soon { margin-top: 14px; } }
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@
 
   <section class="more privacy" aria-labelledby="privacy">
     <h2 id="privacy">Privacy</h2>
-    <p>The app doesn’t send your app selection or your lock-history list to us or to any outside service (they may be included in your iOS backup). To improve the app we measure usage with a random ID for each installation, but never which apps you chose. You can turn this off in the app’s Settings.</p>
+    <p>The app doesn’t send your app selection or your lock-history list to us or to any outside service (they may be included in your iOS backup). To improve the app we measure usage with a random ID for each installation. It never includes which apps you chose. You can turn this off in the app’s Settings.</p>
   </section>
 </main>
 

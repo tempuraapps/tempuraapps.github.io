@@ -27,9 +27,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/app-page.css">
 <style>
-  /* 配信が始まったら、この表示を App Store のバッジ（.store-badge）に替える。 */
+  /* 配信が始まったら、この表示を App Store のバッジ（.store-badge）に替え、main の末尾に .store-badge--end を足す。 */
   .soon { display: inline-block; margin-top: 20px; padding: 4px 14px; border: 1px solid var(--control-line); border-radius: 99px; font-size: 14px; font-weight: 700; }
   .step p + p, .how p + p { margin-top: 8px; }
+  @media (max-width: 767px) { .soon { margin-top: 14px; } }
 </style>
 </head>
 <body>
@@ -60,14 +61,14 @@
   <section class="step" aria-labelledby="locked">
     <div class="text">
       <h2 id="locked">途中でやめるボタンはない</h2>
-      <p>ロック中にできるのは延長だけです。時間になると、自動でロックが外れます。</p>
+      <p>ロック中に変えられるのは、時間の延長だけです。時間になると、自動でロックが外れます。</p>
       <p>緊急のときは、iOSの「設定」でドパキンのスクリーンタイムをオフにすると、ロックはすぐに外れます。</p>
     </div>
     <div class="screen"><img src="./screen-confirm.webp" width="1000" height="957" loading="lazy" decoding="async" alt="開始の確認の画面。「終了時刻まで、アプリ内では解除できません。」という注意と「開始する」ボタン"></div>
   </section>
 
   <section class="more how" aria-labelledby="how">
-    <h2 id="how">はじめに</h2>
+    <h2 id="how">使う前に</h2>
     <p>スクリーンタイムの許可が必要です。パスコードが未設定のiPhoneや、スクリーンタイムが保護者に管理されているiPhoneなどでは使えません。</p>
     <p>ドパキンは、自分のiPhoneを自分で管理するためのアプリです。子どものiPhoneの管理はできません。</p>
   </section>
@@ -76,7 +77,7 @@
     <h2 id="plans">無料とPro</h2>
     <div class="plan">
       <h3>無料</h3>
-      <p>2時間までのロックを、何回でも使えます（延長を含めた合計）。記録、画像での共有、ダークモードも使えます。</p>
+      <p>1回のロックは、延長を含めて2時間まで。回数の制限はありません。記録、画像での共有、ダークモードも使えます。</p>
     </div>
     <div class="plan">
       <h3>Pro</h3>

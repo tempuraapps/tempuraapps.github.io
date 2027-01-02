@@ -39,8 +39,8 @@ const apps = [
   },
   {
     slug: 'reeddiary', category: 'tools',
-    ja: ['リード日記', 'ダブルリードの管理', '本番の成功は、リード管理から。'],
-    en: ['Reed Diary', 'Double reed log', 'Performances start with reeds.']
+    ja: ['リード日記', 'ダブルリードの管理', 'オーボエ・ファゴットのリード管理と練習記録'],
+    en: ['Reed Diary', 'Double reed log', 'Oboe & Bassoon Reed Tracker']
   },
   {
     slug: 'tastock', category: 'life',

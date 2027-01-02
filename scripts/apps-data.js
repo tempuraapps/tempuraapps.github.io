@@ -40,7 +40,7 @@ const apps = [
   {
     slug: 'reeddiary', category: 'tools',
     ja: ['リード日記', 'ダブルリードの管理', '本番の成功は、リード管理から。'],
-    en: ['Reed Diary', 'Double reed log', 'A good performance starts with good reeds.']
+    en: ['Reed Diary', 'Double reed log', 'Performances start with reeds.']
   },
   {
     slug: 'tastock', category: 'life',
